@@ -1,4 +1,4 @@
-import sys; sys.path.insert(0,'/home/claude/geo')
+import sys, pathlib; sys.path.insert(0,str(pathlib.Path(__file__).resolve().parent))
 from load import *; import trimesh
 p,i=dec(d['carcaca']); M=trimesh.Trimesh(p.astype(float),i.astype(int),process=False)
 VAO=0.19

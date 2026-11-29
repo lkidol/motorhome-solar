@@ -1,16 +1,8 @@
 {
-  "name": "bundle",
-  "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
-  "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
-  },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
+  "name": "motorhome-solar-site",
+  "private": true,
+  "description": "Dependência local do three.js para os scripts de render (ferramentas/ e cfd_python/)",
   "dependencies": {
-    "esbuild": "^0.28.2",
     "three": "^0.160.0"
   }
 }

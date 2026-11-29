@@ -1,11 +1,11 @@
 """Gera relevos.json: peças externas em relevo que seguem a superfície do carcaca.stl.
 Coordenadas de projeto: s (da frente), x (+ esquerda), h (do fundo). Mundo: (s-3.5, h+0.19, x)."""
 import sys, json, base64, math
-sys.path.insert(0, '/home/claude/geo')
+sys.path.insert(0, str(__import__('pathlib').Path(__file__).resolve().parent))
 import numpy as np
 from secoes import M, VAO
 
-img = np.load('/home/claude/geo/lado.npy')
+img = np.load(__import__('pathlib').Path(__file__).resolve().parent / 'lado.npy')  # gerado por mapa.py
 S = np.arange(-0.02, 7.03, 0.01); H = np.arange(-0.02, 2.42, 0.01)
 ok = img > 0.9
 
@@ -238,6 +238,6 @@ for lado in (1, -1):
         partes.append(malha(rings))
 add('lateralAmb', 'seta', partes)
 
-json.dump(pecas, open('/home/claude/motorhome/relevos.json', 'w'))
+json.dump(pecas, open(__import__('pathlib').Path(__file__).resolve().parents[2] / 'site' / 'relevos.json', 'w'))
 print('ok', [(p['id'], p['mat'], p['n']) for p in pecas])
 print('wall 1.2', wallS(1.2), 'wall 5.2', wallS(5.2), 'tras', tras(0, 0.95), tras(0.9, 0.95), 'topo 4', topoLado(4.0))

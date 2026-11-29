@@ -1,4 +1,4 @@
-import sys; sys.path.insert(0,'/home/claude/geo')
+import sys, pathlib; sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / 'ferramentas' / 'geometria'))
 from load import *
 import numpy as np, trimesh, json
 VAO=0.19

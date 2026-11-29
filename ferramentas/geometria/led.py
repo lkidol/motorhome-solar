@@ -35,4 +35,4 @@ for s in [6.6,6.7,6.8,6.9]:
         p=hit([s-3.5,h+VAO,0],[0,0,1]); q=hit([s-3.5-1,h+VAO,0],[1,0,0])
         print('s',s,'h',h,'innerwall x',None if p is None else round(p[2],3), 'rear wall s',None if q is None else round(q[0]+3.5,3))
 for s in [6.6,6.75,6.9]: print('teto', s, [round(teto(s,x),3) for x in [0,0.5,0.8]])
-json.dump({'L':[p for p in L if p],'R':[p for p in R if p],'tras':rear,'frente':front},open('led.json','w'))
+json.dump({'L':[p for p in L if p],'R':[p for p in R if p],'tras':rear,'frente':front},open(AQUI/'led.json','w'))

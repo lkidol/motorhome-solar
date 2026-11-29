@@ -1,6 +1,6 @@
 # Motorhome elétrico solar
 
-Projeto em grupo da disciplina de Sistemas Térmicos e Fluídicos: um motorhome elétrico com energia solar. Este repositório reúne o site 3D do esquemático, os modelos, os cálculos de massa, a planilha de inventário e os scripts de apoio.
+Projeto em grupo da disciplina de Sistemas Térmicos e Fluídicos: um motorhome elétrico com energia solar. Este repositório reúne o site 3D do esquemático, a planilha de materiais, massas e custos, os cálculos de massa e estrutura, os STL para o CAD e o Fluent, e a simulação aerodinâmica.
 
 Entrega: 02/12/2026.
 
@@ -8,28 +8,28 @@ Entrega: 02/12/2026.
 
 | Pasta | Conteúdo |
 |---|---|
-| `docs/` | Estado do projeto, decisões, roteiro de render no Blender e passo a passo do Ansys Fluent (`FLUENT.md`) |
+| `plan/` | `Inventario_de_Massas_Motorhome_Solar.xlsx`: materiais, massas, centro de gravidade e custos. A aba **Custos elétricos** traz a cotação da Planilha Final – Elétrica (R$ 707.674, 27/11/2026) |
+| `docs/` | `PROJETO.md` (estado e decisões), `LEVANTAMENTO_MATERIAIS.md` (materiais e preços por subárea), `FLUENT.md` (passo a passo e resultados do Ansys Fluent) e `RENDER_BLENDER.md` |
+| `mec/` | Massa, centro de gravidade e estrutura: `massa.py` lê a planilha e gera `massa.json`/`massa.txt`; `estrut.py` usa esse arquivo para as longarinas; `casca.py` mede a casca |
 | `cad/` | STL de todas as peças (`cad/stl/`, uma por arquivo) e conjuntos prontos para o Fluent (`cad/cfd/`: aerodinâmica, radiador e placa fria); resultados do Fluent da aerodinâmica (Cd 0,366, Cl −0,088) com gráficos em `cad/cfd/01_aerodinamica/resultados_fluent/` |
-| `cfd_python/` | Simulação aerodinâmica independente em Python (Lattice Boltzmann 3D com LES, numba): `lbm_aero.py` (Cd/Cl, ainda em validação), `anima.py`, e o vídeo 3D do escoamento (`video_sim.py`, `video_prep.py`, `video_render.js`). Serve para visualizar o escoamento; o valor de projeto é o do Fluent |
-| `site/` | Portal do produto e configurador 3D (`index.html`, `configurador.html`, `img/`, `tex/`, `props/`, `modelos/`, JSONs de malha), além de ferramentas de build (`build.py`, `main.js`, `debug.js`, `modelos.json`) e versões anteriores |
-| `site/video/` | Vídeo do topo da página (`heroi.webm`, `heroi.mp4` e o pôster `heroi.jpg`) |
-| `site/props/` | Objetos decorativos do interior (Poly Haven, CC0) em GLB com malha comprimida (meshopt) e texturas de 512 px embutidas. Só baixam quando alguém olha o interior |
-| `site/modelos/` | Modelos GLB do interior (banco da cabine, banqueta da sala, volante, vaso, barra e ducha do chuveiro), carregados pelo configurador |
-| `modelos/scripts/` | Scripts de otimização dos GLB (gltf-transform/meshopt) |
-| `mec/` | Cálculo de massa e estrutura (`massa.json`, `massa.txt`, `estrut.*`, `casca.*`) |
-| `plan/` | `Inventario_de_Massas_Motorhome_Solar.xlsx`: exportação da planilha oficial do Google (Inventário de Massas — Motorhome Solar). `atualiza.py` só gera a versão antiga, com outro nome |
-| `geo/` | Geometria da carroceria e do traçado do LED (scripts e dados) |
-| `teste/` | Scripts de teste visual e de verificação do interior (Playwright) |
-| `ferramentas/` | Patches usados nas versões do site, geração de relevos, vídeo do topo do site (`filme.js`, `filme.sh`) e exportação para CAD/CFD (`exporta_stl.js`, `gera_cfd.py`) |
-| `dados/` | Dados de referência: `malha.json`, `detalhes.json`, `relevos.json` e `ph_models.json` |
+| `cfd_python/` | Simulação aerodinâmica independente em Python (Lattice Boltzmann 3D com LES, numba): `lbm_aero.py` (Cd/Cl, ainda em validação), `anima.py` e o vídeo 3D do escoamento (`video_sim.py`, `video_prep.py`, `video_render.js`). Serve para visualizar o escoamento; o valor de projeto é o do Fluent |
+| `site/` | Site publicado: portal (`index.html`), configurador 3D (`configurador.html`), fotos (`img/`), vídeo do topo (`video/`), texturas (`tex/`), modelos do interior (`modelos/`, GLB meshopt), objetos decorativos (`props/`, Poly Haven CC0) e as malhas da carroceria (`malha.json`, `detalhes.json`, `relevos.json`) |
+| `ferramentas/` | Scripts de apoio: vídeo do topo do site (`filme.js`, `filme.sh`), exportação para CAD/CFD (`exporta_stl.js`, `gera_cfd.py`), `geometria/` (seções da carroceria, traçado do LED e relevos) e `glb/` (otimização dos GLB com gltf-transform/meshopt) |
 
 ## Como rodar
 
-**Site (local e deploy):** a pasta `site/` é um site estático autocontido. Para rodar localmente, execute `python -m http.server` dentro de `site/` e acesse `http://localhost:8000/`. O deploy em produção publica `./site` automaticamente no Cloudflare Workers Static Assets conforme configurado em `wrangler.jsonc` (e `site/.assetsignore`). Para gerar o build offline legado do esquemático, confira os scripts e históricos em `site/`.
+**Site (local e deploy):** a pasta `site/` é um site estático autocontido. Para rodar localmente, execute `python -m http.server` dentro de `site/` e acesse `http://localhost:8000/`. O deploy em produção publica `./site` no Cloudflare Workers Static Assets conforme `wrangler.jsonc` (os arquivos de `site/.assetsignore` ficam de fora).
 
 **Desempenho:** a página inicial abre com cerca de 2 MB (vídeo, pôster e fotos visíveis). O 3D embutido só começa a baixar quando a seção dele se aproxima da tela, os objetos do interior só quando alguém entra no carro, e o 3D só redesenha quando algo muda. Ao trocar texturas, mantenha as de `site/tex/` em até 1024 px e as dos objetos em 512 px.
 
-**Planilha:** a fonte é a planilha do Google. Depois de mudá-la, baixe como .xlsx (Arquivo → Fazer download → Microsoft Excel) e substitua `plan/Inventario_de_Massas_Motorhome_Solar.xlsx`.
+**Planilha:** as abas Resumo, Materiais e Custos elétricos são ligadas por fórmulas. Ao mudar a aba Materiais, rode as massas de novo:
+```bash
+python3 mec/massa.py > mec/massa.txt
+```
+```bash
+python3 mec/estrut.py > mec/estrut.txt
+```
+`massa.py` lê a aba Materiais e refaz os cenários vazio, em ordem de marcha e carregado em `mec/massa.json`; `estrut.py` usa esse arquivo para as longarinas. Se a planilha do Google for alterada, baixe como .xlsx (Arquivo → Fazer download → Microsoft Excel) e substitua o arquivo de `plan/`.
 
 **Imagens e vídeo do site:** as fotos de `site/img/` saem do próprio configurador. Com o site servido, `configurador.html?shot=<nome>` monta cada cena (lista em `SHOTS`, no fim do arquivo) e o título da página vira `PRONTO` quando a imagem pode ser capturada em 2400 × 1350. O vídeo do topo usa `configurador.html?filme`: o carro fica parado e a estrada corre por baixo, em três tomadas. Para refazê-lo:
 ```bash
@@ -40,7 +40,9 @@ ferramentas/filme.sh /tmp/quadros
 ```
 O primeiro grava os quadros (1280 × 720, 30 fps, cerca de uma hora sem GPU); o segundo junta as tomadas com fusões e gera `site/video/heroi.mp4`, `heroi.webm` e o pôster.
 
-**Massas:** `python3 mec/massa.py` lê a aba Materiais do xlsx e refaz os cenários da aba Resumo em `mec/massa.json`; `python3 mec/estrut.py` usa esse arquivo para as longarinas.
+**STL e Fluent:** `node ferramentas/exporta_stl.js` exporta as peças do configurador para `cad/stl/` e `python3 ferramentas/gera_cfd.py` monta os conjuntos de `cad/cfd/`. O passo a passo do Fluent está em `docs/FLUENT.md`.
+
+**Geometria:** os scripts de `ferramentas/geometria/` leem `site/malha.json` e precisam do `trimesh` (`pip install trimesh`). `mapa.py` gera `lado.npy`, que o `gen_relevos.py` usa para refazer `site/relevos.json`.
 
 ## Créditos dos modelos 3D
 
@@ -48,5 +50,6 @@ O primeiro grava os quadros (1280 × 720, 30 fps, cerca de uma hora sem GPU); o 
 - Sketchfab: modelos sob CC BY, com autor citado no site.
 - 3dassets.dev: CC0.
 - DCINTERIOR "BOOTH DOBLE": CC BY.
+- Poly Haven (objetos decorativos): CC0.
 
 Confira os autores e licenças de cada modelo na seção "Modelos 3D reais no interior" do site antes de reutilizar os arquivos.

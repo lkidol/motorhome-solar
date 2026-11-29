@@ -8,6 +8,8 @@ Baseado no **Inventário de Massas — Motorhome Solar (v3)** (`4.469,7 kg` carr
 
 > [!WARNING]
 > **Atualização de 25/11/2026 (inventário térmico, itens 11 e 30 a 35):** algumas linhas deste levantamento ficaram desatualizadas e precisam ser recotadas. A bateria passou a NCM de **203,6 kWh** (764 células equivalentes à LG E65D) com 2 placas frias, no lugar das 128 células LFP (linha 38). O motor é o **Cascadia SS-320-180** com redutor **8:1** e o inversor é o **CM350SiC** (linha 40). O conversor solar passou a ser o **BrightLoop DCHV** (linha 43). A climatização usa **2 Dometic FreshWell 3000 + MaxxFan Deluxe** (linha 49) e o arrefecimento tem **radiador sob medida, 2 ventiladores SPAL VA18, bombas Pierburg CWA 150 e Rheinmetall CWP 50**, sem chiller (linha 50). Geladeira (Dometic RC 10.4M90), cooktop (Dometic CVI1525), vaso (Thetford C223-CS) e películas 3M Crystalline também foram definidos. Os preços abaixo ainda são os da versão anterior; a lista de modelos está em `plan/Inventario_de_Massas_Motorhome_Solar.xlsx`.
+>
+> **Atualização de 29/11/2026 (Planilha Final – Elétrica):** a seção 3.2 foi recotada item a item (R$ 707.674). O trem de força passou a ser o **Cascadia iM-375** (motor e inversor integrados, 73 kg) com redutor **13:1**; as células são **LG E72B** (764 no pack de alta, 191S4P, e 56 no banco de 48 V, 14S4P); a conversão usa **3 × Victron Phoenix 48/5000, 2 × MPPT 250/60, Epic Power EPC 3k5 e Daygreen 48 → 12 V**. As outras subáreas continuam com os preços da v3.
 
 ---
 
@@ -15,17 +17,17 @@ Baseado no **Inventário de Massas — Motorhome Solar (v3)** (`4.469,7 kg` carr
 
 | Subárea | Itens | Massa (kg) | Faixa Estimada — Rota Custo-Benefício (R$) | % do Custo Médio | Principal Alavanca de Economia |
 | :--- | :---: | :---: | :---: | :---: | :--- |
-| **Mecânica** | 37 | 2.049,9 | R$ 76.700 – R$ 129.200 | 29,6% | Painel PRFV+PIR nacional, aço A572 nas longarinas, conjunto rodagem/suspensão de van doadora (Daily/Sprinter) |
-| **Elétrica** | 11 | 1.193,8 | R$ 151.900 – R$ 246.200 | 57,3% | Compra direta de células LFP em lote (DDP), kit 3-em-1 ou powertrain EV de sucata, painéis rígidos nas gavetas |
-| **Térmica** | 4 | 70,0 | R$ 6.200 – R$ 9.650 | 2,3% | Split Inverter 9.000 BTU residencial (via inversor) em vez de AC 12V dedicado; radiador automotivo |
-| **Hidráulica** | 3 | 26,0 | R$ 1.700 – R$ 2.700 | 0,6% | Tanques PEAD rotomoldados de prateleira + PEX nacional |
-| **Interiores** | 25 | 553,9 | R$ 17.950 – R$ 37.950 | 8,1% | Compensado Naval de Paricá (no lugar do choupo), frigobar 220V, Porta Potti, bancos de van usados + base giratória |
-| **Acessórios externos** | 5 | 62,5 | R$ 3.850 – R$ 10.850 | 2,1% | Toldo nacional/saco, degrau manual/nacional, iluminação LED comercial universal |
-| **Total Construtivo** | **85** | **3.956,2** | **R$ 258.300 – R$ 436.550** | **100%** | — |
+| **Mecânica** | 37 | 2.080,3 | R$ 76.700 – R$ 129.200 | 12,0% | Painel PRFV+PIR nacional, aço A572 nas longarinas, conjunto rodagem/suspensão de van doadora (Daily/Sprinter) |
+| **Elétrica** | 16 | 1.357,8 | **R$ 707.674** (cotação de 27/11/2026) | 82,7% | Motor iM-375 e células LG E72B são 70 % do valor e são estimativas; cotar o motor com a Cascadia e as células com um distribuidor |
+| **Térmica** | 12 | 153,6 | R$ 6.200 – R$ 9.650 | 0,9% | Split Inverter 9.000 BTU residencial (via inversor) em vez de AC 12V dedicado; radiador automotivo |
+| **Hidráulica** | 3 | 26,0 | R$ 1.700 – R$ 2.700 | 0,3% | Tanques PEAD rotomoldados de prateleira + PEX nacional |
+| **Interiores** | 25 | 548,0 | R$ 17.950 – R$ 37.950 | 3,3% | Compensado Naval de Paricá (no lugar do choupo), frigobar 220V, Porta Potti, bancos de van usados + base giratória |
+| **Acessórios externos** | 5 | 62,5 | R$ 3.850 – R$ 10.850 | 0,9% | Toldo nacional/saco, degrau manual/nacional, iluminação LED comercial universal |
+| **Total Construtivo** | **98** | **4.228,1** | **R$ 814.100 – R$ 898.000** | **100%** | — |
 | *Carga útil (operacional)* | *11* | *513,5* | *Fora da BOM construtiva* | — | *Ocupantes, água, bagagem, roupas, camping* |
 
 > [!IMPORTANT]
-> **Onde está o dinheiro:** **Elétrica (57%) + Mecânica (30%)** concentram ~87% do custo total. Só as **128 células LFP (128,6 kWh)** + **powertrain EV de 120–150 kW** representam cerca de metade do orçamento do veículo inteiro.
+> **Onde está o dinheiro:** só a **Elétrica** é ~83 % do custo. O **Cascadia iM-375** (R$ 286 mil) e as **820 células LG E72B** dos dois bancos (R$ 209 mil) são quase 60 % do veículo inteiro. Massas e número de itens desta tabela são os da planilha de 29/11/2026; os preços das subáreas fora a Elétrica ainda são os da v3.
 
 ---
 
@@ -113,26 +115,46 @@ Vários materiais especificados na planilha seguem catálogos europeus (caros ou
 
 ---
 
-### 3.2 Elétrica (11 itens — 1.193,8 kg)
+### 3.2 Elétrica (16 itens no inventário — 1.357,8 kg)
 
-> [!WARNING]
-> **Atenção na arquitetura solar ↔ tração:** Os 3 controladores **MPPT 60A** baratos (R$ 500–950 cada) carregam bancos de **12V/24V/48V** (bateria auxiliar). Para injetar energia solar diretamente no pack de tração de **409,6 V**, é necessário um **MPPT Boost de alta tensão** dedicado (ou transferir via inversor AC → entrada AC do OBC, que é mais barato em protótipo porém menos eficiente).
+> [!NOTE]
+> **Recotada em 29/11/2026 com a Planilha Final – Elétrica** (aba Cotação Materiais Elétricos, preços consultados em 27/11/2026). A mesma tabela, com as fórmulas, está na aba **Custos elétricos** de `plan/Inventario_de_Massas_Motorhome_Solar.xlsx`. Câmbio PTAX de venda de 27/11/2026 (US$ 5,543 · € 6,0646 · £ 7,2647 · NOK 0,5652 · AUD 3,6822). Importação formal: II pela TEC, IPI, PIS + COFINS, ICMS de 18 % por dentro e 3 % de despesas aduaneiras; remessa simplificada (até US$ 3.000): II de 60 % e ICMS de 17 %. Método 1 = mercado brasileiro; 2 = importação com frete e impostos; 3 = equipamento equivalente com ajuste %. (E) = estimativa.
 
-| # | Item (Planilha) | Qtd / Massa | Especificação Original | Opção Comercial Econômica (BR / Import.) | Onde Comprar | Custo Est. (R$) |
-| :-: | :--- | :--- | :--- | :--- | :--- | :---: |
-| 38 | Células da bateria de tração | 128 / 716,8 kg | LFP prismática 314 Ah (~5,6 kg), 128S1P = 409,6 V, 128,6 kWh | **128 × EVE MB31 (314 Ah) ou EVE LF280K (280 Ah) Grade A** importadas em lote fechado via DDP marítimo (~R$ 550–750/un nacionalizada; compra varejo ML sai ~R$ 900–1.200/un) | Alibaba (fornecedores verificados EVE: Docan, Basen, Xiho, Amy Wan) / importadores BR | 70.400 – 96.000 |
-| 39 | Caixa do pack, placa fria, BMS e barramentos | 1 / 143,2 kg | Caixa Al + placa fria + BMS + barramentos | Caixa soldada em Al 5052 3 mm + placa fria serpentina Al importada + **BMS HV 128S Master-Slave** (Daly HV / ENNOID / JBD HV) + barramentos cobre flexível + cintas compressão | Serralheria Al + Alibaba (placa fria e BMS HV) | 12.000 – 22.000 |
-| 40 | Motor + redução 15:1 + diferencial | 1 / 120,0 kg | PMSM 120–150 kW | **Opção A (nova):** Kit **3-em-1 PMSM 120–150 kW** (motor+redutor+diferencial, Alibaba US$ 3.300–5.500 FOB → ~R$ 32k–55k nacionalizado)<br>**Opção B (mais barata):** Conjunto usado de **BYD / Nissan Leaf / JAC / Tesla** de leilão/sucata (R$ 20k–38k) | Alibaba (Brogen, Shinegle, Golden Motor, Enpower) ou leilões/CDVs de EVs no Brasil | 28.000 – 55.000 |
-| 41 | Inversor de tração | 1 / 12,0 kg | Carcaça Al fundido (400 V, 120–150 kW) | Controlador PMSM 400V 150kW compatível com o motor *(se comprado em combo com o item 40, reduz para ~R$ 0 adicional; avulso nacionalizado ~R$ 7,5k–14k)* | Mesmo fornecedor do motor (Alibaba / CDV) | 7.500 – 14.000 |
-| 42 | Caixa de alta tensão (PDU) + chave de serviço | 1 / 15,0 kg | Contatores, fusíveis e pré-carga | Caixa metálica IP65 + 3 contatores HV DC (Hongfa/TE/Gigavac 400A) + fusível ultrarrápido aR 500V + resistor pré-carga + chave MSD (manual service disconnect) | Alibaba / AliExpress / distribuidores industriais (WEG/Bussmann/Littelfuse) | 3.500 – 6.500 |
-| 43 | Baía técnica (OBC 11 kW, DC-DC 400/12 V, 3 MPPT, inv. 3 kVA) | 1 / 40,0 kg | Carregador 11 kW, DC-DC 400/12V, 3 MPPT, inv. 3 kVA | **OBC 6,6–11 kW + DC-DC 400→12V "2 em 1"** via Alibaba (R$ 8.500–16.000 nacionalizado) + **3× MPPT 60A** (PowMr/Epever, R$ 1.800–2.800) + **Inversor Senoidal Pura 3.000W** (Jinsi/Flach/Epever, R$ 1.000–1.800) | Alibaba (OBC+DCDC) + Mercado Livre / Minha Casa Solar (MPPT e Inversor) | 11.300 – 20.600 |
-| 44 | Bateria auxiliar 12 V | 1 / 22,0 kg | LFP 200 Ah (2,6 kWh) | Bateria **LiFePO4 12V 200Ah** pronta (Enershare, FelicitySolar, Inohouse) **ou** 4× células 200Ah + BMS JK 200A | Mercado Livre / Minha Casa Solar | 3.000 – 4.200 |
-| 45 | Chicotes AT (35–70 mm²) e BT | 1 / 60,0 kg | Cobre + isolação | Cabo laranja HV blindado 35–50 mm² (importado/nacional) + conectores HV (Amphenol/Degson) + cabos flexíveis cobre BT (4–35 mm²) + disjuntores DC/terminais | Alibaba (cabo/conectores HV) + lojas elétricas BR (Sil/Cobrecom) | 4.000 – 7.500 |
-| 46 | Tomada de carga CCS2 + tampa | 1 / 3,0 kg | Entrada CCS2 c/ cabos até a baía | Inlet **CCS2 200A** automotivo com cabos 50–70 mm² + atuador trava 12V + tampa | Alibaba / AliExpress | 1.200 – 2.400 |
-| 47 | Módulos solares do painel fixo | 8,83 m² / 30,9 kg | Módulos leves sem vidro, 3,5 kg/m² (~1,6–1,8 kWp) | **8–9 × Painéis semiflexíveis ETFE 200 W** (evitar PET barato que amarela; ETFE dura bem no sol) | Mercado Livre, Shopee, Alibaba (lote), lojas RV | 5.500 – 9.000 |
-| 48 | Módulos solares das gavetas | 8,84 m² / 30,9 kg | Módulos leves sem vidro (2 gavetas 3,40×1,30 m) | **8–9 × Painéis semiflexíveis ETFE 200 W** (R$ 5.500–9.000). *Alternativa muito mais barata (como as gavetas são planas): 4× painéis rígidos convencionais 450–550 W por ~R$ 2.200–3.200 (porém +60 kg)* | Idem acima / distribuidoras solares BR | 5.500 – 9.000 |
+| # | Item | Modelo | Qtd | Preço unitário de origem | Unitário no Brasil (R$) | Total (R$) | Método |
+| :-: | :--- | :--- | :-: | :--- | ---: | ---: | :--- |
+| 1 | Motor + inversor de tração integrado | Cascadia Motion iM-375 (400 kW / 580 N·m pico) | 1 | USD 31.990,00 (importação formal) | 286.208,37 | **286.208,37** | 3 · equivalente (E) |
+| 2 | Células do pack de alta (191S4P) | LG E72B NCMA 72,6 Ah | 764 | USD 21,90 (importação formal) | 255,04 | **194.853,65** | 3 · equivalente (E) |
+| 3 | Células do banco de baixa (14S4P) | LG E72B NCMA 72,6 Ah | 56 | USD 21,90 (importação formal) | 255,04 | **14.282,47** | 3 · equivalente (E) |
+| 4 | Painel solar | Trina Vertex S+ TSM-NEG18R.28 (509 W) | 4 | R$ 632,38 | 632,38 | **2.529,54** | 3 · equivalente (E) |
+| 5 | Painel solar | Sungi SNG-ECOLIVING HC 400 W (moldura preta) | 4 | R$ 384,89 | 384,89 | **1.539,56** | 3 · equivalente (E) |
+| 6 | Controlador de carga solar MPPT | Victron SmartSolar MPPT 250/60-Tr (SCC125060210) | 2 | R$ 4.573,60 | 4.573,60 | **9.147,20** | 1 · Brasil |
+| 7 | DC/DC bidirecional isolado (pack ↔ 48 V) | Epic Power EPC 3k5 648i | 1 | NOK 87.832,06 (importação formal) | 96.145,77 | **96.145,77** | 3 · equivalente (E) |
+| 8 | Inversor DC/AC 48 V → 230 V | Victron Phoenix Inverter 48/5000 | 3 | EUR 985,93 (importação formal) | 12.331,02 | **36.993,06** | 2 · importação |
+| 9 | Interface de configuração do inversor | Victron MK3-USB (VE.Bus para USB) | 1 | R$ 830,30 | 830,30 | **830,30** | 1 · Brasil |
+| 10 | DC/DC 48 V → 12 V | Daygreen 36/48 V → 12 V 150 A 1800 W | 1 | USD 300,00 (remessa simplificada) | 3.686,43 | **3.686,43** | 2 · importação |
+| 11 | BMS do pack de alta | Orion BMS 2: Main 108 + Remote 84 células, Hall 1000 A, CANdapter | 1 | EUR 2.352,40 (remessa simplificada) | 31.626,64 | **31.626,64** | 2 · importação (E) |
+| 12 | BMS do banco de baixa | JK PB2A16S30P (8–16S, 300 A, CAN) | 1 | R$ 1.628,42 | 1.628,42 | **1.628,42** | 1 · Brasil |
+| 13 | VCU / gateway CAN do Epic | ESP32 DevKit (ESP32-WROOM-32) | 1 | R$ 46,06 | 46,06 | **46,06** | 1 · Brasil |
+| 14 | Transceptor CAN | SN65HVD230 (kit com 3 peças) | 1 | R$ 85,31 | 85,31 | **85,31** | 1 · Brasil |
+| 15 | Tomada de recarga do veículo | Inlet CCS2 200 A | 1 | AUD 378,00 (remessa simplificada) | 3.085,59 | **3.085,59** | 2 · importação |
+| 16 | Controlador de recarga CCS (EVCC) | Foccci (openinverter) + caixa e conectores | 1 | EUR 480,00 (remessa simplificada) | 6.453,32 | **6.453,32** | 2 · importação |
+| 17 | Contatores DC de recarga | TE Kilovac LEV200 500 A 900 V | 2 | GBP 144,82 (remessa simplificada) | 2.332,31 | **4.664,62** | 2 · importação |
+| 18 | Contatores principais (+ e −) | TE Kilovac LEV200 500 A 900 V | 2 | GBP 144,82 (remessa simplificada) | 2.332,31 | **4.664,62** | 2 · importação |
+| 19 | Contator de pré-carga | Contator HV de baixa corrente (equivalente ao LEV200) | 1 | GBP 101,37 (remessa simplificada) | 1.632,62 | **1.632,62** | 3 · equivalente (E) |
+| 20 | Resistor de pré-carga | EV West EVW-PCR (400 V), 2 em série | 2 | USD 36,00 (remessa simplificada) | 442,37 | **884,74** | 2 · importação |
+| 21 | Fusível principal do pack | Eaton FWE-500A (500 A, 1000 V dc) | 1 | GBP 415,13 (remessa simplificada) | 6.685,62 | **6.685,62** | 2 · importação |
 
-**Subtotal Elétrica (11 itens):** **R$ 151.900 – R$ 246.200**
+**Subtotal Elétrica: R$ 707.673,90**
+
+| Método | Total (R$) | Participação |
+| :--- | ---: | ---: |
+| 1 · mercado brasileiro | 11.737,29 | 1,7 % |
+| 2 · importação com frete e impostos | 98.744,63 | 14,0 % |
+| 3 · equipamento equivalente | 597.191,97 | 84,4 % |
+| Itens marcados como estimativa | 628.818,61 | 88,9 % |
+
+> [!IMPORTANT]
+> O motor (R$ 286 mil) e as 820 células LG E72B dos dois bancos (R$ 209 mil) somam 70 % do custo da Elétrica, e os dois são estimativas: a Cascadia não divulga o preço do iM-375 e a LG não vende a E72B no varejo. Ficaram fora da cotação os chicotes AT e BT, a caixa do pack, a caixa do banco de 48 V e um carregador de bordo para recarga em CA.
 
 ---
 
@@ -226,7 +248,7 @@ Se o objetivo do grupo for apresentar o **menor custo viável** (ou construir um
 
 | Pendência da Planilha | Recomendação Mais Econômica | Motivo |
 | :--- | :--- | :--- |
-| **Célula 314 Ah (MB31) vs 280 Ah (LF280K)** | **EVE LF280K (280 Ah)** ou **MB31 (314 Ah)** — cotar ambos em R$/kWh | A LF280K tem mais estoque global e costuma ter o menor R$/kWh em lote; a MB31 ganha +13% de energia no mesmo volume. |
-| **Barramento auxiliar 12 V (22 kg) vs 48 V (89 kg)** | **12 V (ou 24 V) com LFP 200 Ah** | Muito mais barato (~R$ 3,5k vs ~R$ 12k+ no banco de 15 kWh em 48 V) e compatível com bombas, LEDs e acessórios automotivos sem conversores extras. |
+| ~~Célula 314 Ah (MB31) vs 280 Ah (LF280K)~~ | **Decidido:** LG E72B NCMA 72,6 Ah, 191S4P (Planilha Final – Elétrica) | 203,6 kWh em 692 kg de células. |
+| ~~Barramento auxiliar 12 V (22 kg) vs 48 V (89 kg)~~ | **Decidido:** banco de 48 V com 56 × LG E72B (14S4P, 14,9 kWh, 50,7 kg) e DC/DC Daygreen para 12 V | Banco de baixa custa R$ 15,9 mil (células + BMS JK). |
 | **Boiler 10 L + inv. 3 kVA vs Chuveiro 5 kW + inv. 9,6 kW** | **Boiler 10 L + Inversor 3 kVA** | Um inversor 3 kVA custa ~R$ 1.000–1.800; já um inversor ≥ 9,6 kW + fiação/banco compatível custaria R$ 7.000–15.000+. O boiler 10 L (R$ 1.800–2.300) sai muito mais barato no sistema total. |
 | **Pneus 245/70 R17.5 (136/134)** | **Manter 245/70 R17.5 (rodas aço 17,5×6,75)** | É o pneu comercial de carga mais barato e fácil de achar no Brasil para suportar `4.470–5.000 kg` com folga de segurança (2.240 kg/roda). |
