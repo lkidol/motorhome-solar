@@ -8,7 +8,8 @@ Entrega: 02/12/2026.
 
 | Pasta | Conteúdo |
 |---|---|
-| `docs/` | Estado do projeto, decisões e roteiro de render no Blender |
+| `docs/` | Estado do projeto, decisões, roteiro de render no Blender e passo a passo do Ansys Fluent (`FLUENT.md`) |
+| `cad/` | STL de todas as peças (`cad/stl/`, uma por arquivo) e conjuntos prontos para o Fluent (`cad/cfd/`: aerodinâmica, radiador e placa fria) |
 | `site/` | Portal do produto e configurador 3D (`index.html`, `configurador.html`, `img/`, `tex/`, `props/`, `modelos/`, JSONs de malha), além de ferramentas de build (`build.py`, `main.js`, `debug.js`, `modelos.json`) e versões anteriores |
 | `site/video/` | Vídeo do topo da página (`heroi.webm`, `heroi.mp4` e o pôster `heroi.jpg`) |
 | `site/props/` | Objetos decorativos do interior (Poly Haven, CC0) em GLB com malha comprimida (meshopt) e texturas de 512 px embutidas. Só baixam quando alguém olha o interior |
@@ -18,7 +19,7 @@ Entrega: 02/12/2026.
 | `plan/` | `Inventario_de_Massas_Motorhome_Solar.xlsx`: exportação da planilha oficial do Google (Inventário de Massas — Motorhome Solar). `atualiza.py` só gera a versão antiga, com outro nome |
 | `geo/` | Geometria da carroceria e do traçado do LED (scripts e dados) |
 | `teste/` | Scripts de teste visual e de verificação do interior (Playwright) |
-| `ferramentas/` | Patches usados nas versões do site, geração de relevos e o vídeo do topo do site (`filme.js`, `filme.sh`) |
+| `ferramentas/` | Patches usados nas versões do site, geração de relevos, vídeo do topo do site (`filme.js`, `filme.sh`) e exportação para CAD/CFD (`exporta_stl.js`, `gera_cfd.py`) |
 | `dados/` | Dados de referência: `malha.json`, `detalhes.json`, `relevos.json` e `ph_models.json` |
 
 ## Como rodar
