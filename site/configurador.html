@@ -269,7 +269,7 @@ body.tecnico .passos{visibility:hidden}
 
 /* ---------- modo render (?shot) e vitrine (?vitrine, embutida no site) ---------- */
 body.shot, body.vitrine{--stage-a:#2b3137;--stage-b:#06080a;background:#06080a}
-body.shot .top, body.shot .painel, body.shot .ficha, body.shot .cams, body.shot .dica-vp, body.shot #info, body.shot #labels, body.shot #fp, body.shot .carregando,
+body.shot .top, body.shot .painel, body.shot .ficha, body.shot .cams, body.shot .dica-vp, body.shot #info, body.shot #labels, body.shot #fp, body.shot .carregando, body.shot #tip,
 body.vitrine .top, body.vitrine .painel, body.vitrine .ficha, body.vitrine .cams, body.vitrine #info{display:none!important}
 body.shot .app, body.vitrine .app{display:block}
 body.shot #vp::after, body.vitrine #vp::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(120% 95% at 50% 52%,transparent 55%,rgba(0,0,0,.55) 100%)}
@@ -391,7 +391,7 @@ body.dentro .doca,body.dentro .cenas-vitrine{display:none}
       <h1>Motorhome elétrico para duas pessoas</h1>
       <dl class="stats">
         <div><dt>de comprimento</dt><dd>7,00 m</dd></div>
-        <div><dt>de bateria NCM</dt><dd>203,6 kWh</dd></div>
+        <div><dt>de bateria NCMA</dt><dd>203,6 kWh</dd></div>
         <div><dt>de solar rodando</dt><dd id="st-rod">–</dd></div>
         <div><dt>de solar parado</dt><dd id="st-est">–</dd></div>
       </dl>
@@ -460,17 +460,20 @@ body.dentro .doca,body.dentro .cenas-vitrine{display:none}
         <h2 id="h-p1" tabindex="-1">Energia</h2>
         <p class="lead">A bateria fica no piso duplo e o teto inteiro gera energia, inclusive em movimento.</p>
         <dl class="ficha-t">
-          <div><dt>Bateria de tração</dt><dd>203,6 kWh NCM · 764 células</dd></div>
-          <div><dt>Recarga na tomada CCS2</dt><dd>80 kW em CC · 11 kW em CA</dd></div>
+          <div><dt>Bateria de tração</dt><dd>203,6 kWh NCMA · 764 × LG E72B · 700 V</dd></div>
+          <div><dt>Motor</dt><dd>Cascadia iM-375 · 400 kW de pico · 13:1</dd></div>
+          <div><dt>Autonomia a 90 km/h</dt><dd>≈ 388 km (473 Wh/km)</dd></div>
+          <div><dt>Recarga na tomada CCS2</dt><dd>80 kW em CC</dd></div>
           <div><dt>Arrefecimento da bateria</dt><dd>Placas frias no radiador do motor</dd></div>
-          <div><dt>Inversor para a casa</dt><dd>3 kVA</dd></div>
-          <div><dt>Painel fixo no teto</dt><dd><span data-area="fixo">–</span> m²</dd></div>
+          <div><dt>Banco da casa</dt><dd>48 V · 14,9 kWh · 56 × LG E72B</dd></div>
+          <div><dt>Inversores para a casa</dt><dd>3 × Victron Phoenix 48/5000 · 12 kW</dd></div>
+          <div><dt>Painel fixo no teto</dt><dd>4 × Trina 509 W · 2,0 kWp</dd></div>
         </dl>
         <fieldset class="grupo">
           <legend>Pacote solar</legend>
           <div class="opcoes">
-            <button class="op lin" data-opt="solar:fixo"><span class="tx"><b>Teto solar fixo</b><span><span data-area="fixo">–</span> m² gerando o tempo todo</span></span><em data-preco="solar:fixo"></em></button>
-            <button class="op lin" data-opt="solar:gavetas"><span class="tx"><b>Teto + 2 gavetas extensíveis</b><span><span data-area="total">–</span> m² com o carro parado</span></span><em data-preco="solar:gavetas"></em></button>
+            <button class="op lin" data-opt="solar:fixo"><span class="tx"><b>Teto solar fixo</b><span>4 × Trina Vertex S+ 509 W · 2,0 kWp gerando o tempo todo</span></span><em data-preco="solar:fixo"></em></button>
+            <button class="op lin" data-opt="solar:gavetas"><span class="tx"><b>Teto + 2 gavetas extensíveis</b><span>+ 4 × Sungi 400 W · 3,6 kWp com o carro parado</span></span><em data-preco="solar:gavetas"></em></button>
           </div>
         </fieldset>
         <button class="btn-2 btn-full" id="gav-btn" aria-pressed="false">Abrir as gavetas solares</button>
@@ -574,11 +577,12 @@ body.dentro .doca,body.dentro .cenas-vitrine{display:none}
         <h2 id="h-p5" tabindex="-1">Seu Motorhome Solar</h2>
         <p class="lead">Confira as escolhas. Clique numa etapa no topo para trocar qualquer item.</p>
         <ul class="res" id="res"></ul>
-        <p class="nota">Preços ilustrativos para o projeto da disciplina. O custo real sai do item 24 do memorial.</p>
+        <p class="nota">Preço = custo estimado de materiais e componentes, sem mão de obra: a parte elétrica pela cotação de 27/11/2026 (R$ 707.674) e as outras subáreas pelo levantamento de materiais. Pintura, rodas e acabamentos internos são ilustrativos.</p>
         <h3 style="font-size:15px;font-weight:650;margin:0 0 10px">De série em todas as versões</h3>
         <ul class="serie">
           <li>Carroceria em painel sanduíche de 30 mm com núcleo de PIR</li>
-          <li>Motor traseiro Cascadia com redução 8:1; um radiador sob medida resfria motor, inversor e bateria, sem chiller</li>
+          <li>Cascadia iM-375 traseiro (motor e inversor integrados, 400 kW de pico) com redução 13:1; um radiador sob medida resfria o motor e a bateria, sem chiller</li>
+          <li>Banco de 48 V de 14,9 kWh para a casa, com 3 inversores Victron de 4 kW e 2 controladores solares MPPT</li>
           <li>Dois Dometic FreshWell 3000 sob o painel e MaxxFan no teto traseiro, deixando o resto do teto livre para o solar</li>
           <li>Películas 3M Crystalline: CR 70 na cabine e CR 30 na porta de entrada e na janela da sala</li>
           <li>Freios a disco ventilados (referência Iveco Daily 70C15, Ø 306 mm)</li>
@@ -625,8 +629,9 @@ body.dentro .doca,body.dentro .cenas-vitrine{display:none}
           <li>O painel fixo fica 8 cm acima do teto para guardar as gavetas solares. A altura total sobe para ≈ 2,47 m.</li>
           <li>A traseira afunila: a cama de 1,9 m de largura só cabe até 6,6 m da frente.</li>
           <li>Os relevos externos somam até 7 cm por lado: largura total ≈ 2,34 m nos para-lamas (limite legal 2,60 m).</li>
-          <li>Renomear o bloco da bateria para NCM de 203,6 kWh e incluir as duas placas frias (1250 × 1560 × 6 mm).</li>
-          <li>Atualizar o motor e o redutor com as dimensões do redutor 8:1 comercial, quando for definido (hipótese: 450 × 350 × 300 mm, 60 kg).</li>
+          <li>Confirmar com a Cascadia as medidas do iM-375 e escolher o redutor 13:1 comercial: hoje os dois são volumes reservados.</li>
+          <li>Confirmar as medidas do Epic EPC 3k5 e do Daygreen e prever ventilação para o rack de conversores e os 3 inversores debaixo da cama.</li>
+          <li>Escolher um carregador de bordo se a recarga em CA continuar no projeto (a cotação só tem recarga em CC).</li>
           <li>Aumentar a altura da tomada de ar do radiador (840 × 280 mm atende até 33 °C de ambiente).</li>
           <li>Abrir no teto o furo de 356 × 356 mm do MaxxFan.</li>
           <li>Traçar os cabos de fase e as mangueiras de arrefecimento (16 m) e posicionar bombas, válvula de 3 vias e reservatório.</li>
@@ -683,18 +688,20 @@ const CORES = { cama:'#e9e3d6', banho:'#dfe6ea', gel:'#b9c6ce', piso:'#a99a86', 
 const DETALHES = {"modulos": [{"lado": 1, "nome": "baixo", "frente": [0.1477, 0.68, 0.8641], "eixo": [0.7944, 0.0, -0.6074], "r": 0.042, "comp": 0.05}, {"lado": 1, "nome": "alto", "frente": [0.148, 0.82, 0.8641], "eixo": [0.7944, 0.0, -0.6074], "r": 0.042, "comp": 0.05}, {"lado": -1, "nome": "baixo", "frente": [0.1477, -0.68, 0.8641], "eixo": [0.7944, 0.0, -0.6074], "r": 0.042, "comp": 0.05}, {"lado": -1, "nome": "alto", "frente": [0.148, -0.82, 0.8641], "eixo": [0.7944, 0.0, -0.6074], "r": 0.042, "comp": 0.05}], "retro": [{"lado": 1, "parede": 1.1017, "base": [[1.585, 1.705], [1.43, 1.53]], "braco": [[1.62, 1.67], [1.462, 1.498], 0.115], "pod": [[1.55, 1.7], [1.435, 1.525], 0.075]}, {"lado": -1, "parede": 1.1017, "base": [[1.585, 1.705], [1.43, 1.53]], "braco": [[1.62, 1.67], [1.462, 1.498], 0.115], "pod": [[1.55, 1.7], [1.435, 1.525], 0.075]}], "limp": [{"lamina": [[0.4087, 0.22, 1.2285], [0.4087, 0.33, 1.2287], [0.4087, 0.44, 1.2289], [0.4087, 0.55, 1.2291], [0.4087, 0.66, 1.2293], [0.4087, 0.77, 1.2295], [0.4087, 0.88, 1.2296]], "pivo": [0.272, 0.55, 1.0702]}, {"lamina": [[0.4087, -0.63, 1.2287], [0.4087, -0.52, 1.2285], [0.4087, -0.41, 1.2283], [0.4087, -0.3, 1.2282], [0.4087, -0.19, 1.2282], [0.4087, -0.08, 1.2282], [0.4087, 0.03, 1.2283]], "pivo": [0.272, -0.3, 1.0702]}], "normal_vidro": [-0.7073, 0.0, 0.707]};
 
 const COMPONENTES = [
-  {"id": "bat", "grupo": "eletrico", "nome": "Bateria de tração 203,6 kWh NCM (764 células, 2 placas frias)", "s": [2.0, 3.6], "x": [-0.65, 0.65], "h": [0.03, 0.29], "nota": "1,60 × 1,30 × 0,26 m no piso duplo, centrada a 2,8 m da frente. 764 células pouch equivalentes à LG E65D (3,67 V; 692 kg) em duas camadas, cada uma sobre uma placa fria de alumínio de 1250 × 1560 × 6 mm (120 canais, 5 L/min por placa, 19,4 kg) com gap filler de 1,5 mm. Resfriada pelo mesmo radiador do motor, sem chiller: acima de 35 °C de ambiente o BMS limita a carga rápida (55 kW a 40 °C)."},
-  {"id": "hv", "grupo": "eletrico", "nome": "Caixa de alta tensão + chave de serviço", "s": [3.65, 3.95], "x": [0.35, 0.75], "h": [0.05, 0.25], "nota": "Contatores, fusíveis e pré-carga. Acesso por alçapão no piso."},
-  {"id": "inv", "grupo": "eletrico", "nome": "Inversor de tração Cascadia CM350SiC", "s": [5.5, 5.8], "x": [-0.2, 0.2], "h": [0.33, 0.48], "nota": "~0,4 × 0,3 × 0,15 m, junto ao motor. Refrigerado a líquido (entrada do fluido ≤ 60 °C). A corrente contínua fica limitada em ≈ 400 A por causa dos cabos de fase (com 500 A o cabo passa de 180 °C)."},
-  {"id": "baia", "grupo": "eletrico", "nome": "Baía técnica (carregador 11 kW CA, DC-DC, conversor solar BrightLoop DCHV, inversor 3 kVA, bateria 12 V)", "s": [5.7, 6.35], "x": [0.05, 0.9], "h": [0.52, 0.78], "nota": "Debaixo da cama, com tampa pelo lado esquerdo. Recebe os cabos que descem do teto. O conversor solar BrightLoop DCHV (97 %) é refrigerado a líquido no mesmo circuito do motor."},
-  {"id": "ccs", "grupo": "eletrico", "nome": "Tomada de carga CCS2 (11 kW CA · 80 kW CC)", "s": [6.0, 6.18], "x": [0.92, 0.99], "h": [0.95, 1.1], "nota": "Lado esquerdo, atrás de uma tampinha, perto da baía técnica. A carga de 80 kW em CC vai direto para a bateria; acima de 35 °C de ambiente o BMS reduz a potência."},
+  {"id": "bat", "grupo": "eletrico", "nome": "Bateria de tração 203,6 kWh NCMA (764 × LG E72B, 191S4P)", "s": [2.0, 3.6], "x": [-0.65, 0.65], "h": [0.03, 0.29], "nota": "1,60 × 1,30 × 0,26 m no piso duplo, centrada a 2,8 m da frente. 764 células pouch LG E72B NCMA (72,6 Ah, 3,67 V, 0,906 kg; 692 kg) em 191S4P: 573 a 796 V, 700 V nominal, 2.200 A de pico. Duas camadas, cada uma sobre uma placa fria de alumínio de 1250 × 1560 × 6 mm (120 canais, 5 L/min por placa, 19,4 kg) com gap filler de 1,5 mm. BMS Orion BMS 2 (Main 108 + Remote 84 células, sensor Hall de 1000 A). Resfriada pelo mesmo radiador do motor, sem chiller: acima de 35 °C de ambiente o BMS limita a carga rápida (55 kW a 40 °C). Cotação: R$ 194,9 mil nas células e R$ 31,6 mil no BMS."},
+  {"id": "hv", "grupo": "eletrico", "nome": "Caixa de alta tensão: contatores, pré-carga e fusível", "s": [3.65, 3.95], "x": [0.35, 0.75], "h": [0.05, 0.25], "nota": "4 × TE Kilovac LEV200 (500 A, 900 V): 2 principais (+ e −) e 2 da recarga em CC; contator de pré-carga com 2 resistores EV West EVW-PCR em série; fusível Eaton FWE-500A (500 A, 1000 V CC) e chave de serviço. Acesso por alçapão no piso. Cotação: R$ 18,5 mil."},
+  {"id": "conv", "grupo": "eletrico", "nome": "Conversores: Epic EPC 3k5, Daygreen 48 → 12 V e 2 MPPT Victron 250/60", "s": [5.31, 5.74], "x": [0.28, 0.54], "h": [0.42, 0.66], "forma": "partes", "partes": [[[5.31, 5.56], [0.28, 0.375], [0.42, 0.605]], [[5.31, 5.56], [0.39, 0.485], [0.42, 0.605]], [[5.58, 5.74], [0.28, 0.54], [0.42, 0.54]], [[5.58, 5.74], [0.28, 0.54], [0.555, 0.655]], [[5.31, 5.56], [0.28, 0.485], [0.615, 0.66]]], "nota": "Debaixo da cama, entre o motor e a caixa de roda esquerda. Na frente, 2 × Victron SmartSolar MPPT 250/60-Tr (185 × 250 × 95 mm, 3 kg cada) em pé carregam o banco de 48 V com os painéis. Atrás, o Epic Power EPC 3k5 648i (DC/DC bidirecional isolado de 3,5 kW entre o pack e o banco de 48 V, 98 %, 6 kg) e, em cima dele, o Daygreen de 150 A / 1800 W para os 12 V (6,3 kg); sobre os MPPT, o Foccci (recarga CCS), o ESP32 (VCU e gateway CAN) e a interface MK3-USB. As medidas do Epic e do Daygreen são hipótese. Cotação: R$ 116,4 mil, R$ 96,1 mil só no Epic."},
+  {"id": "inv230", "grupo": "eletrico", "nome": "Inversores 3 × Victron Phoenix 48/5000 (48 V → 230 V)", "s": [5.36, 6.138], "x": [-0.222, 0.964], "h": [0.29, 0.695], "forma": "partes", "partes": [[[5.81, 6.138], [0.06, 0.504], [0.455, 0.695]], [[5.81, 6.138], [0.52, 0.964], [0.455, 0.695]], [[5.36, 5.688], [-0.222, 0.222], [0.29, 0.53]]], "nota": "Três Phoenix Inverter 48/5000 (4 kW contínuos e 10 kW de pico cada, 95 %, 444 × 328 × 240 mm, 30 kg) em paralelo no banco de 48 V: atendem os 8,6 kW em CA da casa com 25 % de folga (2 FreshWell, cooktop e tomadas). Dois ficam lado a lado atrás da caixa de roda esquerda, debaixo da cama, com tampa pelo lado esquerdo; o terceiro fica no meio, logo atrás do redutor. Cotação: R$ 37,0 mil."},
+  {"id": "bat48", "grupo": "eletrico", "nome": "Banco de 48 V: 56 × LG E72B (14S4P, 14,9 kWh) + BMS JK", "s": [5.25, 5.65], "x": [-0.54, -0.27], "h": [0.4, 0.66], "nota": "14S4P: 42,0 a 58,4 V (51,4 V nominal), 290 Ah, 14,9 kWh (11,9 kWh úteis com 80 % de descarga), 50,7 kg de células e até 580 A. Alimenta a casa (21,1 kWh por dia) e recebe energia do solar pelos MPPT e do pack de tração pelo Epic. BMS JK PB2A16S30P (300 A, CAN). Caixa de 0,40 × 0,28 × 0,26 m (hipótese), debaixo da cama, entre o motor e a caixa de roda direita. Cotação: R$ 15,9 mil."},
+  {"id": "ccs", "grupo": "eletrico", "nome": "Tomada de carga CCS2 (80 kW em CC)", "s": [6.0, 6.18], "x": [0.92, 0.99], "h": [0.95, 1.1], "nota": "Inlet CCS2 de 200 A no lado esquerdo, atrás de uma tampinha. A recarga em CC vai direto para a bateria, comandada pelo Foccci (DIN 70121) e pelos dois contatores de recarga; acima de 35 °C de ambiente o BMS reduz a potência. A cotação não inclui carregador de bordo, então não há recarga em CA. Cotação: R$ 3,1 mil."},
   {"id": "agua", "grupo": "agua", "nome": "Água limpa (~100 L)", "s": [3.98, 4.48], "x": [-1.0, -0.1], "h": [0.04, 0.28], "nota": "0,50 × 0,90 × 0,24 m. No piso duplo, à frente do eixo traseiro e dentro do isolamento."},
   {"id": "cinza", "grupo": "agua", "nome": "Água cinza (~80 L)", "s": [3.98, 4.48], "x": [0.1, 0.85], "h": [0.04, 0.28], "nota": "0,50 × 0,75 × 0,24 m, ao lado da água limpa."},
   {"id": "boiler", "grupo": "agua", "nome": "Boiler + bomba d'água", "s": [2.78, 3.18], "x": [0.62, 1.0], "h": [0.33, 0.75], "nota": "Dentro do gabinete da cozinha, perto da pia e do banheiro."},
-  {"id": "rad", "grupo": "agua", "nome": "Radiador sob medida + 2 ventiladores SPAL VA18 de 16″", "s": [0.15, 0.34], "x": [-0.44, 0.44], "h": [0.33, 0.755], "nota": "Módulo de 880 × 175 × 420 mm projetado para o motorhome (item 35): núcleo de alumínio brasado 800 × 400 × 66 mm, fluxo cruzado em 4 passes, UA = 622 W/K, rejeita 15,6 kW. Ventiladores aspirantes, 5.470 m³/h juntos. Um só circuito resfria motor, inversor, conversor solar e bateria (sem chiller): bomba Pierburg CWA 150, bomba da bateria Rheinmetall CWP 50, válvula de 3 vias, reservatório de 1 L, 16 m de mangueira e 19,8 L de etilenoglicol 50 %."},
-  {"id": "ac", "grupo": "agua", "nome": "Climatização: 2 × Dometic FreshWell 3000 + dutos", "s": [0.32, 0.948], "x": [-0.41, 0.41], "h": [0.04, 0.73], "nota": "No lugar da antiga caixa do ar-condicionado, sob o painel. Cada unidade: 628 × 400 × 286 mm, 21 kg, 990 W em 230 V, 2,7 kW de frio e 3,0 kW de calor (COP 2,73). Os dutos de insuflamento sobem até o painel; o condensador troca ar pelo fundo (2 grelhas) e o condensado sai por um dreno no fundo. Com as películas 3M, a carga de frio cai de 4,5 para 3,5 kW. Com o cooktop ligado junto, a demanda passa de 4,3 kW, acima do inversor de 3 kVA."},
-  {"id": "motor", "grupo": "mecanico", "nome": "Motor Cascadia SS-320-180 + redutor 8:1 com diferencial", "s": [4.85, 5.35], "x": [-0.25, 0.25], "h": [0.165, 0.665], "nota": "Volume do STL mantido (0,5 × 0,5 × 0,5 m); a peça passou de 15:1 para 8:1. Redutor comercial a definir: hipótese de 450 × 350 × 300 mm, 60 kg e 2,5 L de Mobilube 1 SHC 75W-90. O motor é lubrificado e resfriado por ATF (≈ 4,6 L) com bomba auxiliar de óleo Cascadia; o controle reduz a potência para ≈ 60 kW se o óleo do redutor passar de 110 °C. Assenta no fundo, que sobe a partir de 4,75 m; os semieixos trabalham inclinados."},
-  {"id": "cabosFase", "grupo": "eletrico", "nome": "Cabos de fase U, V e W (Coroplast 9-2611, 70 mm²)", "s": [5.34, 5.52], "x": [-0.08, 0.08], "h": [0.4, 0.58], "forma": "cabos", "nota": "Blindados, Ø 18,2 mm, T180, afastados por presilhas (não em trevo). Ar a 60 °C no compartimento: 128,5 °C no condutor no pior caso, em trevo (limite 180 °C); 279,7 A eficazes. O de 50 mm² fica no limite. Blindagem aterrada nas duas pontas."},
+  {"id": "rad", "grupo": "agua", "nome": "Radiador sob medida + 2 ventiladores SPAL VA18 de 16″", "s": [0.15, 0.34], "x": [-0.44, 0.44], "h": [0.33, 0.755], "nota": "Módulo de 880 × 175 × 420 mm projetado para o motorhome (item 35): núcleo de alumínio brasado 800 × 400 × 66 mm, fluxo cruzado em 4 passes, UA = 622 W/K, rejeita 15,6 kW. Ventiladores aspirantes, 5.470 m³/h juntos. Um só circuito resfria o iM-375 (motor e inversor) e a bateria (sem chiller): bomba Pierburg CWA 150, bomba da bateria Rheinmetall CWP 50, válvula de 3 vias, reservatório de 1 L, 16 m de mangueira e 19,8 L de etilenoglicol 50 %."},
+  {"id": "ac", "grupo": "agua", "nome": "Climatização: 2 × Dometic FreshWell 3000 + dutos", "s": [0.32, 0.948], "x": [-0.41, 0.41], "h": [0.04, 0.73], "nota": "No lugar da antiga caixa do ar-condicionado, sob o painel. Cada unidade: 628 × 400 × 286 mm, 21 kg, 990 W em 230 V, 2,7 kW de frio e 3,0 kW de calor (COP 2,73). Os dutos de insuflamento sobem até o painel; o condensador troca ar pelo fundo (2 grelhas) e o condensado sai por um dreno no fundo. Com as películas 3M, a carga de frio cai de 4,5 para 3,5 kW. Com o cooktop ligado junto, a demanda chega a 4,3 kW, dentro dos 12 kW contínuos dos 3 inversores Phoenix."},
+  {"id": "motor", "grupo": "mecanico", "nome": "Cascadia iM-375: motor e inversor integrados", "s": [4.85, 5.25], "x": [-0.21, 0.21], "h": [0.36, 0.665], "nota": "Módulo iM-375 (motor SS-250-115 + inversor CM350DZ): 400 kW e 580 N·m de pico por 30 s, 175 kW e 300 N·m contínuos, 12.000 rpm, 200 a 850 V CC, 95 % de eficiência, 73 kg. Com os 400 A da bateria o pico fica em 210 kW no eixo. Como o inversor vem no módulo, não há cabos de fase expostos: do pack chegam só os dois cabos CC. Refrigerado a líquido no circuito do radiador. As medidas são um volume reservado (a Cascadia não publica o desenho). Cotação: R$ 286,2 mil (estimativa feita a partir do iM-225)."},
+  {"id": "redutor", "grupo": "mecanico", "nome": "Redutor 13:1 + diferencial", "s": [5.0, 5.32], "x": [-0.25, 0.25], "h": [0.2, 0.36], "nota": "Redução fixa de 13:1 (Planilha Final – Elétrica): 580 × 13 = 7,5 kN·m nas rodas no pico e 136 km/h a 12.000 rpm. No eixo traseiro (5,2 m); o fundo sobe a partir de 4,75 m e os semieixos trabalham inclinados. Modelo comercial a definir: medidas e massa de 40 kg são hipótese."},
+  {"id": "cabosCC", "grupo": "eletrico", "nome": "Cabos CC de alta tensão (caixa AT → iM-375)", "s": [3.95, 4.88], "x": [0.0, 0.43], "h": [0.13, 0.43], "forma": "cabos", "nota": "Dois cabos (+ e −) Coroplast 70 mm² blindados, Ø 18,2 mm, T180, da caixa de alta tensão até o iM-375, passando entre os tanques de água no piso duplo e entrando pela tampa do motor. Com o inversor integrado ao motor, os antigos cabos de fase U, V e W ficaram dentro do módulo."},
   {"id": "direcao", "grupo": "mecanico", "nome": "Caixa de direção + freios", "s": [0.95, 1.1], "x": [-0.55, 0.55], "h": [0.15, 0.3], "nota": "Junto ao eixo dianteiro (1,2 m da frente). Disco de referência Iveco Daily 70C15 (Ø 306 × 28 mm, ventilado, ferro fundido). No cálculo térmico toda a frenagem vai para o atrito, sem regeneração: 223 °C no fim da frenagem de 30 para 10 m/s."},
   {"id": "estepe", "grupo": "mecanico", "nome": "Estepe Ø0,78 m (ou kit de reparo)", "s": [5.66, 6.44], "x": [-0.84, -0.06], "h": [0.555, 0.775], "forma": "roda", "nota": "Deitado debaixo da cama, lado direito. Se trocar por kit de reparo, a baía técnica cresce."},
   {"id": "portaE", "grupo": "aberturas", "nome": "Porta do motorista", "s": [1.755, 2.55], "x": [1.063, 1.093], "h": [0.21, 1.99], "forma": "porta", "furo": "frenteE", "nota": "Lado esquerdo do carro. Ocupa o vão do STL com o mesmo contorno; vidro na metade de cima."},
@@ -717,41 +724,41 @@ const COMPONENTES = [
   {"id": "barraT", "grupo": "detalhes", "nome": "Faixa de luz traseira", "s": [7.0, 7.005], "x": [-0.8, 0.8], "h": [1.695, 1.715], "forma": "malha", "nota": "Liga as lanternas, repetindo a assinatura da frente."},
   {"id": "brake3", "grupo": "detalhes", "nome": "Brake light (3ª luz de freio)", "s": [7.0, 7.005], "x": [-0.25, 0.25], "h": [1.84, 1.87], "forma": "malha"},
   {"id": "placaT", "grupo": "detalhes", "nome": "Placa traseira (Mercosul 400 × 130 mm)", "s": [7.0, 7.005], "x": [-0.2, 0.2], "h": [1.0, 1.13], "forma": "malha"},
-  {"id": "alargD", "grupo": "detalhes", "nome": "Alargadores dos para-lamas dianteiros", "s": [0.70, 1.72], "x": [-1.20, 1.20], "h": [0.03, 0.79], "forma": "malha", "nota": "Moldura em plástico preto texturizado, 8 cm de largura e 3 cm de relevo, contornando o vão de Ø1,0 m. Protege a pintura de pedras."},
-  {"id": "alargT", "grupo": "detalhes", "nome": "Alargadores dos para-lamas traseiros", "s": [4.70, 5.70], "x": [-1.15, 1.15], "h": [0.03, 0.79], "forma": "malha", "nota": "Mesmo perfil da frente. Atrás da roda continua na saia que acompanha o fundo subindo."},
+  {"id": "alargD", "grupo": "detalhes", "nome": "Alargadores dos para-lamas dianteiros", "s": [0.7, 1.72], "x": [-1.2, 1.2], "h": [0.03, 0.79], "forma": "malha", "nota": "Moldura em plástico preto texturizado, 8 cm de largura e 3 cm de relevo, contornando o vão de Ø1,0 m. Protege a pintura de pedras."},
+  {"id": "alargT", "grupo": "detalhes", "nome": "Alargadores dos para-lamas traseiros", "s": [4.7, 5.7], "x": [-1.15, 1.15], "h": [0.03, 0.79], "forma": "malha", "nota": "Mesmo perfil da frente. Atrás da roda continua na saia que acompanha o fundo subindo."},
   {"id": "soleira", "grupo": "detalhes", "nome": "Soleiras laterais (saias)", "s": [1.665, 4.735], "x": [-1.13, 1.13], "h": [-0.005, 0.175], "forma": "malha", "nota": "Entre as rodas, 17 cm de altura e 3,6 cm de relevo, com chanfro no topo. Ficam abaixo das soleiras das portas (0,21 m)."},
   {"id": "saiaT", "grupo": "detalhes", "nome": "Saia da traseira (segue o fundo que sobe)", "s": [5.72, 6.96], "x": [-1.08, 1.08], "h": [0.24, 0.95], "forma": "malha", "nota": "Faixa de 10 cm ao longo da aresta inferior da traseira, de 5,7 m até o para-choque."},
   {"id": "vinco", "grupo": "detalhes", "nome": "Vinco de ombro (na cor do carro)", "s": [0.68, 6.95], "x": [-1.15, 1.15], "h": [0.85, 0.87], "forma": "malha", "nota": "Nervura de 2,6 cm de largura e 9 mm de relevo, a 0,86 m. Passa abaixo da janela da sala (0,91 m) e quebra o lado reto."},
-  {"id": "calha", "grupo": "detalhes", "nome": "Calhas de chuva do teto", "s": [1.98, 6.62], "x": [-1.12, 1.12], "h": [1.90, 2.17], "forma": "malha", "nota": "Seguem a aresta do teto, 4,5 cm abaixo dela. Ficam abaixo das gavetas solares (2,215 m)."},
-  {"id": "calhaJ", "grupo": "detalhes", "nome": "Pingadeira sobre a janela da sala", "s": [3.76, 4.85], "x": [-1.10, -1.06], "h": [1.93, 1.95], "forma": "malha"},
-  {"id": "toldo", "grupo": "detalhes", "nome": "Toldo retrátil em cassete (3,1 m)", "s": [2.765, 5.935], "x": [-1.20, -1.07], "h": [2.055, 2.155], "forma": "malha", "nota": "Proposta. Lado direito, logo acima da porta de entrada (topo a 2,04 m). Caixa de 10 × 10 cm; abre uns 2,5 m. Fica abaixo das gavetas solares, que passam a 2,215 m."},
+  {"id": "calha", "grupo": "detalhes", "nome": "Calhas de chuva do teto", "s": [1.98, 6.62], "x": [-1.12, 1.12], "h": [1.9, 2.17], "forma": "malha", "nota": "Seguem a aresta do teto, 4,5 cm abaixo dela. Ficam abaixo das gavetas solares (2,215 m)."},
+  {"id": "calhaJ", "grupo": "detalhes", "nome": "Pingadeira sobre a janela da sala", "s": [3.76, 4.85], "x": [-1.1, -1.06], "h": [1.93, 1.95], "forma": "malha"},
+  {"id": "toldo", "grupo": "detalhes", "nome": "Toldo retrátil em cassete (3,1 m)", "s": [2.765, 5.935], "x": [-1.2, -1.07], "h": [2.055, 2.155], "forma": "malha", "nota": "Proposta. Lado direito, logo acima da porta de entrada (topo a 2,04 m). Caixa de 10 × 10 cm; abre uns 2,5 m. Fica abaixo das gavetas solares, que passam a 2,215 m."},
   {"id": "maxxfan", "grupo": "detalhes", "nome": "Exaustor de teto MaxxFan Deluxe", "s": [6.37, 6.79], "x": [-0.295, 0.295], "h": [1.95, 2.14], "forma": "maxxfan", "nota": "589 × 421 × 128 mm, 5,4 kg, 12 V e 30 W, com comando remoto. Furo de 356 × 356 mm no teto traseiro, sobre a cama e atrás do painel solar. Traz 15 L/s de ar externo para dois ocupantes e renova o ar antes de ligar o ar-condicionado. No STL o furo ainda não foi aberto."},
   {"id": "grelhaAr", "grupo": "detalhes", "nome": "Grelha de entrada de ar externo", "s": [3.83, 4.13], "x": [-1.1, -1.07], "h": [0.4, 0.52], "forma": "grelhaAr", "nota": "300 × 120 mm, passiva com filtro, na lateral direita abaixo da janela da sala. Entrada do ar de ventilação que o MaxxFan puxa."},
   {"id": "grelhaCond", "grupo": "detalhes", "nome": "Grelhas do condensador do ar-condicionado", "s": [0.33, 0.91], "x": [-0.32, 0.32], "h": [-0.008, 0.0], "forma": "grelhaCond", "nota": "Duas por unidade FreshWell, no fundo da carroceria sob o painel: o condensador toma e devolve ar por baixo do carro."},
   {"id": "labio", "grupo": "detalhes", "nome": "Lábio do para-choque dianteiro", "s": [0.24, 0.42], "x": [-0.98, 0.98], "h": [-0.012, 0.012], "forma": "malha", "nota": "Avança 5 cm além do nariz, rente ao fundo. Vão livre continua ≈ 0,18 m."},
-  {"id": "entradas", "grupo": "detalhes", "nome": "Entradas de ar dos cantos (cortina de ar)", "s": [0.10, 0.26], "x": [-0.90, 0.90], "h": [0.12, 0.35], "forma": "malha", "nota": "Uma de cada lado no para-choque, com 3 aletas. Jogam ar pela frente das rodas."},
-  {"id": "aletas", "grupo": "detalhes", "nome": "Aletas da tomada de ar do radiador", "s": [-0.02, 0.07], "x": [-0.40, 0.40], "h": [0.46, 0.67], "forma": "malha"},
-  {"id": "parachoqueT", "grupo": "detalhes", "nome": "Para-choque traseiro", "s": [6.80, 7.07], "x": [-0.99, 0.99], "h": [0.855, 1.015], "forma": "malha", "nota": "Contorna a traseira e as quinas, 7 cm de relevo. A placa fica logo acima."},
+  {"id": "entradas", "grupo": "detalhes", "nome": "Entradas de ar dos cantos (cortina de ar)", "s": [0.1, 0.26], "x": [-0.9, 0.9], "h": [0.12, 0.35], "forma": "malha", "nota": "Uma de cada lado no para-choque, com 3 aletas. Jogam ar pela frente das rodas."},
+  {"id": "aletas", "grupo": "detalhes", "nome": "Aletas da tomada de ar do radiador", "s": [-0.02, 0.07], "x": [-0.4, 0.4], "h": [0.46, 0.67], "forma": "malha"},
+  {"id": "parachoqueT", "grupo": "detalhes", "nome": "Para-choque traseiro", "s": [6.8, 7.07], "x": [-0.99, 0.99], "h": [0.855, 1.015], "forma": "malha", "nota": "Contorna a traseira e as quinas, 7 cm de relevo. A placa fica logo acima."},
   {"id": "refletorT", "grupo": "detalhes", "nome": "Refletores traseiros vermelhos", "s": [7.07, 7.075], "x": [-0.76, 0.76], "h": [0.905, 0.965], "forma": "malha"},
-  {"id": "difusor", "grupo": "detalhes", "nome": "Aletas do difusor traseiro", "s": [5.95, 6.90], "x": [-0.63, 0.63], "h": [0.25, 0.85], "forma": "malha", "nota": "Quatro aletas de 7 cm sob a traseira que sobe. Ajudam a descolar o ar limpo."},
+  {"id": "difusor", "grupo": "detalhes", "nome": "Aletas do difusor traseiro", "s": [5.95, 6.9], "x": [-0.63, 0.63], "h": [0.25, 0.85], "forma": "malha", "nota": "Quatro aletas de 7 cm sob a traseira que sobe. Ajudam a descolar o ar limpo."},
   {"id": "aerofolio", "grupo": "detalhes", "nome": "Aerofólio traseiro", "s": [6.86, 7.08], "x": [-0.82, 0.82], "h": [1.905, 1.935], "forma": "malha", "nota": "Sobre a 3ª luz de freio, no fim do teto."},
   {"id": "lateralAmb", "grupo": "detalhes", "nome": "Lanternas laterais âmbar", "s": [4.215, 6.455], "x": [-1.07, 1.07], "h": [0.27, 0.65], "forma": "malha", "nota": "Duas por lado, exigidas em veículos com mais de 6 m."},
-  {"id": "degrauExt", "grupo": "detalhes", "nome": "Degrau elétrico da porta de entrada", "s": [2.95, 3.45], "x": [-1.10, -0.98], "h": [-0.035, -0.005], "forma": "degrau", "nota": "Proposta. Fica recolhido sob o piso e sai 32 cm quando o carro está parado (use o controle dos painéis ou Estacionado). Deixa um degrau a 0,16 m do chão até a soleira a 0,45 m."},
+  {"id": "degrauExt", "grupo": "detalhes", "nome": "Degrau elétrico da porta de entrada", "s": [2.95, 3.45], "x": [-1.1, -0.98], "h": [-0.035, -0.005], "forma": "degrau", "nota": "Proposta. Fica recolhido sob o piso e sai 32 cm quando o carro está parado (use o controle dos painéis ou Estacionado). Deixa um degrau a 0,16 m do chão até a soleira a 0,45 m."},
   {"id": "painel", "grupo": "cabine", "nome": "Painel de instrumentos", "s": [0.4, 1.55], "x": [-0.98, 0.98], "h": [0.74, 1.02], "nota": "Corre por cima das caixas de roda dianteiras, debaixo do para-brisa. Esconde ar-condicionado e radiador."},
   {"id": "cluster", "grupo": "cabine", "nome": "Quadro de instrumentos", "s": [1.45, 1.72], "x": [0.3, 0.8], "h": [0.84, 1.08], "nota": "À frente do motorista, no lado esquerdo."},
-  {"id": "tela", "grupo": "cabine", "nome": "Tela central (multimídia, carga e solar)", "s": [1.5, 1.7], "x": [-0.18, 0.18], "h": [0.82, 1.06], "nota": "Mostra estado da bateria e geração dos painéis."},
+  {"id": "tela", "grupo": "cabine", "nome": "Tela central (multimídia, carga e solar)", "s": [1.5, 1.7], "x": [-0.18, 0.18], "h": [0.82, 1.06], "nota": "Mostra o estado das duas baterias (tração e 48 V), a recarga e a geração dos painéis."},
   {"id": "volante", "grupo": "cabine", "nome": "Volante + coluna", "s": [1.86, 2.0], "x": [0.37, 0.73], "h": [0.97, 1.33], "forma": "volante"},
   {"id": "telaRet", "grupo": "cabine", "nome": "Telas dos retrovisores câmera", "s": [1.4, 1.46], "x": [-0.96, 0.96], "h": [1.02, 1.12], "forma": "partes", "partes": [[[1.4, 1.46], [0.82, 0.96], [1.02, 1.12]], [[1.4, 1.46], [-0.96, -0.82], [1.02, 1.12]]], "nota": "Uma em cada ponta do painel, perto do campo de visão do espelho comum."},
   {"id": "pedais", "grupo": "cabine", "nome": "Pedais", "s": [1.55, 1.72], "x": [0.32, 0.55], "h": [0.06, 0.3], "nota": "No vão dos pés entre as caixas de roda, mais baixo que o piso da cabine."},
   {"id": "bmot", "grupo": "cabine", "nome": "Banco do motorista (com cinto)", "s": [2.04, 2.64], "x": [0.28, 0.82], "h": [0.3, 1.62], "forma": "banco_cab", "nota": "Lado esquerdo, ao lado da porta. Gira 180° para a sala."},
   {"id": "bpas", "grupo": "cabine", "nome": "Banco do passageiro (com cinto)", "s": [2.04, 2.64], "x": [-0.82, -0.28], "h": [0.3, 1.62], "forma": "banco_cab", "nota": "Lado direito, ao lado da porta. Gira 180° para a sala."},
-  {"id": "console", "grupo": "cabine", "nome": "Console central (porta-copos, carregador, seletor)", "s": [1.52, 2.42], "x": [-0.17, 0.17], "h": [0.30, 0.88], "nota": "Liga o painel ao chão entre os bancos. Apoio de braço estofado atrás, porta-copos e carregador sem fio na frente."},
+  {"id": "console", "grupo": "cabine", "nome": "Console central (porta-copos, carregador, seletor)", "s": [1.52, 2.42], "x": [-0.17, 0.17], "h": [0.3, 0.88], "nota": "Liga o painel ao chão entre os bancos. Apoio de braço estofado atrás, porta-copos e carregador sem fio na frente."},
   {"id": "piso", "grupo": "interior", "nome": "Piso elevado (sobre bateria e tanques)", "s": [1.74, 4.665], "x": [-1.04, 1.04], "h": [0.29, 0.3], "forma": "placa", "nota": "Topo a 0,30 m do fundo. Pé-direito na sala ≈ 1,87 m."},
   {"id": "coz", "grupo": "interior", "nome": "Bancada da cozinha (pia + cooktop 2 bocas)", "s": [2.74, 3.24], "x": [0.45, 1.03], "h": [0.3, 1.2], "nota": "Lado esquerdo, de frente para a porta de entrada. Bancada a 0,90 m do piso."},
   {"id": "gel", "grupo": "interior", "nome": "Geladeira 90 L (compressor 12 V)", "s": [3.24, 3.74], "x": [0.45, 1.03], "h": [0.3, 1.2], "nota": "Embaixo da bancada, no fim da cozinha."},
   {"id": "arm_coz", "grupo": "interior", "nome": "Armário aéreo da cozinha", "s": [2.74, 3.74], "x": [0.68, 1.0], "h": [1.62, 2.07]},
   {"id": "banho", "grupo": "interior", "nome": "Banheiro 0,9 × 0,9 m (vaso cassete + chuveiro)", "s": [3.78, 4.68], "x": [0.13, 1.02], "h": [0.3, 2.08], "nota": "Lado esquerdo, em cima do tanque de água cinza. Banheiro molhado: pia e vaso cassete junto à parede externa (a gaveta do cassete sai por fora), chuveiro na faixa livre junto à porta, com ralo no meio e cortina. A porta abre para o corredor."},
-  {"id": "bancoA", "grupo": "interior", "nome": "Banco fixo da sala (frente)", "s": [3.70, 4.27], "x": [-1.03, -0.45], "h": [0.3, 1.41], "forma": "banco_r", "nota": "Banqueta estofada fixa, do tipo usado em cantinhos de cozinha: base fechada parafusada no tablado, encosto de gomos verticais e cinto subabdominal. Assento a 0,42 m do tablado, 29 cm abaixo do tampo da mesa."},
+  {"id": "bancoA", "grupo": "interior", "nome": "Banco fixo da sala (frente)", "s": [3.7, 4.27], "x": [-1.03, -0.45], "h": [0.3, 1.41], "forma": "banco_r", "nota": "Banqueta estofada fixa, do tipo usado em cantinhos de cozinha: base fechada parafusada no tablado, encosto de gomos verticais e cinto subabdominal. Assento a 0,42 m do tablado, 29 cm abaixo do tampo da mesa."},
   {"id": "mesa", "grupo": "interior", "nome": "Mesa da sala (sobre tablado de 15,5 cm)", "s": [4.16, 4.62], "x": [-1.0, -0.42], "h": [0.3, 1.165], "forma": "mesa", "nota": "Bem embaixo da janela. A sala fica num tablado de 15,5 cm para os dois bancos ficarem na mesma altura (o de trás não desce por causa da caixa de roda). Tampo a 0,71 m do tablado, 29 cm acima dos assentos."},
   {"id": "bancoB", "grupo": "interior", "nome": "Banco fixo da sala (trás, sobre a caixa de roda)", "s": [4.64, 5.1], "x": [-1.03, -0.45], "h": [0.3, 1.3], "forma": "partes", "partes": [[[4.64, 4.665], [-1.03, -0.45], [0.3, 0.73]], [[4.665, 5.1], [-0.565, -0.45], [0.3, 0.73]], [[4.64, 5.1], [-1.03, -0.45], [0.73, 0.86]], [[4.98, 5.1], [-1.03, -0.45], [0.86, 1.3]]], "nota": "A mesma banqueta, sem a base, assentada num tampo fino logo acima da caixa de roda (0,745 m). Assento a 0,42 m do tablado, igual ao da frente."},
   {"id": "roupa", "grupo": "interior", "nome": "Guarda-roupa sobre a caixa de roda (esq.)", "s": [4.72, 5.2], "x": [0.585, 1.03], "h": [0.73, 2.06], "nota": "Apoiado no topo da caixa de roda traseira (0,72 m), até 2,06 m."},
@@ -759,7 +766,7 @@ const COMPONENTES = [
   {"id": "degrau", "grupo": "interior", "nome": "Degrau 2 / tampa do motor", "s": [4.8, 5.2], "x": [-0.45, 0.45], "h": [0.05, 0.7], "forma": "partes", "partes": [[[4.8, 4.82], [-0.45, 0.45], [0.05, 0.68]], [[4.8, 5.2], [-0.45, 0.45], [0.68, 0.7]]], "nota": "Tampa a 0,70 m sobre o motor; de lá se sobe para o estrado da cama (0,80 m)."},
   {"id": "estrado", "grupo": "interior", "nome": "Estrado da cama (garagem/técnico embaixo)", "s": [5.2, 6.62], "x": [-0.955, 0.955], "h": [0.78, 0.8], "forma": "placa"},
   {"id": "acab", "grupo": "interior", "nome": "Fechamentos, forros e soleiras", "s": [0.62, 5.2], "x": [-1.07, 1.07], "h": [0.0, 0.76], "nota": "Escondem o vão sob o piso nas portas, as caixas de roda e o vão dos pés. Soleiras de alumínio nas três portas."},
-  {"id": "arm_tras", "grupo": "interior", "nome": "Armários sobre o pé da cama (3 portas)", "s": [6.60, 6.93], "x": [-0.80, 0.80], "h": [1.50, 1.86], "nota": "Na parede de trás, atrás da cama. Conferido contra o teto inclinado (1,90 m em 6,9 m)."},
+  {"id": "arm_tras", "grupo": "interior", "nome": "Armários sobre o pé da cama (3 portas)", "s": [6.6, 6.93], "x": [-0.8, 0.8], "h": [1.5, 1.86], "nota": "Na parede de trás, atrás da cama. Conferido contra o teto inclinado (1,90 m em 6,9 m)."},
   {"id": "cama", "grupo": "interior", "nome": "Cama transversal 1,4 × 1,9 m", "s": [5.2, 6.6], "x": [-0.95, 0.95], "h": [0.8, 0.9500000000000001], "nota": "Altura livre acima do colchão: ~1,2 m na frente e ~1,0 m no pé."}
 ];
 
@@ -1317,10 +1324,10 @@ BUILD.bat=c=>{ const pr=MI.preto(), al=MI.alu();
     rb(2.0,3.6,-0.65,0.65,0.268,0.29,pr,0.006) ]; };
 /* cabos de fase: três cabos laranja de alta tensão, afastados por presilhas */
 BUILD.cabos=c=>{ const m=new THREE.MeshStandardMaterial({color:'#e8731c',roughness:0.55,clippingPlanes:[clip]}), o=[];
-  for(const x of [-0.06,0,0.06]){
-    const cv=new THREE.CatmullRomCurve3([W(5.50,x,0.44),W(5.47,x,0.50),W(5.41,x,0.54),W(5.35,x,0.55)]);
-    o.push(new THREE.Mesh(new THREE.TubeGeometry(cv,16,0.0091,10,false),m)); }
-  for(const s0 of [5.44]) o.push(rb(s0,s0+0.02,-0.09,0.09,0.515,0.535,MI.preto(),0.004));            // presilha
+  for(const d of [-0.025,0.025]){
+    const cv=new THREE.CatmullRomCurve3([W(3.95,0.40+d,0.15),W(3.965,0.12+d,0.15),W(4.02,0.03+d,0.15),W(4.50,0.03+d,0.15),W(4.61,0.2+d,0.15),W(4.76,0.2+d,0.17),W(4.84,0.17+d,0.32),W(4.87,0.14+d,0.42)]);
+    o.push(new THREE.Mesh(new THREE.TubeGeometry(cv,40,0.0091,10,false),m)); }
+  for(const s0 of [4.2,4.5]) o.push(rb(s0,s0+0.02,-0.02,0.08,0.13,0.17,MI.preto(),0.004));            // presilhas
   return o; };
 /* MaxxFan no teto traseiro, inclinado com o teto; moldura interna de 356 × 356 mm no forro */
 BUILD.maxxfan=c=>{ const sm=6.58, hm=roofH(sm), ang=Math.atan2(roofH(sm+0.05)-roofH(sm-0.05),0.1);
@@ -1600,19 +1607,24 @@ function roofH(s){
   for(let i=1;i<PERFIL.length;i++){ if(s<=PERFIL[i][0]){const [a,ha]=PERFIL[i-1],[b,hb]=PERFIL[i];return ha+(hb-ha)*(s-a)/(b-a);} }
   return PERFIL[PERFIL.length-1][1];
 }
-function cellTexture(){
-  const c=document.createElement('canvas'); c.width=c.height=128; const g=c.getContext('2d');
-  g.fillStyle='#c9d1d8'; g.fillRect(0,0,128,128);
-  const gr=g.createLinearGradient(0,0,128,128); gr.addColorStop(0,'#24427a'); gr.addColorStop(1,'#14284f');
-  g.fillStyle=gr; g.fillRect(4,4,120,120);
-  g.strokeStyle='rgba(200,210,225,.35)'; g.lineWidth=1.2;
-  for(const y of [34,64,94]){ g.beginPath(); g.moveTo(4,y); g.lineTo(124,y); g.stroke(); }
+/* módulos de verdade: 4 × Trina Vertex S+ 509 W no teto (1,961 × 1,134 m, lado comprido na transversal)
+   e 2 × Sungi 400 W por gaveta (1,555 × 1,134 m, lado comprido no sentido do carro) */
+const KWP_FIXO = 4*0.509, KWP_GAV = 4*0.400;
+function moduloTexture(nl, nc, fu, fv){   // nl × nc células; fu, fv = fração do ladrilho ocupada pelo módulo
+  const c=document.createElement('canvas'); c.width=256; c.height=512; const g=c.getContext('2d');
+  g.fillStyle='#1a1f24'; g.fillRect(0,0,256,512);                               // estrutura (aparece na folga)
+  const w=256*fu, h=512*fv, x0=(256-w)/2, y0=(512-h)/2;
+  g.fillStyle='#c3cbd2'; g.fillRect(x0,y0,w,h);                                 // moldura de alumínio
+  const b=7, cw=(w-2*b)/nc, ch=(h-2*b)/nl;
+  for(let i=0;i<nl;i++) for(let j=0;j<nc;j++){
+    g.fillStyle=(i+j)%2?'#1c3566':'#1f3a6e'; g.fillRect(x0+b+j*cw+0.6,y0+b+i*ch+0.6,cw-1.2,ch-1.2); }
+  g.strokeStyle='rgba(200,210,225,.22)'; g.lineWidth=1; g.beginPath();                         // meio do módulo (half-cell)
+  if(nl>=nc){ g.moveTo(x0+b,256); g.lineTo(x0+w-b,256); } else { g.moveTo(128,y0+b); g.lineTo(128,y0+h-b); } g.stroke();
   const t=new THREE.CanvasTexture(c); t.wrapS=t.wrapT=THREE.RepeatWrapping; t.colorSpace=THREE.SRGBColorSpace;
   t.anisotropy=renderer.capabilities.getMaxAnisotropy(); return t;
 }
-const CELULA = 0.166; // célula de 166 mm
 const solarMats=[];
-function solarMat(rs,rx){ const t=cellTexture(); t.repeat.set(rs,rx);
+function solarMat(rs,rx,t){ t.repeat.set(rs,rx);
   const m=new THREE.MeshStandardMaterial({map:t,roughness:0.35,metalness:0.25,side:THREE.DoubleSide,clippingPlanes:[clip]}); solarMats.push(m); return m; }
 let areaFixa=0;
 {
@@ -1625,9 +1637,9 @@ let areaFixa=0;
   const g=new THREE.BufferGeometry(); g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));
   g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2)); g.setIndex(idx); g.computeVertexNormals();
   areaFixa = arc*(x1-x0);
-  const mesh=new THREE.Mesh(g,solarMat(arc/CELULA,(x1-x0)/CELULA));
+  const mesh=new THREE.Mesh(g,solarMat(4,1,moduloTexture(24,6,Math.min(1,1.134*4/arc),Math.min(1,1.961/(x1-x0)))));
   const comp={id:'sol_fixo',grupo:'solar',nome:'Painel solar fixo (gera rodando)',s:[s0,s1],x:[x0,x1],h:[roofH(s0)+afast,2.2+afast],
-    nota:`Segue o perfil do teto, ${fmt(arc)} m de desenvolvimento × ${fmt(x1-x0)} m = ${fmt(areaFixa,1)} m². Células de 166 mm.`};
+    nota:`4 × Trina Vertex S+ TSM-NEG18R.28 (509 W, TOPCon tipo N, vidro duplo, 1,961 × 1,134 m, 23,5 kg, 22,9 %) = ${fmt(KWP_FIXO,2)} kWp, gerando também na estrada. Seguem o perfil do teto, 8 cm acima dele: ${fmt(arc)} m de desenvolvimento × ${fmt(x1-x0)} m = ${fmt(areaFixa,1)} m². Cotação: R$ 2,5 mil nos módulos + R$ 4,6 mil nos 2 controladores MPPT.`};
   mesh.userData.comp=comp; pickables.push(mesh); layers.solar.add(mesh);
   // carenagem lateral (cobre o vão de 8 cm onde correm as gavetas)
   const skin=matPretoBri;
@@ -1645,13 +1657,13 @@ const gavetas=[];
   const {s:[s0,s1],larg,curso,h}=SOLAR.gaveta;
   for(const [i,lado] of [[0,1],[1,-1]]){
     const geo=new THREE.BoxGeometry(s1-s0,0.012,larg);
-    const mat=solarMat((s1-s0)/CELULA,larg/CELULA);
+    const mat=solarMat(2,1,moduloTexture(6,18,1.555*2/(s1-s0),1.134/larg));
     const m=new THREE.Mesh(geo,[mat,mat,mat,mat,mat,mat]);
     const xin = lado>0 ? 1.03-larg/2 : -(1.03-larg/2);
     const base=W((s0+s1)/2,xin,h[i]); m.position.copy(base);
     const comp={id:'gav'+i,grupo:'solar',nome:`Gaveta solar ${lado>0?'esquerda':'direita'} (abre parado)`,
       s:[s0,s1],x:lado>0?[1.03-larg,1.03]:[-1.03,-(1.03-larg)],h:[h[i],h[i]+0.012],
-      nota:`${fmt(s1-s0)} × ${fmt(larg)} m = ${fmt((s1-s0)*larg,1)} m². Fica guardada sob o painel fixo e corre ${fmt(curso)} m para ${lado>0?'a esquerda':'a direita'} quando o carro está parado.`};
+      nota:`2 × Sungi SNG-ECOLIVING HC 400 W (half-cell 16BB, moldura preta, 1,555 × 1,134 m, 17,2 kg, 22,7 %) = 0,8 kWp. Quadro de ${fmt(s1-s0)} × ${fmt(larg)} m = ${fmt((s1-s0)*larg,1)} m², guardado sob o painel fixo; corre ${fmt(curso)} m para ${lado>0?'a esquerda':'a direita'} quando o carro está parado. Cotação: R$ 770 nos 2 módulos.`};
     m.userData.comp=comp; pickables.push(m); layers.solar.add(m);
     const rails=[];
     for(const s of [s0+0.12,s1-0.12]){
@@ -1663,8 +1675,8 @@ const gavetas=[];
   }
 }
 const areaGav = 2*(SOLAR.gaveta.s[1]-SOLAR.gaveta.s[0])*SOLAR.gaveta.larg;
-document.getElementById('st-rod').textContent = fmt(areaFixa,1)+' m²';
-document.getElementById('st-est').textContent = fmt(areaFixa+areaGav,1)+' m²';
+document.getElementById('st-rod').textContent = fmt(KWP_FIXO,1)+' kWp';
+document.getElementById('st-est').textContent = fmt(KWP_FIXO+KWP_GAV,1)+' kWp';
 
 function setAbertura(t){
   if(compObj.degrauExt){ compObj.degrauExt.g.position.z = -0.32*t; }
@@ -2254,16 +2266,19 @@ for(const p of PINTURAS){
 setPintura(PINTURAS[0]);
 
 /* =================== CONFIGURADOR (etapas, opções e preço) ===================
-   Preços ilustrativos: troque pelos valores do item 24 (custos) quando saírem. */
-const PRECO_BASE = 690000;
+   Preço = custo estimado de materiais e componentes (sem mão de obra). Base: R$ 856 mil no meio da faixa do levantamento
+   (Elétrica cotada em 27/11/2026: R$ 707.674), menos os opcionais abaixo, que entram pelo custo deles:
+   gavetas = 4 Sungi 400 W (R$ 1.540) + quadros, trilhos e atuadores (R$ 4.600); toldo R$ 2.900; estepe R$ 2.100.
+   Pintura, rodas e acabamento interno continuam ilustrativos. */
+const PRECO_BASE = 845000;
 const PRECO_PINT = { 'sólida':0, 'metálica':6900, 'perolizada':9800 };
 const OPC = {
   teto:  { preto:{nome:'Teto e colunas em preto brilhante',preco:0}, cor:{nome:'Teto e colunas na cor da carroceria',preco:0} },
   roda:  { grafite:{nome:'Rodas aero grafite',preco:0,cor:'#2e3438',rug:0.28,met:0.8},
            prata:{nome:'Rodas aero prata',preco:3200,cor:'#c3cace',rug:0.2,met:0.95},
            preto:{nome:'Rodas aero preto brilhante',preco:4500,cor:'#0e1113',rug:0.12,met:0.35} },
-  solar: { fixo:{nome:'Teto solar fixo',preco:0}, gavetas:{nome:'Teto solar + 2 gavetas extensíveis',preco:38000} },
-  toldo: { sim:{nome:'Toldo em cassete de 3,1 m',preco:8900}, nao:{nome:'Sem toldo',preco:0} },
+  solar: { fixo:{nome:'Teto solar fixo',preco:0}, gavetas:{nome:'Teto solar + 2 gavetas extensíveis',preco:6100} },
+  toldo: { sim:{nome:'Toldo em cassete de 3,1 m',preco:2900}, nao:{nome:'Sem toldo',preco:0} },
   estepe:{ estepe:{nome:'Estepe Ø0,78 m',preco:2100}, kit:{nome:'Kit de reparo de pneu',preco:0} },
   amb: {
     carvalho:{nome:'Carvalho e petróleo',txt:'Madeira natural, estofado petróleo e almofadas mostarda',preco:0,
@@ -2317,7 +2332,7 @@ function aplicaCfg(salvar=true){
   const gav=CFG.solar==='gavetas';
   gavetas.forEach(g=>{ g.m.visible=gav; g.rails.forEach(x=>x.visible=gav&&abertura>0.02); });
   if(!gav && aberturaAlvo>0 && !TEC()) aberturaAlvo=0;
-  document.getElementById('st-est').textContent=fmt(areaFixa+(gav?areaGav:0),1)+' m²';
+  document.getElementById('st-est').textContent=fmt(KWP_FIXO+(gav?KWP_GAV:0),1)+' kWp';
   const gb=document.getElementById('gav-btn'); gb.hidden=!gav;
   const tol=CFG.toldo==='sim';
   if(compObj.toldo) compObj.toldo.g.visible=tol;
@@ -2340,7 +2355,7 @@ function linhasResumo(){
     [`Pintura ${p.nome} (${p.tipo})`, PRECO_PINT[p.tipo]],
     [OPC.teto[CFG.teto].nome, precoDe('teto',CFG.teto)],
     [OPC.roda[CFG.roda].nome+' aro 20″', precoDe('roda',CFG.roda)],
-    [OPC.solar[CFG.solar].nome+` (${fmt(areaFixa+(CFG.solar==='gavetas'?areaGav:0),1)} m²)`, precoDe('solar',CFG.solar)],
+    [OPC.solar[CFG.solar].nome+` (${fmt(KWP_FIXO+(CFG.solar==='gavetas'?KWP_GAV:0),1)} kWp)`, precoDe('solar',CFG.solar)],
     ['Interior '+OPC.amb[CFG.amb].nome, precoDe('amb',CFG.amb)],
     [OPC.toldo[CFG.toldo].nome, precoDe('toldo',CFG.toldo)],
     [OPC.estepe[CFG.estepe].nome, precoDe('estepe',CFG.estepe)],
@@ -2544,6 +2559,7 @@ const SHOTS={
   traseira:  {noite:true, est:{posicao:true,freio:true,drl:true}, pos:V(10.4,1.5,6.4), alvo:V(0.6,1.15,0), fov:28},
   farol:     {noite:true, est:{drl:true,farol:'baixo',posicao:true}, pos:V(-6.9,1.35,-2.4), alvo:V(-3.45,0.95,-0.5), fov:22},
   roda:      {sol:[-8,6,-10], est:{drl:true}, pos:V(-0.4,0.75,-3.9), alvo:V(-2.3,0.5,-0.95), fov:24},
+  tecnico:   {sombra:false, op:14, sem:['interior','cabine','solar','vidro','detalhes'], pos:V(5.6,3.0,4.4), alvo:V(1.9,0.45,0.05), fov:30},
   laranja:   {cfg:{pintura:'laranja'}, sol:[-10,9,-4], est:{drl:true}, pos:V(-9.6,2.2,-7.4), alvo:V(-0.2,1.15,0), fov:27},
   gelo:      {cfg:{pintura:'gelo',teto:'cor'}, sol:[-10,9,-4], est:{drl:true}, pos:V(-9.6,2.2,-7.4), alvo:V(-0.2,1.15,0), fov:27},
   petroleo:  {cfg:{pintura:'petroleo'}, sol:[-10,9,-4], est:{drl:true}, pos:V(-9.6,2.2,-7.4), alvo:V(-0.2,1.15,0), fov:27},

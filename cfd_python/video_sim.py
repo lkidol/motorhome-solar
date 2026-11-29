@@ -48,12 +48,12 @@ def adveta(P, vel, f, sol, nx, ny, nz, Cx, Cy, Cz, semente, rng_i):
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument('--teste', action='store_true'); a = ap.parse_args()
     dx = 0.12 if a.teste else 0.06
-    U = 0.10; Re = 2e4 if a.teste else 2e5
+    U = 0.10; Re = 2e4   # Re de rede: com 2e5 a dx = 6 cm o tau fica em 0,50017 e a conta diverge
     Y0, Y1, ALT, LAT = -3.5 - 0.8 * L.L_REF, 3.5 + 1.7 * L.L_REF, 7.5, 6.0
     NX, NY, NZ = int(round((Y1 - Y0) / dx)), int(round(ALT / dx)), int(round(LAT / dx))
     print(f'grade {NX}x{NY}x{NZ} = {NX*NY*NZ/1e6:.2f} M', flush=True)
     sol = L.voxeliza(dx, ((Y0, NX), (NY,), (NZ,)))
-    tau0 = 3 * U * (L.L_REF / dx) / Re + 0.5; cs2 = 18 * math.sqrt(2) * 0.17 ** 2
+    tau0 = 3 * U * (L.L_REF / dx) / Re + 0.5; cs2 = 18 * math.sqrt(2) * 0.20 ** 2   # Smagorinsky Cs = 0,20
     pL = (L.L_REF / dx) / U
     aquece = int(2.0 * pL)                                        # o ar percorre 2 carros antes de gravar
     QUADROS = 60 if a.teste else 300
@@ -90,6 +90,8 @@ def main():
             pos_q.append(np.c_[(P[:, 2] + 0.5) * dx, Y0 + (P[:, 0] + 0.5) * dx, L.CHAO + (P[:, 1] + 0.5) * dx].astype(np.float32))
             vel_q.append((vel / U).astype(np.float16))
         if n % 500 == 0:
+            if not np.isfinite(fA[0, ::8, ::8, ::8]).all():
+                raise SystemExit(f'divergiu no passo {n}')
             el = time.time() - t0
             print(f'passo {n}/{N}  {el/60:.1f} min  ({(n+1)*NX*NY*NZ/el/1e6:.1f} MLUPS)', flush=True)
     SAI.mkdir(parents=True, exist_ok=True)

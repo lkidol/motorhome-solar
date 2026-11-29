@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Motorhome Solar — Série 01</title>
-<meta name="description" content="Motorhome elétrico de 7 metros para duas pessoas, com bateria de 203,6 kWh e até 17,7 m² de painel solar. Abra as portas no 3D e monte o seu no Atelier.">
+<meta name="description" content="Motorhome elétrico de 7 metros para duas pessoas, com bateria de 203,6 kWh e 3,6 kWp de painel solar. Abra as portas no 3D e monte o seu no Atelier.">
 <meta name="page-type" content="product">
 <meta name="site-kind" content="tech">
 <meta name="theme-color" content="#070708">
@@ -338,8 +338,8 @@ footer .cred{grid-column:1/-1;margin-top:32px;padding-top:24px;border-top:1px so
     <div class="tele-bar">
       <div class="wrap">
         <dl class="fatos">
-          <div><dt>Bateria NCM no piso duplo</dt><dd>203,6<small>kWh</small></dd></div>
-          <div><dt>Área solar com gavetas</dt><dd>17,7<small>m²</small></dd></div>
+          <div><dt>Bateria NCMA no piso duplo</dt><dd>203,6<small>kWh</small></dd></div>
+          <div><dt>Solar com as gavetas abertas</dt><dd>3,6<small>kWp</small></dd></div>
           <div><dt>Comprimento total</dt><dd>7,00<small>m</small></dd></div>
           <div><dt>Pé-direito interno</dt><dd>1,87<small>m</small></dd></div>
         </dl>
@@ -371,10 +371,10 @@ footer .cred{grid-column:1/-1;margin-top:32px;padding-top:24px;border-top:1px so
   <section class="nums" id="energia" aria-labelledby="h-nums">
     <h2 class="disp" id="h-nums" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Energia em números</h2>
     <div class="wrap">
-      <div class="num" data-idx="RESERVA"><b><span data-conta="203.6">203,6</span><small>kWh</small></b><span>de bateria NCM no piso duplo, resfriada por placas frias no mesmo radiador do motor</span></div>
-      <div class="num" data-idx="EXPANSÃO"><b><span data-conta="17.7">17,7</span><small>m²</small></b><span>de matriz solar com as duas gavetas abertas e o veículo estacionado</span></div>
-      <div class="num" data-idx="EM ROTA"><b><span data-conta="8.8">8,8</span><small>m²</small></b><span>de painel fixo gerando energia o tempo todo, inclusive na estrada</span></div>
-      <div class="num" data-idx="PLUG-IN"><b><span data-conta="80">80</span><small>kW</small></b><span>de recarga rápida em corrente contínua pela tomada CCS2 lateral (11 kW em CA)</span></div>
+      <div class="num" data-idx="RESERVA"><b><span data-conta="203.6">203,6</span><small>kWh</small></b><span>de bateria NCMA no piso duplo, resfriada por placas frias no mesmo radiador do motor</span></div>
+      <div class="num" data-idx="SOLAR"><b><span data-conta="3.6">3,6</span><small>kWp</small></b><span>de módulos solares: 4 Trina de 509 W no teto, gerando também na estrada, e 4 Sungi de 400 W nas gavetas</span></div>
+      <div class="num" data-idx="AUTONOMIA"><b><span data-conta="388">388</span><small>km</small></b><span>a 90 km/h com a bateria cheia, gastando 473 Wh/km, com o Cascadia iM-375 de 400 kW de pico</span></div>
+      <div class="num" data-idx="PLUG-IN"><b><span data-conta="80">80</span><small>kW</small></b><span>de recarga rápida em corrente contínua pela tomada CCS2 lateral</span></div>
     </div>
   </section>
 
@@ -539,7 +539,7 @@ footer .cred{grid-column:1/-1;margin-top:32px;padding-top:24px;border-top:1px so
         <div class="cores" role="group" aria-label="Cor da carroceria" id="cores"></div>
         <p class="cor-nome" id="cor-nome" aria-live="polite"></p>
         <button class="chave-led" id="leds" aria-pressed="false"><span>Modo noturno &amp; LEDs internos</span><i aria-hidden="true"></i></button>
-        <div class="preco"><span>Preço configurado</span><strong id="preco" aria-live="polite">R$ 690.000</strong></div>
+        <div class="preco"><span>Preço configurado</span><strong id="preco" aria-live="polite">R$ 863.000</strong></div>
         <div class="acoes">
           <button class="btn ouro" id="abrir-cfg">Personalizar e reservar</button>
           <a class="btn sec" href="#experimente">Explorar em 3D</a>
@@ -549,7 +549,7 @@ footer .cred{grid-column:1/-1;margin-top:32px;padding-top:24px;border-top:1px so
           <li>A pintura escolhida aqui atualiza o modelo 3D ao vivo</li>
           <li>Resumo completo da especificação pronto para exportar</li>
         </ul>
-        <p class="nota">Preços ilustrativos do projeto acadêmico. O custo real sai do item 24 do memorial.</p>
+        <p class="nota">Preço = custo estimado de materiais e componentes do projeto acadêmico, sem mão de obra. A parte elétrica vem da cotação de 27/11/2026 (R$ 707.674).</p>
       </div>
     </div>
   </section>
@@ -712,7 +712,7 @@ footer .cred{grid-column:1/-1;margin-top:32px;padding-top:24px;border-top:1px so
     {id:'laranja',nome:'Laranja solar',tipo:'metálica',cor:'#d4692a'},
     {id:'grafite',nome:'Cinza grafite',tipo:'metálica',cor:'#4a5157'},
   ];
-  const BASE=690000, PINT={'sólida':0,'metálica':6900,'perolizada':9800};
+  const BASE=845000, PINT={'sólida':0,'metálica':6900,'perolizada':9800};
   const brl=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL',maximumFractionDigits:0});
   const CHAVE='motorhome-solar-cfg';
   const le=()=>{ try{ return JSON.parse(localStorage.getItem(CHAVE)||'{}')||{}; }catch(e){ return {}; } };
@@ -736,7 +736,7 @@ footer .cred{grid-column:1/-1;margin-top:32px;padding-top:24px;border-top:1px so
     if(seloEl) seloEl.textContent=`Atelier · ${c.nome}${LEDS?' · Noite & LEDs':''}`;
     const cfg=le();
     /* opcionais já escolhidos no configurador; sem escolha, o pacote padrão (gavetas solares, toldo e estepe) */
-    const extras=cfg.__total?cfg.__total-BASE-(PINT[(CORES.find(x=>x.id===cfg.pintura)||{}).tipo]||0):49000;
+    const extras=cfg.__total?cfg.__total-BASE-(PINT[(CORES.find(x=>x.id===cfg.pintura)||{}).tipo]||0):11100;
     document.getElementById('preco').textContent=brl(BASE+d+Math.max(0,extras));
     if(salvar){ const ant=PINT[(CORES.find(x=>x.id===cfg.pintura)||CORES[0]).tipo]; cfg.pintura=c.id; if(cfg.__total) cfg.__total+=d-ant; grava(cfg);
       frameVitrine.contentWindow.postMessage({pintura:c.id},location.origin); }

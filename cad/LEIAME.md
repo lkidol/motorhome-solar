@@ -6,8 +6,8 @@ Exportado do modelo 3D do site (`site/configurador.html`), que já tem as mudan�
 - MaxxFan;
 - grelhas;
 - bateria NCM com placas frias;
-- cabos de fase;
-- motor com redutor 8:1.
+- cabos CC de alta tensão;
+- Cascadia iM-375 sobre o redutor 13:1, banco de 48 V, 3 inversores Victron e rack de conversores debaixo da cama (Planilha Final – Elétrica).
 
 Todos os arquivos estão em metros, nas coordenadas da equipe no Fusion:
 
