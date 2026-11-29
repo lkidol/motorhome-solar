@@ -6,3 +6,8 @@ __pycache__/
 *.tmp
 ~$*.xlsx
 dist/
+
+# simulação em Python: resultados de teste (grade grossa) e dados intermediários do vídeo
+cfd_python/resultados/*_teste*
+cfd_python/resultados/video/
+cfd_python/__pycache__/

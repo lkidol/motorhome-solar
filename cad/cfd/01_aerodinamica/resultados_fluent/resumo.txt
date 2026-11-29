@@ -1,0 +1,7 @@
+Iterações: 224
+Cd = 0.3662  (variação nas últimas 50 iterações: 0.00038)
+Cl = -0.0878  (variação nas últimas 50 iterações: 0.00274)
+Arrasto a 100 km/h:        866 N
+Sustentação a 100 km/h:    -208 N  (negativo = para baixo)
+Potência de arrasto:       24.0 kW a 100 km/h
+Pressão dinâmica q = 444.9 Pa; área de referência 5.314 m²

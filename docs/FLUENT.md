@@ -145,6 +145,37 @@ O sentido de giro positivo em torno de +X faz a base do pneu andar junto com o s
 
 Repita a 80 km/h (22,22 m/s; rodas a 57,0 rad/s) para a curva de arrasto.
 
+### 1.4 Resultado obtido (29/11/2026)
+
+Rodada em regime permanente na licença Student do Fluent 2026 R1:
+- Malha: carro inteiro, 378 mil células poly-hexcore, qualidade ortogonal mínima de 0,047.
+- Modelo: k-ω SST, 100 km/h, chão móvel e rodas girando, 224 iterações.
+
+Os arquivos estão em `cad/cfd/01_aerodinamica/resultados_fluent/`:
+- os dois `.out` do Fluent;
+- os gráficos `cd.png`, `cl.png` e `cd_cl.png`;
+- o `resumo.txt`;
+- o `graficos.py`, que refaz tudo a partir dos `.out`.
+
+| Grandeza | Valor (média das últimas 50 iterações) |
+|---|---|
+| Cd | **0,366** (variação de 0,0004) |
+| Cl | **−0,088** (força para baixo; variação de 0,003) |
+| Arrasto a 100 km/h | 866 N |
+| Sustentação a 100 km/h | −208 N (0,4 % do peso carregado) |
+| Potência de arrasto a 100 km/h | 24,0 kW |
+
+**Efeito da velocidade.** Acima de Re ≈ 10⁶ o Cd deste carro quase não muda: a 40 km/h (Re = 4,8 × 10⁶) espera-se 0,37, porque o atrito na pele cresce um pouco. A força cresce com v² e a potência com v³:
+
+| Velocidade | Arrasto | Potência |
+|---|---|---|
+| 40 km/h | 138 N | 1,5 kW |
+| 80 km/h | 554 N | 12,3 kW |
+| 100 km/h | 866 N | 24,0 kW |
+| 120 km/h | 1246 N | 41,5 kW |
+
+Com 4738 kg e coeficiente de rolamento de 0,008 (valor típico, a confirmar com o pneu), o rolamento dá cerca de 370 N. Ele supera o arrasto abaixo de uns 65 km/h.
+
 ## 2. Ar pelo radiador
 
 O módulo real tem estas peças, nesta ordem:

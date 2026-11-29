@@ -9,7 +9,8 @@ Entrega: 02/12/2026.
 | Pasta | Conteúdo |
 |---|---|
 | `docs/` | Estado do projeto, decisões, roteiro de render no Blender e passo a passo do Ansys Fluent (`FLUENT.md`) |
-| `cad/` | STL de todas as peças (`cad/stl/`, uma por arquivo) e conjuntos prontos para o Fluent (`cad/cfd/`: aerodinâmica, radiador e placa fria) |
+| `cad/` | STL de todas as peças (`cad/stl/`, uma por arquivo) e conjuntos prontos para o Fluent (`cad/cfd/`: aerodinâmica, radiador e placa fria); resultados do Fluent da aerodinâmica (Cd 0,366, Cl −0,088) com gráficos em `cad/cfd/01_aerodinamica/resultados_fluent/` |
+| `cfd_python/` | Simulação aerodinâmica independente em Python (Lattice Boltzmann 3D com LES, numba): `lbm_aero.py` (Cd/Cl, ainda em validação), `anima.py`, e o vídeo 3D do escoamento (`video_sim.py`, `video_prep.py`, `video_render.js`). Serve para visualizar o escoamento; o valor de projeto é o do Fluent |
 | `site/` | Portal do produto e configurador 3D (`index.html`, `configurador.html`, `img/`, `tex/`, `props/`, `modelos/`, JSONs de malha), além de ferramentas de build (`build.py`, `main.js`, `debug.js`, `modelos.json`) e versões anteriores |
 | `site/video/` | Vídeo do topo da página (`heroi.webm`, `heroi.mp4` e o pôster `heroi.jpg`) |
 | `site/props/` | Objetos decorativos do interior (Poly Haven, CC0) em GLB com malha comprimida (meshopt) e texturas de 512 px embutidas. Só baixam quando alguém olha o interior |
