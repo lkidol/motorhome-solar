@@ -404,7 +404,7 @@
   {
    "sub": "Mecânica",
    "nome": "Freios dianteiros (cubo, disco ventilado, pinça)",
-   "mat": "Disco Ø 330–350 mm, ferro fundido",
+   "mat": "Kit Iveco Daily IV 65C/70C: disco ventilado Ø 301 × 30 mm (mínimo 27 mm), ferro fundido EN-GJL-250, e pinça flutuante de 2 pistões Ø 52 mm (Brembo); verificação na aba Pneus, suspensão e direção",
    "m": 32.0,
    "s": 1.2,
    "x": 0.0,
@@ -420,7 +420,7 @@
   {
    "sub": "Mecânica",
    "nome": "Freios traseiros (cubo, disco ventilado, pinça)",
-   "mat": "Disco de referência Iveco Daily 70C15: Ø 306 × 28 mm, ventilado, ferro fundido EN-GJL-250",
+   "mat": "Kit Iveco Daily 65C/70C (desde 2006): disco ventilado Ø 306 × 28 mm (mínimo 25 mm, Brembo / Iveco 7186848), ferro fundido EN-GJL-250, pinça flutuante com freio de estacionamento integrado",
    "m": 32.0,
    "s": 5.2,
    "x": 0.0,

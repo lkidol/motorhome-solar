@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Configurador Motorhome Solar</title>
+<title>Configurador Nômade</title>
 <meta name="description" content="Configure o motorhome elétrico solar de 7 m para duas pessoas: pintura, rodas, energia solar, interior e acessórios, com o modelo 3D mudando na hora.">
 <meta name="page-type" content="product">
 <meta name="site-kind" content="tech">
@@ -369,7 +369,7 @@ body.dentro .doca,body.dentro .cenas-vitrine{display:none}
 <body>
 <a class="skip" href="#painel">Pular para as opções</a>
 <header class="top" data-enter>
-  <a class="marca" href="#painel"><i aria-hidden="true"></i>Motorhome Solar</a>
+  <a class="marca" href="#painel"><i aria-hidden="true"></i>Nômade</a>
   <nav class="passos" aria-label="Etapas da configuração">
     <ol>
       <li><button data-passo="0" aria-label="Exterior"><span>1</span><b class="rot">Exterior</b></button></li>
@@ -574,7 +574,7 @@ body.dentro .doca,body.dentro .cenas-vitrine{display:none}
 
       <section class="passo" data-p="5" aria-labelledby="h-p5">
         <p class="passo-n">Etapa 6 de 6</p>
-        <h2 id="h-p5" tabindex="-1">Seu Motorhome Solar</h2>
+        <h2 id="h-p5" tabindex="-1">Seu Nômade</h2>
         <p class="lead">Confira as escolhas. Clique numa etapa no topo para trocar qualquer item.</p>
         <ul class="res" id="res"></ul>
         <p class="nota">Preço = custo estimado de materiais e componentes, sem mão de obra: a parte elétrica pela cotação de 27/11/2026 (R$ 707.674) e as outras subáreas pelo levantamento de materiais. Pintura, rodas e acabamentos internos são ilustrativos.</p>
@@ -2351,7 +2351,7 @@ function aplicaCfg(salvar=true){
 function linhasResumo(){
   const p=PINTURAS.find(q=>q.id===CFG.pintura);
   return [
-    ['Motorhome Solar · 7,00 m · 203,6 kWh', PRECO_BASE],
+    ['Nômade · 7,00 m · 203,6 kWh', PRECO_BASE],
     [`Pintura ${p.nome} (${p.tipo})`, PRECO_PINT[p.tipo]],
     [OPC.teto[CFG.teto].nome, precoDe('teto',CFG.teto)],
     [OPC.roda[CFG.roda].nome+' aro 20″', precoDe('roda',CFG.roda)],
@@ -2434,7 +2434,7 @@ document.getElementById('seguir').addEventListener('click',()=>{ if(passo<PASSOS
 document.getElementById('voltar').addEventListener('click',()=>irPara(passo-1,true,true));
 
 async function copiaResumo(){
-  const txt=['Minha configuração do Motorhome Solar', ...linhasResumo().map(([n,v],i)=>`- ${n}: ${i===0?brl(v):delta(v)}`), `Total estimado: ${brl(precoTotal())} (preços ilustrativos)`].join('\n');
+  const txt=['Minha configuração do Nômade', ...linhasResumo().map(([n,v],i)=>`- ${n}: ${i===0?brl(v):delta(v)}`), `Total estimado: ${brl(precoTotal())} (preços ilustrativos)`].join('\n');
   const o=document.getElementById('copia-o');
   try{ await navigator.clipboard.writeText(txt); o.textContent='Resumo copiado. Cole onde quiser.'; }
   catch{ o.textContent='O navegador bloqueou a cópia.'; }

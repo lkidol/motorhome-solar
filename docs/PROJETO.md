@@ -1,4 +1,4 @@
-# Estado do projeto
+# Estado do projeto — Nômade
 
 Última atualização: 25/11/2026.
 
@@ -47,6 +47,8 @@ Fonte: planilha do Google "Inventário de Massas — Motorhome Solar" (exportada
 - A Térmica foi detalhada conforme o inventário térmico (itens 11 e 30 a 35): 2 FreshWell, radiador, ventiladores, bombas, placas frias, gap filler, fluido, mangueiras, MaxxFan e óleos. As caixas de roda passaram para a parede sanduíche.
 - A Elétrica segue a Planilha Final – Elétrica (29/11/2026): iM-375 com 73 kg, redutor SR-309 + diferencial Ford 9″ com 60 kg estimados, 3 inversores Phoenix (90 kg) e banco de 48 V (50,7 kg de células). Ainda a acertar (aba Pendências): a caixa do pack (143,2 kg) ainda é a do pack LFP, que incluía uma placa fria.
 - **Pneus, suspensão e direção** (aba nova da planilha, ligada ao Resumo): pneu Falken RI151 245/70 R17.5 143/141M (2.725 kg por roda, folga de 417 kg na roda mais carregada), 5,0 bar na frente e 8,0 bar atrás a frio. Suspensão independente com 1,3 e 1,45 Hz: molas de ≈ 125 e 226 N/mm, amortecimento ζ = 0,25, barras estabilizadoras de ≈ 30 e 21 mm (3,5°/g). Direção 18:1 com 4 voltas, diâmetro de giro de 14,2 m entre meios-fios e ≈ 4,5 kN na cremalheira parado. Freios sem mudança.
+- **Freios** (kit Iveco Daily 65C/70C, verificado no catálogo Brembo): disco ventilado de 301 × 30 mm com pinça de 2 pistões de 52 mm na frente e de 306 × 28 mm com freio de estacionamento atrás. A 0,8 g pedem ≈ 4,2 e 3,2 kN·m por roda e ≈ 100 bar na linha. Sem vácuo, o pedal ficaria com ≈ 1,3 kN (limite da ECE R13: 700 N), então falta um servofreio sem vácuo (aba Pendências).
+- **Vistas cotadas** em `cad/desenhos/` (`ferramentas/vistas.py`): 7.094 mm de comprimento (7.000 de carcaça), 2.294 de largura (2.341 nos alargadores, 2.581 nos retrovisores), 2.470 de altura com o painel solar, entre-eixos de 4.000, bitola de 1.700, vão livre de 190, ataque de 11° e saída de 29°.
 - `mec/estrut.py`: com o pack de 883 kg (células, caixa, placas frias e gap filler), a longarina chega a 30 MPa (75 MPa com fator 2,5) e 5,2 mm de flecha.
 - Isolamento térmico está zerado na planilha porque entra na casca (≈41 kg).
 - Ocupantes: 2 × 75 kg no cenário carregado.

@@ -1,4 +1,4 @@
-# Levantamento Comercial de Materiais (BOM) — Motorhome Solar (v3)
+# Levantamento Comercial de Materiais (BOM) — Nômade (v3)
 
 Baseado no **Inventário de Massas — Motorhome Solar (v3)** (`4.469,7 kg` carregado / `3.956,2 kg` vazio / `PBT 5.000 kg`), este levantamento cobre todos os **85 itens construtivos** (6 subáreas técnicas) priorizando **componentes comerciais de fácil acesso no mercado brasileiro** e **melhor custo-benefício (tendendo à opção mais econômica viável)**.
 
@@ -93,8 +93,8 @@ Vários materiais especificados na planilha seguem catálogos europeus (caros ou
 | 23 | Rodas + pneus dianteiros (2) | 2 / 108,0 kg | Roda aço 17,5×6,75 + pneu 245/70 R17.5 **143/141M** (30/11; era 136/134) | 2× Roda aço Maxion/equivalente 17,5×6,75 6 furos (R$ 800–1.000/un) + 2× pneu all-position **Falken RI151 245/70 R17.5 143/141M** 18 lonas (preço a recotar; o 136/134 custava R$ 1.000–1.400/un) | Truck Rodas, Mundo do Caminhão, PneuStore, atacadistas | 3.600 – 4.800 |
 | 24 | Rodas + pneus traseiros (2) | 2 / 108,0 kg | Igual às dianteiras | Mesmo conjunto do item 23 (2 unidades) | Idem acima | 3.600 – 4.800 |
 | 25 | Estepe | 1 / 54,0 kg | Mesma roda e pneu *(ou kit reparo)* | 1× conjunto roda + pneu (R$ 1.800–2.400). *Alternativa ultra-barata/leve: kit reparo + compressor 12V por ~R$ 350* | Idem acima | 1.800 – 2.400 |
-| 26 | Freios dianteiros (2) | 2 / 32,0 kg | Cubo, disco ventilado Ø330–350 mm, pinça | Kit cubo + disco ventilado + pinça + pastilha de **Iveco Daily 55C/70C** ou **Sprinter 516** (reposição Fremax/Hipper Freios/TRW) | Autopeças linha pesada / Mercado Livre / desmanche legalizado | 2.800 – 4.800 |
-| 27 | Freios traseiros (2) | 2 / 32,0 kg | Disco Ø330–350 mm, ferro fundido | Mesmo padrão comercial com pinça/tambor de freio de estacionamento integrado (Daily/Sprinter) | Idem acima | 2.800 – 4.800 |
+| 26 | Freios dianteiros (2) | 2 / 32,0 kg | Cubo, disco ventilado **Ø 301 × 30 mm** e pinça de 2 pistões Ø 52 mm (Daily IV 65C/70C, catálogo Brembo, 30/11) | Kit cubo + disco ventilado + pinça + pastilha de **Iveco Daily 55C/70C** ou **Sprinter 516** (reposição Fremax/Hipper Freios/TRW) | Autopeças linha pesada / Mercado Livre / desmanche legalizado | 2.800 – 4.800 |
+| 27 | Freios traseiros (2) | 2 / 32,0 kg | Disco ventilado **Ø 306 × 28 mm** (Brembo / Iveco 7186848), ferro fundido | Mesmo padrão comercial com pinça/tambor de freio de estacionamento integrado (Daily/Sprinter) | Idem acima | 2.800 – 4.800 |
 | 28 | Suspensão diant.: não suspensa | 2 / 44,0 kg | Mangas, metade dos braços e amortecedores | Mangas de eixo + pivôs + terminais de **Iveco Daily 55C/70C** (ou Sprinter 516) | Autopeças comerciais / desmanche credenciado (CDV) | 2.500 – 4.500 |
 | 29 | Suspensão diant.: suspensa | 1 / 46,0 kg | Braços sobrepostos ou McPherson reforçado, molas | Bandejas/braços + molas helicoidais/barra torção + amortecedores Cofap/Monroe linha pesada (Daily/Sprinter) | Idem acima | 3.000 – 5.000 |
 | 30 | Suspensão tras.: não suspensa | 2 / 42,0 kg | Mangas, metade dos braços e amortecedores | Mangas/cubos traseiros independentes de utilitário pesado/SUV pesado (ou adaptação c/ rolamento blindado de van) | CDV / usinagem + autopeças | 2.800 – 4.800 |

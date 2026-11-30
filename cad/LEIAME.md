@@ -7,6 +7,7 @@ Exportado do modelo 3D do site (`site/configurador.html`), que já tem as mudan�
 - grelhas;
 - bateria NCM com placas frias;
 - cabos CC de alta tensão;
+- Vistas cotadas do carro em `desenhos/` (gerar com `python3 ferramentas/vistas.py`).
 - Cascadia iM-375 sobre o redutor SR-309 + diferencial Ford 9″ (12,7:1), banco de 48 V, 3 inversores Victron e rack de conversores debaixo da cama (Planilha Final – Elétrica).
 
 Todos os arquivos estão em metros, nas coordenadas da equipe no Fusion:

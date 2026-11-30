@@ -1,6 +1,6 @@
-# Motorhome elétrico solar
+# Nômade — motorhome elétrico solar
 
-Projeto em grupo da disciplina de Sistemas Térmicos e Fluídicos: um motorhome elétrico com energia solar. Este repositório reúne o site 3D do esquemático, a planilha de materiais, massas e custos, os cálculos de massa e estrutura, os STL para o CAD e o Fluent, e a simulação aerodinâmica.
+Projeto em grupo da disciplina de Sistemas Térmicos e Fluídicos: um motorhome elétrico com energia solar, o **Nômade**. Este repositório reúne o site 3D do esquemático, a planilha de materiais, massas e custos, os cálculos de massa e estrutura, os STL para o CAD e o Fluent, e a simulação aerodinâmica.
 
 Entrega: 02/12/2026.
 
@@ -11,10 +11,10 @@ Entrega: 02/12/2026.
 | `plan/` | `Inventario_de_Massas_Motorhome_Solar.xlsx`: materiais, massas, centro de gravidade e custos. A aba **Custos elétricos** traz a cotação da Planilha Final – Elétrica (R$ 707.674, 27/11/2026) e a aba **Pneus, suspensão e direção** dimensiona a pressão dos pneus, as molas, os amortecedores, as barras estabilizadoras e a direção |
 | `docs/` | `PROJETO.md` (estado e decisões), `LEVANTAMENTO_MATERIAIS.md` (materiais e preços por subárea), `FLUENT.md` (passo a passo e resultados do Ansys Fluent) e `RENDER_BLENDER.md` |
 | `mec/` | Massa, centro de gravidade e estrutura: `massa.py` lê a planilha e gera `massa.json`/`massa.txt`; `estrut.py` usa esse arquivo para as longarinas; `casca.py` mede a casca |
-| `cad/` | STL de todas as peças (`cad/stl/`, uma por arquivo) e conjuntos prontos para o Fluent (`cad/cfd/`: aerodinâmica, radiador e placa fria); resultados do Fluent da aerodinâmica (Cd 0,366, Cl −0,088) com gráficos em `cad/cfd/01_aerodinamica/resultados_fluent/` |
+| `cad/` | Vistas cotadas (`cad/desenhos/`: lateral, superior e frontal em PDF A3 e PNG), STL de todas as peças (`cad/stl/`, uma por arquivo) e conjuntos prontos para o Fluent (`cad/cfd/`: aerodinâmica, radiador e placa fria); resultados do Fluent da aerodinâmica (Cd 0,366, Cl −0,088) com gráficos em `cad/cfd/01_aerodinamica/resultados_fluent/` |
 | `cfd_python/` | Simulação aerodinâmica independente em Python (Lattice Boltzmann 3D com LES, numba): `lbm_aero.py` (Cd/Cl, ainda em validação), `anima.py` e o vídeo 3D do escoamento (`video_sim.py`, `video_prep.py`, `video_render.js`). Serve para visualizar o escoamento; o valor de projeto é o do Fluent |
 | `site/` | Site publicado: portal (`index.html`), configurador 3D (`configurador.html`), fotos (`img/`), vídeo do topo (`video/`), texturas (`tex/`), modelos do interior (`modelos/`, GLB meshopt), objetos decorativos (`props/`, Poly Haven CC0) e as malhas da carroceria (`malha.json`, `detalhes.json`, `relevos.json`) |
-| `ferramentas/` | Scripts de apoio: vídeo do topo do site (`filme.js`, `filme.sh`), exportação para CAD/CFD (`exporta_stl.js`, `gera_cfd.py`), `geometria/` (seções da carroceria, traçado do LED e relevos) e `glb/` (otimização dos GLB com gltf-transform/meshopt) |
+| `ferramentas/` | Scripts de apoio: vídeo do topo do site (`filme.js`, `filme.sh`), exportação para CAD/CFD (`exporta_stl.js`, `gera_cfd.py`), vistas cotadas (`vistas.py`), `geometria/` (seções da carroceria, traçado do LED e relevos) e `glb/` (otimização dos GLB com gltf-transform/meshopt) |
 
 ## Como rodar
 
@@ -39,6 +39,8 @@ node ferramentas/filme.js /tmp/quadros
 ferramentas/filme.sh /tmp/quadros
 ```
 O primeiro grava os quadros (1280 × 720, 30 fps, cerca de uma hora sem GPU); o segundo junta as tomadas com fusões e gera `site/video/heroi.mp4`, `heroi.webm` e o pôster.
+
+**Vistas cotadas:** `python3 ferramentas/vistas.py` lê os STL externos de `cad/stl/`, mede as cotas na própria geometria e gera `cad/desenhos/vistas_cotadas.pdf` (folha geral em 1:50 e uma folha por vista em 1:25) e os PNG.
 
 **STL e Fluent:** `node ferramentas/exporta_stl.js` exporta as peças do configurador para `cad/stl/` e `python3 ferramentas/gera_cfd.py` monta os conjuntos de `cad/cfd/`. O passo a passo do Fluent está em `docs/FLUENT.md`.
 
