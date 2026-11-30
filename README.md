@@ -8,7 +8,7 @@ Entrega: 02/12/2026.
 
 | Pasta | Conteúdo |
 |---|---|
-| `plan/` | `Inventario_de_Massas_Motorhome_Solar.xlsx`: materiais, massas, centro de gravidade e custos. A aba **Custos elétricos** traz a cotação da Planilha Final – Elétrica (R$ 707.674, 27/11/2026) |
+| `plan/` | `Inventario_de_Massas_Motorhome_Solar.xlsx`: materiais, massas, centro de gravidade e custos. A aba **Custos elétricos** traz a cotação da Planilha Final – Elétrica (R$ 707.674, 27/11/2026) e a aba **Pneus, suspensão e direção** dimensiona a pressão dos pneus, as molas, os amortecedores, as barras estabilizadoras e a direção |
 | `docs/` | `PROJETO.md` (estado e decisões), `LEVANTAMENTO_MATERIAIS.md` (materiais e preços por subárea), `FLUENT.md` (passo a passo e resultados do Ansys Fluent) e `RENDER_BLENDER.md` |
 | `mec/` | Massa, centro de gravidade e estrutura: `massa.py` lê a planilha e gera `massa.json`/`massa.txt`; `estrut.py` usa esse arquivo para as longarinas; `casca.py` mede a casca |
 | `cad/` | STL de todas as peças (`cad/stl/`, uma por arquivo) e conjuntos prontos para o Fluent (`cad/cfd/`: aerodinâmica, radiador e placa fria); resultados do Fluent da aerodinâmica (Cd 0,366, Cl −0,088) com gráficos em `cad/cfd/01_aerodinamica/resultados_fluent/` |
@@ -22,7 +22,7 @@ Entrega: 02/12/2026.
 
 **Desempenho:** a página inicial abre com cerca de 2 MB (vídeo, pôster e fotos visíveis). O 3D embutido só começa a baixar quando a seção dele se aproxima da tela, os objetos do interior só quando alguém entra no carro, e o 3D só redesenha quando algo muda. Ao trocar texturas, mantenha as de `site/tex/` em até 1024 px e as dos objetos em 512 px.
 
-**Planilha:** as abas Resumo, Materiais e Custos elétricos são ligadas por fórmulas. Ao mudar a aba Materiais, rode as massas de novo:
+**Planilha:** as abas Resumo, Materiais, Custos elétricos e Pneus, suspensão e direção são ligadas por fórmulas. Ao mudar a aba Materiais, rode as massas de novo:
 ```bash
 python3 mec/massa.py > mec/massa.txt
 ```

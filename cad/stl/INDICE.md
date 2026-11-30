@@ -86,7 +86,7 @@ Gerado por `ferramentas/gera_cfd.py` a partir de `ferramentas/exporta_stl.js`. M
 | `mecanico/direcao.stl` | Mecânico: Caixa de direção + freios | 588 | -0,550 a 0,550 | -2,550 a -2,400 | -0,950 a -0,800 |
 | `mecanico/estepe.stl` | Mecânico: Estepe Ø0,78 m (ou kit de reparo) | 144 | -0,840 a -0,060 | 2,160 a 2,940 | -0,545 a -0,325 |
 | `mecanico/motor.stl` | Mecânico: Cascadia iM-375: motor e inversor integrados | 588 | -0,210 a 0,210 | 1,350 a 1,750 | -0,740 a -0,435 |
-| `mecanico/redutor.stl` | Mecânico: Redutor 13:1 + diferencial | 588 | -0,250 a 0,250 | 1,500 a 1,820 | -0,900 a -0,740 |
+| `mecanico/redutor.stl` | Mecânico: Redutor Cascadia SR-309 + diferencial Ford 9″ (12,7:1) | 588 | -0,250 a 0,250 | 1,500 a 1,820 | -0,900 a -0,740 |
 | `rodas/rodas.stl` | Rodas: 4 rodas (pneu 245/45 R20, Ø 0,78 m) | 60.160 | -0,970 a 0,970 | -2,690 a 2,090 | -1,290 a -0,510 |
 | `solar/gav0.stl` | Painel solar: Gaveta solar esquerda (recolhida) | 12 | -0,270 a 1,030 | -1,300 a 2,100 | 1,109 a 1,121 |
 | `solar/gav1.stl` | Painel solar: Gaveta solar direita (recolhida) | 12 | -1,030 a 0,270 | -1,300 a 2,100 | 1,139 a 1,151 |

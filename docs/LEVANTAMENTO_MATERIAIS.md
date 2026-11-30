@@ -9,7 +9,7 @@ Baseado no **Inventário de Massas — Motorhome Solar (v3)** (`4.469,7 kg` carr
 > [!WARNING]
 > **Atualização de 25/11/2026 (inventário térmico, itens 11 e 30 a 35):** algumas linhas deste levantamento ficaram desatualizadas e precisam ser recotadas. A bateria passou a NCM de **203,6 kWh** (764 células equivalentes à LG E65D) com 2 placas frias, no lugar das 128 células LFP (linha 38). O motor é o **Cascadia SS-320-180** com redutor **8:1** e o inversor é o **CM350SiC** (linha 40). O conversor solar passou a ser o **BrightLoop DCHV** (linha 43). A climatização usa **2 Dometic FreshWell 3000 + MaxxFan Deluxe** (linha 49) e o arrefecimento tem **radiador sob medida, 2 ventiladores SPAL VA18, bombas Pierburg CWA 150 e Rheinmetall CWP 50**, sem chiller (linha 50). Geladeira (Dometic RC 10.4M90), cooktop (Dometic CVI1525), vaso (Thetford C223-CS) e películas 3M Crystalline também foram definidos. Os preços abaixo ainda são os da versão anterior; a lista de modelos está em `plan/Inventario_de_Massas_Motorhome_Solar.xlsx`.
 >
-> **Atualização de 29/11/2026 (Planilha Final – Elétrica):** a seção 3.2 foi recotada item a item (R$ 707.674). O trem de força passou a ser o **Cascadia iM-375** (motor e inversor integrados, 73 kg) com redutor **13:1**; as células são **LG E72B** (764 no pack de alta, 191S4P, e 56 no banco de 48 V, 14S4P); a conversão usa **3 × Victron Phoenix 48/5000, 2 × MPPT 250/60, Epic Power EPC 3k5 e Daygreen 48 → 12 V**. As outras subáreas continuam com os preços da v3.
+> **Atualização de 29/11/2026 (Planilha Final – Elétrica):** a seção 3.2 foi recotada item a item (R$ 707.674). O trem de força passou a ser o **Cascadia iM-375** (motor e inversor integrados, 73 kg) com redutor **Cascadia SR-309 (3,09:1) + diferencial Ford 9″ 4,11:1 = 12,70:1** (≈ 13:1, 30/11); as células são **LG E72B** (764 no pack de alta, 191S4P, e 56 no banco de 48 V, 14S4P); a conversão usa **3 × Victron Phoenix 48/5000, 2 × MPPT 250/60, Epic Power EPC 3k5 e Daygreen 48 → 12 V**. As outras subáreas continuam com os preços da v3.
 
 ---
 
@@ -17,13 +17,13 @@ Baseado no **Inventário de Massas — Motorhome Solar (v3)** (`4.469,7 kg` carr
 
 | Subárea | Itens | Massa (kg) | Faixa Estimada — Rota Custo-Benefício (R$) | % do Custo Médio | Principal Alavanca de Economia |
 | :--- | :---: | :---: | :---: | :---: | :--- |
-| **Mecânica** | 37 | 2.080,3 | R$ 76.700 – R$ 129.200 | 12,0% | Painel PRFV+PIR nacional, aço A572 nas longarinas, conjunto rodagem/suspensão de van doadora (Daily/Sprinter) |
-| **Elétrica** | 16 | 1.357,8 | **R$ 707.674** (cotação de 27/11/2026) | 82,7% | Motor iM-375 e células LG E72B são 70 % do valor e são estimativas; cotar o motor com a Cascadia e as células com um distribuidor |
+| **Mecânica** | 37 | 2.110,3 | R$ 76.700 – R$ 129.200 | 12,0% | Painel PRFV+PIR nacional, aço A572 nas longarinas, conjunto rodagem/suspensão de van doadora (Daily/Sprinter) |
+| **Elétrica** | 16 | 1.377,8 | **R$ 707.674** (cotação de 27/11/2026) | 82,7% | Motor iM-375 e células LG E72B são 70 % do valor e são estimativas; cotar o motor com a Cascadia e as células com um distribuidor |
 | **Térmica** | 12 | 153,6 | R$ 6.200 – R$ 9.650 | 0,9% | Split Inverter 9.000 BTU residencial (via inversor) em vez de AC 12V dedicado; radiador automotivo |
 | **Hidráulica** | 3 | 26,0 | R$ 1.700 – R$ 2.700 | 0,3% | Tanques PEAD rotomoldados de prateleira + PEX nacional |
 | **Interiores** | 25 | 548,0 | R$ 17.950 – R$ 37.950 | 3,3% | Compensado Naval de Paricá (no lugar do choupo), frigobar 220V, Porta Potti, bancos de van usados + base giratória |
 | **Acessórios externos** | 5 | 62,5 | R$ 3.850 – R$ 10.850 | 0,9% | Toldo nacional/saco, degrau manual/nacional, iluminação LED comercial universal |
-| **Total Construtivo** | **98** | **4.228,1** | **R$ 814.100 – R$ 898.000** | **100%** | — |
+| **Total Construtivo** | **98** | **4.278,1** | **R$ 814.100 – R$ 898.000** | **100%** | — |
 | *Carga útil (operacional)* | *11* | *513,5* | *Fora da BOM construtiva* | — | *Ocupantes, água, bagagem, roupas, camping* |
 
 > [!IMPORTANT]
@@ -90,9 +90,9 @@ Vários materiais especificados na planilha seguem catálogos europeus (caros ou
 
 | # | Item (Planilha) | Qtd / Massa | Especificação Original | Opção Comercial Econômica (BR) | Onde Comprar | Custo Est. (R$) |
 | :-: | :--- | :--- | :--- | :--- | :--- | :---: |
-| 23 | Rodas + pneus dianteiros (2) | 2 / 96,0 kg | Roda aço 17,5×6,75 + pneu 245/70 R17.5 (136/134) | 2× Roda aço Maxion/equivalente 17,5×6,75 6 furos (R$ 800–1.000/un) + 2× Pneu radial LT importado (Westlake/Triangle/Advance, R$ 1.000–1.400/un) | Truck Rodas, Mundo do Caminhão, PneuStore, atacadistas | 3.600 – 4.800 |
-| 24 | Rodas + pneus traseiros (2) | 2 / 96,0 kg | Igual às dianteiras | Mesmo conjunto do item 23 (2 unidades) | Idem acima | 3.600 – 4.800 |
-| 25 | Estepe | 1 / 48,0 kg | Mesma roda e pneu *(ou kit reparo)* | 1× conjunto roda + pneu (R$ 1.800–2.400). *Alternativa ultra-barata/leve: kit reparo + compressor 12V por ~R$ 350* | Idem acima | 1.800 – 2.400 |
+| 23 | Rodas + pneus dianteiros (2) | 2 / 108,0 kg | Roda aço 17,5×6,75 + pneu 245/70 R17.5 **143/141M** (30/11; era 136/134) | 2× Roda aço Maxion/equivalente 17,5×6,75 6 furos (R$ 800–1.000/un) + 2× pneu all-position **Falken RI151 245/70 R17.5 143/141M** 18 lonas (preço a recotar; o 136/134 custava R$ 1.000–1.400/un) | Truck Rodas, Mundo do Caminhão, PneuStore, atacadistas | 3.600 – 4.800 |
+| 24 | Rodas + pneus traseiros (2) | 2 / 108,0 kg | Igual às dianteiras | Mesmo conjunto do item 23 (2 unidades) | Idem acima | 3.600 – 4.800 |
+| 25 | Estepe | 1 / 54,0 kg | Mesma roda e pneu *(ou kit reparo)* | 1× conjunto roda + pneu (R$ 1.800–2.400). *Alternativa ultra-barata/leve: kit reparo + compressor 12V por ~R$ 350* | Idem acima | 1.800 – 2.400 |
 | 26 | Freios dianteiros (2) | 2 / 32,0 kg | Cubo, disco ventilado Ø330–350 mm, pinça | Kit cubo + disco ventilado + pinça + pastilha de **Iveco Daily 55C/70C** ou **Sprinter 516** (reposição Fremax/Hipper Freios/TRW) | Autopeças linha pesada / Mercado Livre / desmanche legalizado | 2.800 – 4.800 |
 | 27 | Freios traseiros (2) | 2 / 32,0 kg | Disco Ø330–350 mm, ferro fundido | Mesmo padrão comercial com pinça/tambor de freio de estacionamento integrado (Daily/Sprinter) | Idem acima | 2.800 – 4.800 |
 | 28 | Suspensão diant.: não suspensa | 2 / 44,0 kg | Mangas, metade dos braços e amortecedores | Mangas de eixo + pivôs + terminais de **Iveco Daily 55C/70C** (ou Sprinter 516) | Autopeças comerciais / desmanche credenciado (CDV) | 2.500 – 4.500 |
@@ -251,4 +251,4 @@ Se o objetivo do grupo for apresentar o **menor custo viável** (ou construir um
 | ~~Célula 314 Ah (MB31) vs 280 Ah (LF280K)~~ | **Decidido:** LG E72B NCMA 72,6 Ah, 191S4P (Planilha Final – Elétrica) | 203,6 kWh em 692 kg de células. |
 | ~~Barramento auxiliar 12 V (22 kg) vs 48 V (89 kg)~~ | **Decidido:** banco de 48 V com 56 × LG E72B (14S4P, 14,9 kWh, 50,7 kg) e DC/DC Daygreen para 12 V | Banco de baixa custa R$ 15,9 mil (células + BMS JK). |
 | **Boiler 10 L + inv. 3 kVA vs Chuveiro 5 kW + inv. 9,6 kW** | **Boiler 10 L + Inversor 3 kVA** | Um inversor 3 kVA custa ~R$ 1.000–1.800; já um inversor ≥ 9,6 kW + fiação/banco compatível custaria R$ 7.000–15.000+. O boiler 10 L (R$ 1.800–2.300) sai muito mais barato no sistema total. |
-| **Pneus 245/70 R17.5 (136/134)** | **Manter 245/70 R17.5 (rodas aço 17,5×6,75)** | É o pneu comercial de carga mais barato e fácil de achar no Brasil para suportar `4.470–5.000 kg` com folga de segurança (2.240 kg/roda). |
+| ~~Pneus 245/70 R17.5 (136/134)~~ | **Decidido (30/11):** 245/70 R17.5 **143/141M** (Falken RI151), mesma roda 17,5×6,75 | Com 2.240 kg por roda a roda traseira externa na curva de 0,6 g passava 41 kg da capacidade; com 2.725 kg sobram 417 kg. Pressão a frio de 5,0 bar na frente e 8,0 bar atrás (aba Pneus, suspensão e direção). |
