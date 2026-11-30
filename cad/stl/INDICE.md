@@ -31,7 +31,7 @@ Gerado por `ferramentas/gera_cfd.py` a partir de `ferramentas/exporta_stl.js`. M
 | `detalhes/brake3.stl` | Detalhes externos: Brake light (3ª luz de freio) | 1.160 | -0,245 a 0,245 | 3,503 a 3,503 | 0,740 a 0,770 |
 | `detalhes/calha.stl` | Detalhes externos: Calhas de chuva do teto | 3.732 | -1,113 a 1,113 | -1,525 a 3,120 | 0,871 a 1,067 |
 | `detalhes/calhaJ.stl` | Detalhes externos: Pingadeira sobre a janela da sala | 242 | -1,096 a -1,060 | 0,260 a 1,350 | 0,831 a 0,847 |
-| `detalhes/degrauExt.stl` | Detalhes externos: Degrau elétrico da porta de entrada | 1.764 | -0,455 a 0,455 | 1,295 a 1,700 | -1,050 a -0,398 |
+| `detalhes/degrauExt.stl` | Detalhes externos: Degrau elétrico da porta de entrada | 2.352 | -1,122 a -0,880 | -0,550 a -0,050 | -1,135 a -1,103 |
 | `detalhes/detalhes.stl` | Detalhes externos: Detalhes externos sem peça própria | 588 | -1,192 a -1,182 | -0,650 a 2,350 | 0,946 a 0,954 |
 | `detalhes/difusor.stl` | Detalhes externos: Aletas do difusor traseiro | 944 | -0,626 a 0,626 | 2,450 a 3,400 | -0,840 a -0,280 |
 | `detalhes/drl.stl` | Detalhes externos: Faixa de luz diurna (DRL) | 794 | -0,996 a 0,996 | -3,292 a -3,262 | -0,128 a -0,112 |
