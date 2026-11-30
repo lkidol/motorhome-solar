@@ -2,15 +2,36 @@
 velocidade no plano de simetria e posições de partículas de "fumaça" soltas à frente do carro.
 
     python3 cfd_python/video_sim.py            # ~45 min em 4 núcleos (dx = 6 cm)
-    python3 cfd_python/video_sim.py --teste    # grade grossa, poucos quadros
+    python3 cfd_python/video_sim.py --teste    # grade grossa (dx = 12 cm), 60 quadros, alguns minutos
 
-Saída: cfd_python/resultados/video/ (dados.npz) — depois rode cfd_python/video_render.py.
+Saída: cfd_python/resultados/video/dados.npz (ou dados_teste.npz). Pipeline completo: cfd_python/video.sh.
+
+O vídeo é QUALITATIVO: mostra o padrão do escoamento a 100 km/h (descolamento, esteira, recirculação).
+O Reynolds da simulação é o de rede (RE_REDE = 2e4), não o real (~1,2e7 com L = 7 m a 27,78 m/s):
+com 2e5 a dx = 6 cm o tau fica em 0,50017 e a conta diverge. O Cd de projeto continua sendo o do
+Fluent (k-ω SST, ~0,365; ver cad/cfd/01_aerodinamica/resultados_fluent/).
 """
 import argparse, math, pathlib, time
 import numpy as np, numba as nb
 import lbm_aero as L
 
 SAI = pathlib.Path(__file__).resolve().parent / 'resultados' / 'video'
+
+# ---------------- parâmetros do vídeo (todos aqui) ----------------
+# Velocidade física: L.U_FIS = 27,78 m/s (100 km/h), usada só para converter o tempo de cada quadro.
+DX, DX_TESTE = 0.06, 0.12        # m, tamanho da célula (completo / --teste)
+U_REDE = 0.10                    # velocidade de entrada em unidades de rede (Mach de rede ~0,17)
+RE_REDE = 2e4                    # Reynolds de rede com L = L.L_REF; ver docstring
+CS_SMAG = 0.20                   # constante de Smagorinsky (lbm_aero.py usa 0,17; 0,20 mantém estável a Re 2e4)
+CARROS_AQUECE = 2.0              # comprimentos de carro percorridos pelo ar antes de gravar
+CARROS_GRAVA = 4.0               # comprimentos de carro percorridos durante a gravação
+QUADROS, QUADROS_TESTE = 300, 60 # 300 quadros a 30 fps = 10 s de vídeo
+PARTICULAS, PARTICULAS_TESTE = 9000, 3000
+SEMENTES = 20000                 # pontos da "barra" de onde as partículas são soltas de novo
+SEMENTE_DIST = 2.0               # m à frente do nariz do carro
+SEMENTE_ALT, SEMENTE_LAT = (0.04, 2.9), (0.0, 1.9)   # m acima do chão / m a partir da simetria
+DOMINIO = dict(frente=0.8, tras=1.7, alt=7.5, lat=6.0)  # frente/trás em comprimentos de carro; alt/lat em m
+SEMENTE_RNG = 1                  # semente do gerador aleatório (resultado reproduzível)
 
 @nb.njit(parallel=True, fastmath=True)
 def adveta(P, vel, f, sol, nx, ny, nz, Cx, Cy, Cz, semente, rng_i):
@@ -47,18 +68,20 @@ def adveta(P, vel, f, sol, nx, ny, nz, Cx, Cy, Cz, semente, rng_i):
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument('--teste', action='store_true'); a = ap.parse_args()
-    dx = 0.12 if a.teste else 0.06
-    U = 0.10; Re = 2e4   # Re de rede: com 2e5 a dx = 6 cm o tau fica em 0,50017 e a conta diverge
-    Y0, Y1, ALT, LAT = -3.5 - 0.8 * L.L_REF, 3.5 + 1.7 * L.L_REF, 7.5, 6.0
+    dx = DX_TESTE if a.teste else DX
+    U, Re = U_REDE, RE_REDE
+    Y0, Y1 = -3.5 - DOMINIO['frente'] * L.L_REF, 3.5 + DOMINIO['tras'] * L.L_REF
+    ALT, LAT = DOMINIO['alt'], DOMINIO['lat']
     NX, NY, NZ = int(round((Y1 - Y0) / dx)), int(round(ALT / dx)), int(round(LAT / dx))
     print(f'grade {NX}x{NY}x{NZ} = {NX*NY*NZ/1e6:.2f} M', flush=True)
     sol = L.voxeliza(dx, ((Y0, NX), (NY,), (NZ,)))
-    tau0 = 3 * U * (L.L_REF / dx) / Re + 0.5; cs2 = 18 * math.sqrt(2) * 0.20 ** 2   # Smagorinsky Cs = 0,20
+    tau0 = 3 * U * (L.L_REF / dx) / Re + 0.5; cs2 = 18 * math.sqrt(2) * CS_SMAG ** 2
     pL = (L.L_REF / dx) / U
-    aquece = int(2.0 * pL)                                        # o ar percorre 2 carros antes de gravar
-    QUADROS = 60 if a.teste else 300
-    cada = max(1, int(4.0 * pL / QUADROS))                        # grava enquanto o ar percorre mais 4 carros
-    N = aquece + QUADROS * cada
+    print(f'Re de rede {Re:.0e}, tau0 {tau0:.5f}, Cs {CS_SMAG}', flush=True)
+    aquece = int(CARROS_AQUECE * pL)
+    NQ = QUADROS_TESTE if a.teste else QUADROS
+    cada = max(1, int(CARROS_GRAVA * pL / NQ))
+    N = aquece + NQ * cada
     print(f'passos {N} (aquecimento {aquece}, 1 quadro a cada {cada})', flush=True)
     C = L.C; Cx, Cy, Cz = C[:, 0].copy(), C[:, 1].copy(), C[:, 2].copy()
     fA = np.empty((19, NX, NY, NZ), np.float32)
@@ -68,12 +91,12 @@ def main():
     yr = np.array([(yc - Y0) / dx for yc in L.YC_RODAS]); zr = (L.ZC_RODA - L.CHAO) / dx
     wroda = U / (L.R_RODA / dx)
     # sementes: barra vertical/lateral 2 m à frente do carro (coordenadas de índice; centro da célula = índice)
-    rng = np.random.default_rng(1)
-    NS = 20000
-    sem = np.c_[np.full(NS, (-3.5 - 2.0 - Y0) / dx) + rng.uniform(-0.5, 0.5, NS),
-                rng.uniform(0.04, 2.9, NS) / dx, rng.uniform(0.0, 1.9, NS) / dx]
-    NP = 3000 if a.teste else 9000
-    P = np.c_[rng.uniform((-3.5 - 2.0 - Y0) / dx, NX - 50, NP), rng.uniform(0.04, 2.9, NP) / dx, rng.uniform(0.0, 1.9, NP) / dx]
+    rng = np.random.default_rng(SEMENTE_RNG)
+    NS = SEMENTES; i_sem = (-3.5 - SEMENTE_DIST - Y0) / dx
+    sem = np.c_[np.full(NS, i_sem) + rng.uniform(-0.5, 0.5, NS),
+                rng.uniform(*SEMENTE_ALT, NS) / dx, rng.uniform(*SEMENTE_LAT, NS) / dx]
+    NP = PARTICULAS_TESTE if a.teste else PARTICULAS
+    P = np.c_[rng.uniform(i_sem, NX - 50, NP), rng.uniform(*SEMENTE_ALT, NP) / dx, rng.uniform(*SEMENTE_LAT, NP) / dx]
     vel = np.zeros(NP)
     pos_q, vel_q, lado_q = [], [], []
     rho = np.empty((NX, NY, NZ), np.float32); ux = np.empty_like(rho); uy = np.empty_like(rho); uz = np.empty_like(rho)
