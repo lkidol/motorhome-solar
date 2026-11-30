@@ -9,9 +9,9 @@ Gerado por `ferramentas/gera_cfd.py` a partir de `ferramentas/exporta_stl.js`. M
 | `aberturas/portaD.stl` | Portas e janela (fechadas): Porta do passageiro | 912 | -1,103 a -1,063 | -1,741 a -0,952 | -0,886 a 0,886 |
 | `aberturas/portaE.stl` | Portas e janela (fechadas): Porta do motorista | 912 | 1,063 a 1,103 | -1,741 a -0,952 | -0,886 a 0,886 |
 | `agua/ac.stl` | Água e térmico: Climatização: 2 × Dometic FreshWell 3000 + dutos | 3.672 | -0,410 a 0,410 | -3,180 a -2,548 | -1,060 a -0,370 |
-| `agua/agua.stl` | Água e térmico: Água limpa (~100 L) | 588 | -1,000 a -0,100 | 0,480 a 0,980 | -1,060 a -0,820 |
-| `agua/boiler.stl` | Água e térmico: Boiler + bomba d'água | 588 | 0,620 a 1,000 | -0,720 a -0,320 | -0,770 a -0,350 |
-| `agua/cinza.stl` | Água e térmico: Água cinza (~80 L) | 588 | 0,100 a 0,850 | 0,480 a 0,980 | -1,060 a -0,820 |
+| `agua/agua.stl` | Água e térmico: Água limpa (~100 L) | 588 | -1,000 a -0,100 | 0,610 a 1,110 | -1,060 a -0,820 |
+| `agua/bombaAgua.stl` | Água e térmico: Bomba d'água 12 V (diafragma) | 588 | 0,800 a 0,950 | -0,700 a -0,500 | -0,710 a -0,590 |
+| `agua/cinza.stl` | Água e térmico: Água cinza (~80 L) | 588 | 0,100 a 0,850 | 0,610 a 1,110 | -1,060 a -0,820 |
 | `agua/rad.stl` | Água e térmico: Radiador sob medida + 2 ventiladores SPAL VA18 de 16″ | 8.864 | -0,440 a 0,440 | -3,345 a -3,162 | -0,765 a -0,345 |
 | `cabine/bmot.stl` | Cabine: Banco do motorista (com cinto) | 55.600 | 0,299 a 0,801 | -1,520 a -0,840 | -0,800 a 0,182 |
 | `cabine/bpas.stl` | Cabine: Banco do passageiro (com cinto) | 55.600 | -0,801 a -0,299 | -1,520 a -0,840 | -0,800 a 0,182 |
@@ -60,19 +60,19 @@ Gerado por `ferramentas/gera_cfd.py` a partir de `ferramentas/exporta_stl.js`. M
 | `detalhes/tampaCCS.stl` | Detalhes externos: Tampa da tomada de carga | 2.624 | 1,025 a 1,037 | 2,490 a 2,690 | -0,160 a 0,010 |
 | `detalhes/toldo.stl` | Detalhes externos: Toldo retrátil em cassete (3,1 m) | 1.798 | -1,189 a -1,029 | -0,735 a 2,435 | 0,951 a 1,059 |
 | `detalhes/vinco.stl` | Detalhes externos: Vinco de ombro (na cor do carro) | 1.978 | -1,147 a 1,147 | -2,820 a 3,450 | -0,254 a -0,228 |
-| `eletrico/bat.stl` | Elétrico: Bateria de tração 203,6 kWh NCMA (764 × LG E72B, 191S4P) | 3.528 | -0,650 a 0,650 | -1,500 a 0,100 | -1,070 a -0,810 |
+| `eletrico/bat.stl` | Elétrico: Bateria de tração 203,6 kWh NCMA (764 × LG E72B, 191S4P) | 7.056 | -0,700 a 0,700 | -1,700 a 0,300 | -1,070 a -0,810 |
 | `eletrico/bat48.stl` | Elétrico: Banco de 48 V: 56 × LG E72B (14S4P, 14,9 kWh) + BMS JK | 588 | -0,540 a -0,270 | 1,750 a 2,150 | -0,700 a -0,440 |
-| `eletrico/cabosCC.stl` | Elétrico: Cabos CC de alta tensão (caixa AT → iM-375) | 2.776 | -0,040 a 0,425 | 0,441 a 1,379 | -0,970 a -0,676 |
+| `eletrico/cabosCC.stl` | Elétrico: Cabos CC de alta tensão (caixa AT → iM-375) | 2.776 | -0,045 a 0,376 | 0,441 a 1,378 | -0,970 a -0,676 |
 | `eletrico/ccs.stl` | Elétrico: Tomada de carga CCS2 (80 kW em CC) | 588 | 0,920 a 0,990 | 2,500 a 2,680 | -0,150 a 0,000 |
 | `eletrico/conv.stl` | Elétrico: Conversores: Epic EPC 3k5, Daygreen 48 → 12 V e 2 MPPT Victron 250/60 | 2.940 | 0,280 a 0,540 | 1,810 a 2,240 | -0,680 a -0,440 |
-| `eletrico/hv.stl` | Elétrico: Caixa de alta tensão: contatores, pré-carga e fusível | 588 | 0,350 a 0,750 | 0,150 a 0,450 | -1,050 a -0,850 |
+| `eletrico/hv.stl` | Elétrico: Caixa de alta tensão: contatores, pré-carga e fusível | 588 | 0,350 a 0,750 | 0,305 a 0,595 | -1,050 a -0,850 |
 | `eletrico/inv230.stl` | Elétrico: Inversores 3 × Victron Phoenix 48/5000 (48 V → 230 V) | 1.764 | -0,222 a 0,964 | 1,860 a 2,638 | -0,810 a -0,405 |
 | `interior/acab.stl` | Interior: Fechamentos, forros e soleiras | 14.112 | -1,070 a 1,070 | -2,880 a 1,700 | -1,070 a -0,320 |
 | `interior/arm_coz.stl` | Interior: Armário aéreo da cozinha | 3.196 | 0,652 a 1,000 | -0,760 a 0,240 | 0,507 a 0,970 |
 | `interior/arm_tras.stl` | Interior: Armários sobre o pé da cama (3 portas) | 11.758 | -0,800 a 0,800 | 3,092 a 3,430 | 0,400 a 0,848 |
 | `interior/bancoA.stl` | Interior: Banco fixo da sala (frente) | 19.924 | -1,035 a -0,450 | 0,195 a 0,750 | -0,800 a 0,310 |
 | `interior/bancoB.stl` | Interior: Banco fixo da sala (trás, sobre a caixa de roda) | 20.194 | -1,035 a -0,393 | 1,130 a 1,615 | -0,800 a 0,247 |
-| `interior/banho.stl` | Interior: Banheiro 0,9 × 0,9 m (vaso cassete + chuveiro) | 45.478 | 0,115 a 1,020 | 0,280 a 1,180 | -0,800 a 0,980 |
+| `interior/banho.stl` | Interior: Banheiro 0,9 × 0,9 m (vaso cassete + chuveiro elétrico) | 45.478 | 0,115 a 1,020 | 0,280 a 1,180 | -0,800 a 0,980 |
 | `interior/cama.stl` | Interior: Cama transversal 1,4 × 1,9 m | 14.706 | -0,962 a 0,985 | 1,690 a 3,110 | -0,300 a 0,693 |
 | `interior/coz.stl` | Interior: Bancada da cozinha (pia + cooktop 2 bocas) | 23.236 | 0,437 a 1,038 | -0,773 a -0,247 | -0,800 a 0,411 |
 | `interior/degrau.stl` | Interior: Degrau 2 / tampa do motor | 1.764 | -0,455 a 0,455 | 1,295 a 1,700 | -1,050 a -0,398 |
@@ -87,7 +87,7 @@ Gerado por `ferramentas/gera_cfd.py` a partir de `ferramentas/exporta_stl.js`. M
 | `mecanico/estepe.stl` | Mecânico: Estepe Ø0,78 m (ou kit de reparo) | 144 | -0,840 a -0,060 | 2,160 a 2,940 | -0,545 a -0,325 |
 | `mecanico/motor.stl` | Mecânico: Cascadia iM-375: motor e inversor integrados | 588 | -0,210 a 0,210 | 1,350 a 1,750 | -0,740 a -0,435 |
 | `mecanico/redutor.stl` | Mecânico: Redutor Cascadia SR-309 + diferencial Ford 9″ (12,7:1) | 588 | -0,250 a 0,250 | 1,500 a 1,820 | -0,900 a -0,740 |
-| `rodas/rodas.stl` | Rodas: 4 rodas (pneu 245/45 R20, Ø 0,78 m) | 60.160 | -0,970 a 0,970 | -2,690 a 2,090 | -1,290 a -0,510 |
+| `rodas/rodas.stl` | Rodas: 4 rodas (pneu 245/70 R17.5, Ø 0,79 m) | 60.160 | -0,970 a 0,970 | -2,690 a 2,090 | -1,290 a -0,510 |
 | `solar/gav0.stl` | Painel solar: Gaveta solar esquerda (recolhida) | 12 | -0,270 a 1,030 | -1,300 a 2,100 | 1,109 a 1,121 |
 | `solar/gav1.stl` | Painel solar: Gaveta solar direita (recolhida) | 12 | -1,030 a 0,270 | -1,300 a 2,100 | 1,139 a 1,151 |
 | `solar/sol_fixo.stl` | Painel solar: Painel solar fixo do teto | 352 | -1,000 a 1,000 | -1,600 a 2,800 | 1,078 a 1,180 |

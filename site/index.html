@@ -372,7 +372,7 @@ footer .cred{grid-column:1/-1;margin-top:32px;padding-top:24px;border-top:1px so
     <h2 class="disp" id="h-nums" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Energia em números</h2>
     <div class="wrap">
       <div class="num" data-idx="RESERVA"><b><span data-conta="203.6">203,6</span><small>kWh</small></b><span>de bateria NCMA no piso duplo, resfriada por placas frias no mesmo radiador do motor</span></div>
-      <div class="num" data-idx="SOLAR"><b><span data-conta="3.6">3,6</span><small>kWp</small></b><span>de módulos solares: 4 Trina de 509 W no teto, gerando também na estrada, e 4 Sungi de 400 W nas gavetas</span></div>
+      <div class="num" data-idx="SOLAR"><b><span data-conta="3.6">3,6</span><small>kWp</small></b><span>de módulos solares: 4 Trina de 510 W no teto, gerando também na estrada, e 4 Sungi de 400 W nas gavetas</span></div>
       <div class="num" data-idx="AUTONOMIA"><b><span data-conta="388">388</span><small>km</small></b><span>a 90 km/h com a bateria cheia, gastando 473 Wh/km, com o Cascadia iM-375 de 400 kW de pico</span></div>
       <div class="num" data-idx="PLUG-IN"><b><span data-conta="80">80</span><small>kW</small></b><span>de recarga rápida em corrente contínua pela tomada CCS2 lateral</span></div>
     </div>
@@ -549,7 +549,7 @@ footer .cred{grid-column:1/-1;margin-top:32px;padding-top:24px;border-top:1px so
           <li>A pintura escolhida aqui atualiza o modelo 3D ao vivo</li>
           <li>Resumo completo da especificação pronto para exportar</li>
         </ul>
-        <p class="nota">Preço = custo estimado de materiais e componentes do projeto acadêmico, sem mão de obra. A parte elétrica vem da cotação de 27/11/2026 (R$ 707.674).</p>
+        <p class="nota">Preço = custo estimado de materiais e componentes do projeto acadêmico, sem mão de obra. A parte elétrica vem da cotação de 27/11/2026, revisada em 30/11 (R$ 537.297).</p>
       </div>
     </div>
   </section>
@@ -712,7 +712,7 @@ footer .cred{grid-column:1/-1;margin-top:32px;padding-top:24px;border-top:1px so
     {id:'laranja',nome:'Laranja solar',tipo:'metálica',cor:'#d4692a'},
     {id:'grafite',nome:'Cinza grafite',tipo:'metálica',cor:'#4a5157'},
   ];
-  const BASE=845000, PINT={'sólida':0,'metálica':6900,'perolizada':9800};
+  const BASE=672400, PINT={'sólida':0,'metálica':6900,'perolizada':9800};
   const brl=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL',maximumFractionDigits:0});
   const CHAVE='motorhome-solar-cfg';
   const le=()=>{ try{ return JSON.parse(localStorage.getItem(CHAVE)||'{}')||{}; }catch(e){ return {}; } };
@@ -736,7 +736,7 @@ footer .cred{grid-column:1/-1;margin-top:32px;padding-top:24px;border-top:1px so
     if(seloEl) seloEl.textContent=`Atelier · ${c.nome}${LEDS?' · Noite & LEDs':''}`;
     const cfg=le();
     /* opcionais já escolhidos no configurador; sem escolha, o pacote padrão (gavetas solares, toldo e estepe) */
-    const extras=cfg.__total?cfg.__total-BASE-(PINT[(CORES.find(x=>x.id===cfg.pintura)||{}).tipo]||0):11100;
+    const extras=cfg.__total?cfg.__total-BASE-(PINT[(CORES.find(x=>x.id===cfg.pintura)||{}).tipo]||0):11400;
     document.getElementById('preco').textContent=brl(BASE+d+Math.max(0,extras));
     if(salvar){ const ant=PINT[(CORES.find(x=>x.id===cfg.pintura)||CORES[0]).tipo]; cfg.pintura=c.id; if(cfg.__total) cfg.__total+=d-ant; grava(cfg);
       frameVitrine.contentWindow.postMessage({pintura:c.id},location.origin); }

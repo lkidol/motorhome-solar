@@ -9,7 +9,7 @@ Baseado no **Inventário de Massas — Motorhome Solar (v3)** (`4.469,7 kg` carr
 > [!WARNING]
 > **Atualização de 25/11/2026 (inventário térmico, itens 11 e 30 a 35):** algumas linhas deste levantamento ficaram desatualizadas e precisam ser recotadas. A bateria passou a NCM de **203,6 kWh** (764 células equivalentes à LG E65D) com 2 placas frias, no lugar das 128 células LFP (linha 38). O motor é o **Cascadia SS-320-180** com redutor **8:1** e o inversor é o **CM350SiC** (linha 40). O conversor solar passou a ser o **BrightLoop DCHV** (linha 43). A climatização usa **2 Dometic FreshWell 3000 + MaxxFan Deluxe** (linha 49) e o arrefecimento tem **radiador sob medida, 2 ventiladores SPAL VA18, bombas Pierburg CWA 150 e Rheinmetall CWP 50**, sem chiller (linha 50). Geladeira (Dometic RC 10.4M90), cooktop (Dometic CVI1525), vaso (Thetford C223-CS) e películas 3M Crystalline também foram definidos. Os preços abaixo ainda são os da versão anterior; a lista de modelos está em `plan/Inventario_de_Massas_Motorhome_Solar.xlsx`.
 >
-> **Atualização de 29/11/2026 (Planilha Final – Elétrica):** a seção 3.2 foi recotada item a item (R$ 707.674). O trem de força passou a ser o **Cascadia iM-375** (motor e inversor integrados, 73 kg) com redutor **Cascadia SR-309 (3,09:1) + diferencial Ford 9″ 4,11:1 = 12,70:1** (≈ 13:1, 30/11); as células são **LG E72B** (764 no pack de alta, 191S4P, e 56 no banco de 48 V, 14S4P); a conversão usa **3 × Victron Phoenix 48/5000, 2 × MPPT 250/60, Epic Power EPC 3k5 e Daygreen 48 → 12 V**. As outras subáreas continuam com os preços da v3.
+> **Atualização de 29/11/2026 (Planilha Final – Elétrica):** a seção 3.2 foi recotada item a item (R$ 707.674; revisão da equipe em 30/11: R$ 537.297, com o iM-375 a preço de mercado e os cabos incluídos). O trem de força passou a ser o **Cascadia iM-375** (motor e inversor integrados, 73 kg) com redutor **Cascadia SR-309 (3,09:1) + diferencial Ford 9″ 4,11:1 = 12,70:1** (≈ 13:1, 30/11); as células são **LG E72B** (764 no pack de alta, 191S4P, e 56 no banco de 48 V, 14S4P); a conversão usa **3 × Victron Phoenix 48/5000, 2 × MPPT 250/60, Epic Power EPC 3k5 e Daygreen 48 → 12 V**. As outras subáreas continuam com os preços da v3.
 
 ---
 
@@ -17,17 +17,17 @@ Baseado no **Inventário de Massas — Motorhome Solar (v3)** (`4.469,7 kg` carr
 
 | Subárea | Itens | Massa (kg) | Faixa Estimada — Rota Custo-Benefício (R$) | % do Custo Médio | Principal Alavanca de Economia |
 | :--- | :---: | :---: | :---: | :---: | :--- |
-| **Mecânica** | 37 | 2.110,3 | R$ 76.700 – R$ 129.200 | 12,0% | Painel PRFV+PIR nacional, aço A572 nas longarinas, conjunto rodagem/suspensão de van doadora (Daily/Sprinter) |
-| **Elétrica** | 12 | 1.453,3 | **R$ 707.674** (cotação de 27/11/2026) | 82,7% | Motor iM-375 e células LG E72B são 70 % do valor e são estimativas; cotar o motor com a Cascadia e as células com um distribuidor |
-| **Térmica** | 12 | 153,6 | R$ 6.200 – R$ 9.650 | 0,9% | Split Inverter 9.000 BTU residencial (via inversor) em vez de AC 12V dedicado; radiador automotivo |
+| **Mecânica** | 37 | 2.110,3 | R$ 76.700 – R$ 129.200 | 15,1% | Painel PRFV+PIR nacional, aço A572 nas longarinas, conjunto rodagem/suspensão de van doadora (Daily/Sprinter) |
+| **Elétrica** | 12 | 1.448,7 | **R$ 537.297** (cotação de 27/11/2026, revisada em 30/11) | 78,6% | Células LG E72B e DC/DC Epic são 57 % do valor e são estimativas; cotar as células com um distribuidor e o Epic com o fabricante |
+| **Térmica** | 12 | 152,0 | R$ 4.500 – R$ 7.600 | 0,9% | Split Inverter 9.000 BTU residencial (via inversor) em vez de AC 12V dedicado; radiador automotivo |
 | **Hidráulica** | 3 | 26,0 | R$ 1.700 – R$ 2.700 | 0,3% | Tanques PEAD rotomoldados de prateleira + PEX nacional |
-| **Interiores** | 25 | 544,0 | R$ 17.950 – R$ 37.950 | 3,3% | Compensado Naval de Paricá (no lugar do choupo), frigobar 220V, Porta Potti, bancos de van usados + base giratória |
-| **Acessórios externos** | 5 | 62,5 | R$ 3.850 – R$ 10.850 | 0,9% | Toldo nacional/saco, degrau manual/nacional, iluminação LED comercial universal |
-| **Total Construtivo** | **94** | **4.349,7** | **R$ 814.100 – R$ 898.000** | **100%** | — |
-| *Carga útil (operacional)* | *11* | *513,5* | *Fora da BOM construtiva* | — | *Ocupantes, água, bagagem, roupas, camping* |
+| **Interiores** | 25 | 544,0 | R$ 17.950 – R$ 37.950 | 4,1% | Compensado Naval de Paricá (no lugar do choupo), frigobar 220V, Porta Potti, bancos de van usados + base giratória |
+| **Acessórios externos** | 5 | 62,5 | R$ 3.850 – R$ 10.850 | 1,1% | Toldo nacional/saco, degrau manual/nacional, iluminação LED comercial universal |
+| **Total Construtivo** | **94** | **4.343,5** | **R$ 642.000 – R$ 725.600** | **100%** | — |
+| *Carga útil (operacional)* | *11* | *503,5* | *Fora da BOM construtiva* | — | *Ocupantes, água, bagagem, roupas, camping* |
 
 > [!IMPORTANT]
-> **Onde está o dinheiro:** só a **Elétrica** é ~83 % do custo. O **Cascadia iM-375** (R$ 286 mil) e as **820 células LG E72B** dos dois bancos (R$ 209 mil) são quase 60 % do veículo inteiro. Massas e número de itens desta tabela são os da planilha de 29/11/2026; os preços das subáreas fora a Elétrica ainda são os da v3.
+> **Onde está o dinheiro:** só a **Elétrica** é ~79 % do custo. As **820 células LG E72B** dos dois bancos (R$ 209 mil), o **Cascadia iM-375** (R$ 112 mil) e o **DC/DC Epic** (R$ 96 mil) são quase 60 % do veículo inteiro. Massas e número de itens desta tabela são os da planilha de 30/11/2026; os preços das subáreas fora a Elétrica ainda são os da v3, sem impostos de importação.
 
 ---
 
@@ -115,46 +115,58 @@ Vários materiais especificados na planilha seguem catálogos europeus (caros ou
 
 ---
 
-### 3.2 Elétrica (16 itens no inventário — 1.357,8 kg)
+### 3.2 Elétrica (12 itens no inventário — 1.448,7 kg)
 
 > [!NOTE]
-> **Recotada em 29/11/2026 com a Planilha Final – Elétrica** (aba Cotação Materiais Elétricos, preços consultados em 27/11/2026). A mesma tabela, com as fórmulas, está na aba **Custos elétricos** de `plan/Inventario_de_Massas_Motorhome_Solar.xlsx`. Câmbio PTAX de venda de 27/11/2026 (US$ 5,543 · € 6,0646 · £ 7,2647 · NOK 0,5652 · AUD 3,6822). Importação formal: II pela TEC, IPI, PIS + COFINS, ICMS de 18 % por dentro e 3 % de despesas aduaneiras; remessa simplificada (até US$ 3.000): II de 60 % e ICMS de 17 %. Método 1 = mercado brasileiro; 2 = importação com frete e impostos; 3 = equipamento equivalente com ajuste %. (E) = estimativa.
+> **Recotada em 29/11/2026 com a Planilha Final – Elétrica e revisada pela equipe em 30/11/2026** (aba Cotação Materiais Elétricos, preços consultados em 27/11/2026). A mesma tabela, com as fórmulas, está na aba **Custos elétricos** de `plan/Inventario_de_Massas_Motorhome_Solar.xlsx`. Câmbio PTAX de venda de 27/11/2026 (US$ 5,543 · € 6,0646 · £ 7,2647 · NOK 0,5652 · AUD 3,6822). Importação formal: II pela TEC, IPI, PIS + COFINS, ICMS de 18 % por dentro e 3 % de despesas aduaneiras; remessa simplificada (até US$ 3.000): II de 60 % e ICMS de 17 %. Método 1 = mercado brasileiro; 2 = importação com frete e impostos; 3 = equipamento equivalente com ajuste %. (E) = estimativa.
 
 | # | Item | Modelo | Qtd | Preço unitário de origem | Unitário no Brasil (R$) | Total (R$) | Método |
 | :-: | :--- | :--- | :-: | :--- | ---: | ---: | :--- |
-| 1 | Motor + inversor de tração integrado | Cascadia Motion iM-375 (400 kW / 580 N·m pico) | 1 | USD 31.990,00 (importação formal) | 286.208,37 | **286.208,37** | 3 · equivalente (E) |
+| 1 | Motor + inversor de tração integrado | Cascadia Motion iM-375 (400 kW / 580 N·m pico) | 1 | USD 12.500,00 (importação formal) | 111.835,09 | **111.835,09** | 2 · importação |
 | 2 | Células do pack de alta (191S4P) | LG E72B NCMA 72,6 Ah | 764 | USD 21,90 (importação formal) | 255,04 | **194.853,65** | 3 · equivalente (E) |
 | 3 | Células do banco de baixa (14S4P) | LG E72B NCMA 72,6 Ah | 56 | USD 21,90 (importação formal) | 255,04 | **14.282,47** | 3 · equivalente (E) |
-| 4 | Painel solar | Trina Vertex S+ TSM-NEG18R.28 (509 W) | 4 | R$ 632,38 | 632,38 | **2.529,54** | 3 · equivalente (E) |
-| 5 | Painel solar | Sungi SNG-ECOLIVING HC 400 W (moldura preta) | 4 | R$ 384,89 | 384,89 | **1.539,56** | 3 · equivalente (E) |
-| 6 | Controlador de carga solar MPPT | Victron SmartSolar MPPT 250/60-Tr (SCC125060210) | 2 | R$ 4.573,60 | 4.573,60 | **9.147,20** | 1 · Brasil |
+| 4 | Painel solar | Trina Vertex S+ TSM-510NEG18R.28 (510 W) | 4 | EUR 90,00 (remessa simplificada) | 1.210,00 | **4.839,99** | 2 · importação |
+| 5 | Painel solar | Sungi SNG-ECOLIVING HC 400 W | 4 | R$ 384,89 | 442,62 | **1.770,49** | 3 · equivalente (E) |
+| 6 | Controlador de carga solar MPPT | Victron SmartSolar MPPT 250/60-Tr (SCC125060210) | 2 | R$ 4.496,00 | 4.496,00 | **9.000,90** | 1 · Brasil |
 | 7 | DC/DC bidirecional isolado (pack ↔ 48 V) | Epic Power EPC 3k5 648i | 1 | NOK 87.832,06 (importação formal) | 96.145,77 | **96.145,77** | 3 · equivalente (E) |
-| 8 | Inversor DC/AC 48 V → 230 V | Victron Phoenix Inverter 48/5000 | 3 | EUR 985,93 (importação formal) | 12.331,02 | **36.993,06** | 2 · importação |
+| 8 | Inversor DC/AC 48 V → 230 V | Victron Phoenix Inverter 48/5000 | 3 | BRL 5.774,49 (importação formal) | 11.115,69 | **33.347,07** | 2 · importação |
 | 9 | Interface de configuração do inversor | Victron MK3-USB (VE.Bus para USB) | 1 | R$ 830,30 | 830,30 | **830,30** | 1 · Brasil |
-| 10 | DC/DC 48 V → 12 V | Daygreen 36/48 V → 12 V 150 A 1800 W | 1 | USD 300,00 (remessa simplificada) | 3.686,43 | **3.686,43** | 2 · importação |
-| 11 | BMS do pack de alta | Orion BMS 2: Main 108 + Remote 84 células, Hall 1000 A, CANdapter | 1 | EUR 2.352,40 (remessa simplificada) | 31.626,64 | **31.626,64** | 2 · importação (E) |
-| 12 | BMS do banco de baixa | JK PB2A16S30P (8–16S, 300 A, CAN) | 1 | R$ 1.628,42 | 1.628,42 | **1.628,42** | 1 · Brasil |
-| 13 | VCU / gateway CAN do Epic | ESP32 DevKit (ESP32-WROOM-32) | 1 | R$ 46,06 | 46,06 | **46,06** | 1 · Brasil |
+| 10 | DC/DC 48 V → 12 V | Daygreen 36/48 V → 12 V 150 A 1800 W | 1 | USD 300,00 (remessa simplificada) | 3.472,72 | **3.472,72** | 2 · importação |
+| 11 | BMS do pack de alta | Orion BMS 2: Main 108 + Remote 84 células, Hall 1000 A, CANdapter | 1 | EUR 2.637,98 (importação formal) | 32.500,58 | **32.500,58** | 2 · importação |
+| 12 | BMS do banco de baixa | JK PB2A16S30P (8–16S, 300 A, CAN) | 1 | R$ 1.638,00 | 1.646,90 | **1.646,90** | 1 · Brasil |
 | 14 | Transceptor CAN | SN65HVD230 (kit com 3 peças) | 1 | R$ 85,31 | 85,31 | **85,31** | 1 · Brasil |
-| 15 | Tomada de recarga do veículo | Inlet CCS2 200 A | 1 | AUD 378,00 (remessa simplificada) | 3.085,59 | **3.085,59** | 2 · importação |
+| 15 | Tomada de recarga do veículo | Inlet CCS2 200 A com cabo de 1 m | 1 | R$ 2.716,64 | 2.716,64 | **2.716,64** | 2 · importação |
 | 16 | Controlador de recarga CCS (EVCC) | Foccci (openinverter) + caixa e conectores | 1 | EUR 480,00 (remessa simplificada) | 6.453,32 | **6.453,32** | 2 · importação |
-| 17 | Contatores DC de recarga | TE Kilovac LEV200 500 A 900 V | 2 | GBP 144,82 (remessa simplificada) | 2.332,31 | **4.664,62** | 2 · importação |
-| 18 | Contatores principais (+ e −) | TE Kilovac LEV200 500 A 900 V | 2 | GBP 144,82 (remessa simplificada) | 2.332,31 | **4.664,62** | 2 · importação |
-| 19 | Contator de pré-carga | Contator HV de baixa corrente (equivalente ao LEV200) | 1 | GBP 101,37 (remessa simplificada) | 1.632,62 | **1.632,62** | 3 · equivalente (E) |
+| 17 | Contatores DC de recarga | TE Kilovac LEV200A6NAA 500 A 900 V (bobina 48 V) | 2 | USD 148,13 (remessa simplificada) | 1.668,49 | **3.336,99** | 2 · importação |
+| 18 | Contatores principais (+ e −) | TE Kilovac LEV200A6NAA 500 A 900 V (bobina 48 V) | 2 | USD 148,13 (remessa simplificada) | 1.668,49 | **3.336,99** | 2 · importação |
+| 19 | Contator de pré-carga | Littelfuse DCNLEV50-BN 50 A 900 V | 1 | USD 54,06 (remessa simplificada) | 608,92 | **608,92** | 2 · importação |
 | 20 | Resistor de pré-carga | EV West EVW-PCR (400 V), 2 em série | 2 | USD 36,00 (remessa simplificada) | 442,37 | **884,74** | 2 · importação |
 | 21 | Fusível principal do pack | Eaton FWE-500A (500 A, 1000 V dc) | 1 | GBP 415,13 (remessa simplificada) | 6.685,62 | **6.685,62** | 2 · importação |
+| 22 | Cabos AT bateria → iM-375 (+, −) | Coroplast FHLR2GCB2G 70 mm² blindado, T180 (m) | 6 | GBP 31,85 (remessa simplificada) | 512,94 | **3.077,64** | 2 · importação |
+| 23 | Cabos AT inlet CCS → contatores de recarga | Coroplast FHLR2GCB2G 35 mm² blindado (m) | 7 | GBP 15,99 (remessa simplificada) | 257,52 | **1.802,62** | 2 · importação |
+| 24 | Cabos AT caixa de alta tensão → Epic | Coroplast FHLR2GCB2G 4 mm² blindado (m) | 9 | GBP 6,49 (remessa simplificada) | 104,52 | **940,69** | 2 · importação |
+| 26 | Cabo 35 mm² (Phoenix, Daygreen e 12 V) | Cabo flexível 35 mm² 1 kV, lance de 7 m | 2 | R$ 341,84 | 341,84 | **683,68** | 1 · Brasil |
+| 27 | Cabo 16 mm² (Epic, MPPT e ventiladores) | Cabo flexível 16 mm² 750 V, lance de 10 m | 2 | R$ 220,93 | 220,93 | **441,86** | 1 · Brasil |
+| 28 | Cabo 10 mm² (entrada do Daygreen) | Fio flexível 10 mm² 750 V (m) | 3 | R$ 20,90 | 25,87 | **77,60** | 1 · Brasil |
+| 29 | Cabos fotovoltaicos | Cabo solar 6 mm² 20 + 20 m + 2 pares MC4 | 1 | R$ 279,00 | 304,90 | **304,90** | 1 · Brasil |
+| 30 | Cabo de sinal blindado (CAN, HVIL e comandos) | Cat5e FTP blindado, 50 m | 1 | R$ 131,94 | 131,94 | **131,94** | 1 · Brasil |
+| 31 | Fio de sinal 0,5 mm² | Cabinho 0,50 mm², 100 m | 1 | R$ 78,99 | 78,99 | **78,99** | 1 · Brasil |
+| 32 | Fio automotivo 1,5 mm² | Fio flexível automotivo 1,5 mm², 100 m | 1 | R$ 143,31 | 160,21 | **160,21** | 1 · Brasil |
+| 33 | Fio automotivo 2,5 mm² | Cabo flexível automotivo 2,5 mm², 100 m | 1 | R$ 334,90 | 334,90 | **334,90** | 1 · Brasil |
+| 34 | Cabo 2,5 mm² (230 V CA) | Fio flexível 2,5 mm² 750 V, rolo de 50 m | 3 | R$ 163,48 | 163,48 | **490,44** | 1 · Brasil |
+| 35 | Cabo 4 mm² (cooktop) | Fio flexível 4 mm², rolo de 25 m | 1 | R$ 136,94 | 136,94 | **136,94** | 1 · Brasil |
 
-**Subtotal Elétrica: R$ 707.673,90**
+**Subtotal Elétrica: R$ 537.296,86**
 
 | Método | Total (R$) | Participação |
 | :--- | ---: | ---: |
-| 1 · mercado brasileiro | 11.737,29 | 1,7 % |
-| 2 · importação com frete e impostos | 98.744,63 | 14,0 % |
-| 3 · equipamento equivalente | 597.191,97 | 84,4 % |
-| Itens marcados como estimativa | 628.818,61 | 88,9 % |
+| 1 · mercado brasileiro | 14.404,87 | 2,7 % |
+| 2 · importação com frete e impostos | 215.839,62 | 40,2 % |
+| 3 · equipamento equivalente | 307.052,38 | 57,1 % |
+| Itens marcados como estimativa | 307.052,38 | 57,1 % |
 
 > [!IMPORTANT]
-> O motor (R$ 286 mil) e as 820 células LG E72B dos dois bancos (R$ 209 mil) somam 70 % do custo da Elétrica, e os dois são estimativas: a Cascadia não divulga o preço do iM-375 e a LG não vende a E72B no varejo. Ficaram fora da cotação os chicotes AT e BT, a caixa do pack, a caixa do banco de 48 V e um carregador de bordo para recarga em CA.
+> As 820 células LG E72B dos dois bancos (R$ 209 mil) e o DC/DC Epic (R$ 96 mil) são as maiores estimativas: a LG não vende a E72B no varejo e a Epic vende só sob cotação. O iM-375 agora tem preço de mercado (US$ 12.500, importação formal): R$ 111,8 mil, contra R$ 286 mil na estimativa anterior. Os cabos AT, de 48 V, 12 V, 230 V, solares e de sinal entraram na cotação (itens 22 a 35). Continuam fora a caixa do pack, a caixa do banco de 48 V e um carregador de bordo para recarga em CA.
 
 ---
 
@@ -164,10 +176,10 @@ Vários materiais especificados na planilha seguem catálogos europeus (caros ou
 | :-: | :--- | :--- | :--- | :--- | :--- | :---: |
 | 49 | Ar-condicionado / bomba de calor | 1 / 30,0 kg | Unidade compacta ~3 kW sob o painel | **Split Inverter 9.000–12.000 BTU Quente/Frio** (Midea, Gree, Elgin, Philco) operando via inversor 3 kVA *(alternativa AC 12V universal/caminhão sai R$ 5.500–8.500)* | Magazine Luiza, Mercado Livre, Frigelar | 1.900 – 2.700 |
 | 50 | Arrefecimento do motor e da bateria | 1 / 30,0 kg | Chiller, bomba, radiador 0,6×0,4 m, 8 L fluido | Radiador alumínio brasado automotivo ~600×400 mm (ex: Corsa/Gol/van) + eletroventilador Spal/universal + 2× bombas elétricas 12V (Bosch/Pierburg) + trocador a placas inox (chiller acoplado ao AC) + mangueiras EPDM + aditivo | Autopeças BR + Mercado Livre | 2.200 – 4.200 |
-| 51 | Boiler 10 L + bomba d'água | 1 / 10,0 kg | Inox + Al, no gabinete da cozinha | **Boiler elétrico 10 L (12V/220V)** nacional (R$ 1.800–2.300) + **Bomba pressurizadora 12V Seaflo 3.0 GPM** (R$ 300–450) | Mercado Livre, lojas RV (Top RV, Casa do Motor Home) | 2.100 – 2.750 |
+| 51 | ~~Boiler 10 L~~ → Chuveiro elétrico 5 kW + bomba d'água 12 V | 1 / 3,0 kg | Chuveiro de 5 kW em 230 V CA + bomba de diafragma 12 V (o boiler saiu do projeto em 30/11, Planilha Final – Elétrica) | **Chuveiro elétrico 5.500 W 220 V** nacional (Lorenzetti, Hydra; R$ 100–250) + **Bomba pressurizadora 12V Seaflo 3.0 GPM** (R$ 300–450) | Lojas de material de construção, Mercado Livre | 400 – 700 |
 | 52 | Isolamento térmico | 1 / 0 kg | Núcleo PIR 23 mm (já na casca) | Já incluso na compra dos painéis/placas PIR da casca (itens 1–5) | — | 0 |
 
-**Subtotal Térmica (4 itens):** **R$ 6.200 – R$ 9.650**
+**Subtotal Térmica (4 itens):** **R$ 4.500 – R$ 7.600**
 
 ---
 
@@ -250,5 +262,5 @@ Se o objetivo do grupo for apresentar o **menor custo viável** (ou construir um
 | :--- | :--- | :--- |
 | ~~Célula 314 Ah (MB31) vs 280 Ah (LF280K)~~ | **Decidido:** LG E72B NCMA 72,6 Ah, 191S4P (Planilha Final – Elétrica) | 203,6 kWh em 692 kg de células. |
 | ~~Barramento auxiliar 12 V (22 kg) vs 48 V (89 kg)~~ | **Decidido:** banco de 48 V com 56 × LG E72B (14S4P, 14,9 kWh, 50,7 kg) e DC/DC Daygreen para 12 V | Banco de baixa custa R$ 15,9 mil (células + BMS JK). |
-| **Boiler 10 L + inv. 3 kVA vs Chuveiro 5 kW + inv. 9,6 kW** | **Boiler 10 L + Inversor 3 kVA** | Um inversor 3 kVA custa ~R$ 1.000–1.800; já um inversor ≥ 9,6 kW + fiação/banco compatível custaria R$ 7.000–15.000+. O boiler 10 L (R$ 1.800–2.300) sai muito mais barato no sistema total. |
+| ~~Boiler 10 L + inv. 3 kVA vs Chuveiro 5 kW + inv. 9,6 kW~~ | **Decidido (30/11):** chuveiro elétrico de 5 kW, sem boiler (Planilha Final – Elétrica) | Os 3 inversores Victron Phoenix 48/5000 (12 kW contínuos) já atendem o chuveiro, ≈ 0,33 h por dia; saem 17 kg (boiler e 10 L de água). |
 | ~~Pneus 245/70 R17.5 (136/134)~~ | **Decidido (30/11):** 245/70 R17.5 **143/141M** (Falken RI151), mesma roda 17,5×6,75 | Com 2.240 kg por roda a roda traseira externa na curva de 0,6 g passava 41 kg da capacidade; com 2.725 kg sobram 430 kg. Pressão a frio de 5,0 bar na frente e 8,0 bar atrás (aba Pneus, suspensão e direção). |

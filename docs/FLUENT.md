@@ -5,7 +5,7 @@ Três simulações, todas a partir dos STL de `cad/`:
 | # | Simulação | Pasta | Responde |
 |---|---|---|---|
 | 1 | Aerodinâmica externa | `cad/cfd/01_aerodinamica/` | Cd, Cl, potência de arrasto, pressão disponível na tomada de ar do radiador |
-| 2 | Ar pelo radiador | `cad/cfd/02_radiador/` | Perda de carga no módulo, distribuição de velocidade no núcleo, aquecimento do ar com 15,6 kW (itens 11 e 35) |
+| 2 | Ar pelo radiador | `cad/cfd/02_radiador/` | Perda de carga no módulo, distribuição de velocidade no núcleo, aquecimento do ar com 10,9 kW (itens 11 e 35) |
 | 3 | Placa fria da bateria | `cad/cfd/03_placa_fria/` | Perda de carga (141 Pa no inventário), temperatura da face das células (item 34) |
 
 Os números abaixo valem para o Fluent 2023 R2 ou mais novo. Os nomes das etapas do Fluent Meshing mudam um pouco entre versões, mas a ordem é a mesma.
@@ -222,7 +222,7 @@ Os arquivos de `cad/cfd/02_radiador/` formam três regiões fechadas, que se toc
   - Daí 1/α = 2,0 × 10⁷ m⁻² e C2 = 131 m⁻¹.
   - Na velocidade de projeto (4,75 m/s) isso dá cerca de 230 Pa.
 - **Porosidade:** 0,9. **Material sólido:** alumínio. Modelo térmico de equilíbrio.
-- **Source Terms:** energia de 15 600 W ÷ 0,02112 m³ = **738 636 W/m³**. É o calor rejeitado pelo motor, pelo inversor e pela bateria (item 35).
+- **Source Terms:** energia de 10 904 W ÷ 0,02112 m³ = **516 288 W/m³**. São as perdas do iM-375 na potência máxima (6 490 W no motor e 4 414 W no inversor), que o radiador rejeita (item 35, revisão de 30/11; antes eram 15,6 kW).
 
 **Condições de contorno**
 
@@ -241,12 +241,12 @@ Com a opção A, a simulação diz quanta pressão os ventiladores precisam venc
 
 | Grandeza | Esperado / como ler |
 |---|---|
-| Aquecimento do ar | ΔT = 15 600 / (1,752 × 1007) ≈ **8,8 K**. A temperatura média de saída deve ficar perto de 41,8 °C. |
+| Aquecimento do ar | ΔT = 10 904 / (1,752 × 1007) ≈ **6,2 K**. A temperatura média de saída deve ficar perto de 39,2 °C. |
 | Velocidade média no núcleo | 1,519 m³/s ÷ 0,32 m² = **4,75 m/s** (na tomada: 6,46 m/s). |
 | Uniformidade no núcleo | Uniformity Index da velocidade em `rad_nucleo_frente`. A tomada tem 280 mm de altura e o núcleo, 400 mm: espere faixas de cima e de baixo com pouco ar. Esse é o principal resultado para decidir se vale aumentar a tomada (pendência do CAD). |
 | Perda de carga total | Diferença de pressão total média entre `rad_entrada` e `rad_saida_ventiladores`. Compare com a curva dos ventiladores. |
 
-Para comparar o UA de 622 W/K do inventário com o lado do ar, use o modelo **Heat Exchanger** do Fluent (ungrouped macro, NTU). Ele precisa da vazão e da temperatura do fluido de arrefecimento (19,8 L de etilenoglicol 50 %) e da curva de efetividade do fabricante. É o passo seguinte, depois de a perda de carga estar acertada.
+Para comparar o radiador do inventário (10,9 kW com o fluido a 40,0 °C na entrada do iM-375 e ar a 25 °C) com o lado do ar, use o modelo **Heat Exchanger** do Fluent (ungrouped macro, NTU). Ele precisa da vazão e da temperatura do fluido de arrefecimento (19,8 L de etilenoglicol 50 %) e da curva de efetividade do fabricante. É o passo seguinte, depois de a perda de carga estar acertada.
 
 ## 3. Placa fria da bateria
 
@@ -285,7 +285,7 @@ Como os 120 canais são iguais, simula-se **uma fatia de um canal**: fluido + al
 |---|---|---|
 | `canal_entrada` | mass-flow-inlet | 7,43 × 10⁻⁴ kg/s por canal (5 L/min ÷ 120 × 1070 kg/m³); temperatura de entrada = saída do radiador (ex.: 30 °C) |
 | `canal_saida` | pressure-outlet | 0 Pa |
-| `placa_topo_celulas` | wall com **heat flux** | q″ = Q_placa ÷ 1,95 m². Em **Wall Thickness**, ponha 1,5 mm com um material de k = 2,0 W/m·K (o gap filler DOWSIL TC-5515 LT). |
+| `placa_topo_celulas` | wall com **heat flux** | q″ = Q_placa ÷ 1,95 m². Em **Wall Thickness**, ponha 1,5 mm com um material de k = 2,0 W/m·K (o gap filler Bergquist Gap Pad TGP 2000). |
 | `placa_fundo`, `placa_extremidades` | wall | adiabáticas |
 | `placa_simetria` | symmetry | — |
 | `canal_paredes` | coupled | sai automática da malha |

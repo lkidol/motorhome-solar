@@ -8,7 +8,7 @@ Entrega: 02/12/2026.
 
 | Pasta | Conteúdo |
 |---|---|
-| `plan/` | `Inventario_de_Massas_Motorhome_Solar.xlsx`: materiais, massas, centro de gravidade e custos. A aba **Custos elétricos** traz a cotação da Planilha Final – Elétrica (R$ 707.674, 27/11/2026) e a aba **Pneus, suspensão e direção** dimensiona a pressão dos pneus, as molas, os amortecedores, as barras estabilizadoras e a direção |
+| `plan/` | `Inventario_de_Massas_Motorhome_Solar.xlsx`: materiais, massas, centro de gravidade e custos. A aba **Custos elétricos** traz a cotação da Planilha Final – Elétrica (R$ 537.297 com frete e impostos de importação, preços de 27/11/2026 revisados em 30/11) e a aba **Pneus, suspensão e direção** dimensiona a pressão dos pneus, as molas, os amortecedores, as barras estabilizadoras e a direção |
 | `docs/` | `PROJETO.md` (estado e decisões), `LEVANTAMENTO_MATERIAIS.md` (materiais e preços por subárea), `FLUENT.md` (passo a passo e resultados do Ansys Fluent) e `RENDER_BLENDER.md` |
 | `mec/` | Massa, centro de gravidade e estrutura: `massa.py` lê a planilha e gera `massa.json`/`massa.txt`; `estrut.py` usa esse arquivo para as longarinas; `casca.py` mede a casca |
 | `cad/` | Vistas cotadas (`cad/desenhos/`: lateral, superior e frontal em PDF A3 e PNG), STL de todas as peças (`cad/stl/`, uma por arquivo) e conjuntos prontos para o Fluent (`cad/cfd/`: aerodinâmica, radiador e placa fria); resultados do Fluent da aerodinâmica (Cd 0,366, Cl −0,088) com gráficos em `cad/cfd/01_aerodinamica/resultados_fluent/` |
