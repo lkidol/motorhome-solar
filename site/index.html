@@ -357,12 +357,12 @@ footer .cred{grid-column:1/-1;margin-top:32px;padding-top:24px;border-top:1px so
         <p class="lead">O painel solar veste o teto de ponta a ponta e gera energia enquanto roda. Ao estacionar, duas gavetas laterais deslizam e dobram a área de captação. Todo o banco de baterias fica selado no piso duplo, baixando o centro de gravidade.</p>
       </div>
       <div class="manif-quadro">
-        <img src="img/perfil.jpg" alt="Perfil lateral direito do Nômade em estúdio, com porta de entrada, janela basculante da sala e rodas aro 20" loading="lazy">
+        <img src="img/perfil.jpg" alt="Perfil lateral direito do Nômade em estúdio, com porta de entrada, janela basculante da sala e rodas aro 16 (duplas atrás)" loading="lazy">
         <div class="manif-cota">
           <span><b>Comprimento</b> 7.000 mm</span>
           <span><b>Entre-eixos</b> 4.000 mm</span>
           <span><b>Vão livre</b> 190 mm</span>
-          <span><b>Rodas</b> Aro 20″ Aero</span>
+          <span><b>Rodas</b> Aro 16 Aero · duplas atrás</span>
         </div>
       </div>
     </div>
@@ -449,7 +449,7 @@ footer .cred{grid-column:1/-1;margin-top:32px;padding-top:24px;border-top:1px so
   <section class="det sec-pad" aria-labelledby="h-det">
     <div class="wrap">
       <p class="olho">Engenharia de Detalhe</p>
-      <h2 class="disp" id="h-det" style="max-width:18ch">Luz de ponta a ponta, rodas aro 20″</h2>
+      <h2 class="disp" id="h-det" style="max-width:18ch">Luz de ponta a ponta, rodas aro 16</h2>
       <div class="grade">
         <article class="card-det">
           <div class="foto"><img src="img/farol.jpg" alt="Frente do motorhome à noite com faróis LED e faixa contínua de luz diurna" loading="lazy"></div>
@@ -460,11 +460,11 @@ footer .cred{grid-column:1/-1;margin-top:32px;padding-top:24px;border-top:1px so
           </div>
         </article>
         <article class="card-det">
-          <div class="foto"><img src="img/roda.jpg" alt="Roda aro 20 com tampa aerodinâmica, disco ventilado e pinça pintada na cor do friso" loading="lazy"></div>
+          <div class="foto"><img src="img/roda.jpg" alt="Roda aro 16 com tampa aerodinâmica, disco ventilado e pinça pintada na cor do friso" loading="lazy"></div>
           <div class="card-txt">
             <small>Rodagem</small>
-            <b>Rodas Aero 20″ &amp; Freios a Disco</b>
-            <p>Cubos com calota aerodinâmica de baixo arrasto, discos ventilados e pinças personalizadas na cor do friso.</p>
+            <b>Rodas Aero 16 &amp; Freios a Disco</b>
+            <p>Pneus 225/75 R16C de 170 km/h, rodado duplo atrás, calota aerodinâmica de baixo arrasto, discos ventilados e pinças personalizadas na cor do friso.</p>
           </div>
         </article>
         <article class="card-det">
@@ -712,7 +712,7 @@ footer .cred{grid-column:1/-1;margin-top:32px;padding-top:24px;border-top:1px so
     {id:'laranja',nome:'Laranja solar',tipo:'metálica',cor:'#d4692a'},
     {id:'grafite',nome:'Cinza grafite',tipo:'metálica',cor:'#4a5157'},
   ];
-  const BASE=673000, PINT={'sólida':0,'metálica':6900,'perolizada':9800};
+  const BASE=675000, PINT={'sólida':0,'metálica':6900,'perolizada':9800};
   const brl=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL',maximumFractionDigits:0});
   const CHAVE='motorhome-solar-cfg';
   const le=()=>{ try{ return JSON.parse(localStorage.getItem(CHAVE)||'{}')||{}; }catch(e){ return {}; } };
@@ -736,7 +736,7 @@ footer .cred{grid-column:1/-1;margin-top:32px;padding-top:24px;border-top:1px so
     if(seloEl) seloEl.textContent=`Atelier · ${c.nome}${LEDS?' · Noite & LEDs':''}`;
     const cfg=le();
     /* opcionais já escolhidos no configurador; sem escolha, o pacote padrão (gavetas solares, toldo e estepe) */
-    const extras=cfg.__total?cfg.__total-BASE-(PINT[(CORES.find(x=>x.id===cfg.pintura)||{}).tipo]||0):11400;
+    const extras=cfg.__total?cfg.__total-BASE-(PINT[(CORES.find(x=>x.id===cfg.pintura)||{}).tipo]||0):11000;
     document.getElementById('preco').textContent=brl(BASE+d+Math.max(0,extras));
     if(salvar){ const ant=PINT[(CORES.find(x=>x.id===cfg.pintura)||CORES[0]).tipo]; cfg.pintura=c.id; if(cfg.__total) cfg.__total+=d-ant; grava(cfg);
       frameVitrine.contentWindow.postMessage({pintura:c.id},location.origin); }

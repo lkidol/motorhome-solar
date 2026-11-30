@@ -432,7 +432,7 @@ body.dentro .doca,body.dentro .cenas-vitrine{display:none}
       <section class="passo" data-p="0" aria-labelledby="h-p0">
         <p class="passo-n">Etapa 1 de 6</p>
         <h2 id="h-p0" tabindex="-1">Exterior</h2>
-        <p class="lead">Pintura com verniz, saia em preto texturizado e rodas aro 20″ com disco ventilado.</p>
+        <p class="lead">Pintura com verniz, saia em preto texturizado e rodas aro 16 com tampa aerodinâmica, duplas atrás.</p>
         <fieldset class="grupo">
           <legend>Pintura <small id="pint-preco"></small></legend>
           <div class="paints" id="paints" role="group" aria-label="Cor da carroceria"></div>
@@ -446,7 +446,7 @@ body.dentro .doca,body.dentro .cenas-vitrine{display:none}
           </div>
         </fieldset>
         <fieldset class="grupo">
-          <legend>Rodas aro 20″</legend>
+          <legend>Rodas aro 16</legend>
           <div class="opcoes tres">
             <button class="op" data-opt="roda:grafite"><span class="roda-ic" style="--aro:#3a4146"></span><b>Aero grafite</b><em data-preco="roda:grafite"></em></button>
             <button class="op" data-opt="roda:prata"><span class="roda-ic" style="--aro:#c3cace"></span><b>Aero prata</b><em data-preco="roda:prata"></em></button>
@@ -526,7 +526,7 @@ body.dentro .doca,body.dentro .cenas-vitrine{display:none}
         <fieldset class="grupo">
           <legend>Pneu reserva</legend>
           <div class="opcoes">
-            <button class="op lin" data-opt="estepe:estepe"><span class="tx"><b>Estepe Ø0,78 m</b><span>Deitado sob a cama, lado direito</span></span><em data-preco="estepe:estepe"></em></button>
+            <button class="op lin" data-opt="estepe:estepe"><span class="tx"><b>Estepe Ø0,74 m</b><span>Deitado sob a cama, lado direito</span></span><em data-preco="estepe:estepe"></em></button>
             <button class="op lin" data-opt="estepe:kit"><span class="tx"><b>Kit de reparo</b><span>Libera espaço na baía técnica</span></span><em data-preco="estepe:kit"></em></button>
           </div>
         </fieldset>
@@ -672,7 +672,7 @@ const GRUPOS = {
   vidro:    {nome:'Para-brisa',          cor:'#8fc1e3'},
   aberturas:{nome:'Portas e janelas',    cor:'#5f7d90'},
   detalhes: {nome:'Detalhes externos',   cor:'#b5485a'},
-  rodas:    {nome:'Rodas Ø0,78 m',       cor:'#2b3136'},
+  rodas:    {nome:'Rodas Ø0,74 m (duplas atrás)', cor:'#2b3136'},
   solar:    {nome:'Painel solar',        cor:'#1f3a6e'},
   cabine:   {nome:'Cabine',              cor:'#56616b'},
   interior: {nome:'Interior',            cor:'#c9a67c'},
@@ -690,9 +690,9 @@ const DETALHES = {"modulos": [{"lado": 1, "nome": "baixo", "frente": [0.1477, 0.
 const COMPONENTES = [
   {"id": "bat", "grupo": "eletrico", "nome": "Bateria de tração 203,6 kWh NCMA (764 × LG E72B, 191S4P)", "s": [1.8, 3.8], "x": [-0.7, 0.7], "h": [0.03, 0.29], "nota": "Conjunto montado de 1,40 × 2,00 × 0,26 m (largura × comprimento × altura, relatório 3.1.3 e aba Parâmetros da Elétrica) no piso duplo, entre as longarinas (vão interno de 1,40 m), de 1,8 a 3,8 m da frente. 764 células pouch LG E72B NCMA (72,6 Ah, 3,67 V, 0,906 kg; 692 kg) em 191S4P: 573 a 796 V, 700 V nominal, 2.200 A de pico. Duas camadas, cada uma sobre uma placa fria de alumínio de 1250 × 1560 × 6 mm (120 canais, 5 L/min por placa, 19,4 kg) com gap filler de 1,5 mm. BMS Orion BMS 2 (Main 108 + Remote 84 células, sensor Hall de 1000 A). Resfriada pelo mesmo radiador do motor, sem chiller: acima de 35 °C de ambiente o BMS limita a carga rápida (55 kW a 40 °C). Cotação: R$ 194,9 mil nas células e R$ 32,5 mil no BMS."},
   {"id": "hv", "grupo": "eletrico", "nome": "Caixa de alta tensão: contatores, pré-carga e fusível", "s": [3.805, 4.095], "x": [0.35, 0.75], "h": [0.05, 0.25], "nota": "4 × TE Kilovac LEV200 (500 A, 900 V): 2 principais (+ e −) e 2 da recarga em CC; contator de pré-carga com 2 resistores EV West EVW-PCR em série; fusível Eaton FWE-500A (500 A, 1000 V CC) e chave de serviço. Logo atrás da bateria, antes dos tanques. Acesso por alçapão no piso. Cotação: R$ 14,9 mil."},
-  {"id": "conv", "grupo": "eletrico", "nome": "Conversores: Epic EPC 3k5, Daygreen 48 → 12 V e 2 MPPT Victron 250/60", "s": [5.31, 5.74], "x": [0.28, 0.54], "h": [0.42, 0.66], "forma": "partes", "partes": [[[5.31, 5.56], [0.28, 0.375], [0.42, 0.605]], [[5.31, 5.56], [0.39, 0.485], [0.42, 0.605]], [[5.58, 5.74], [0.28, 0.54], [0.42, 0.54]], [[5.58, 5.74], [0.28, 0.54], [0.555, 0.655]], [[5.31, 5.56], [0.28, 0.485], [0.615, 0.66]]], "nota": "Debaixo da cama, entre o motor e a caixa de roda esquerda. Na frente, 2 × Victron SmartSolar MPPT 250/60-Tr (185 × 250 × 95 mm, 3 kg cada) em pé carregam o banco de 48 V com os painéis. Atrás, o Epic Power EPC 3k5 648i (DC/DC bidirecional isolado de 3,5 kW entre o pack e o banco de 48 V, 98 %, 6 kg) e, em cima dele, o Daygreen de 150 A / 1800 W para os 12 V (6,3 kg); sobre os MPPT, o Foccci (recarga CCS), o ESP32 (VCU e gateway CAN) e a interface MK3-USB. As medidas do Epic e do Daygreen são hipótese. Cotação: R$ 116,0 mil, R$ 96,1 mil só no Epic."},
+  {"id": "conv", "grupo": "eletrico", "nome": "Conversores: Epic EPC 3k5, Daygreen 48 → 12 V e 2 MPPT Victron 250/60", "s": [5.31, 5.74], "x": [0.225, 0.48], "h": [0.42, 0.66], "forma": "partes", "partes": [[[5.31, 5.56], [0.225, 0.3182], [0.42, 0.605]], [[5.31, 5.56], [0.3329, 0.4261], [0.42, 0.605]], [[5.58, 5.74], [0.225, 0.48], [0.42, 0.54]], [[5.58, 5.74], [0.225, 0.48], [0.555, 0.655]], [[5.31, 5.56], [0.225, 0.4261], [0.615, 0.66]]], "nota": "Debaixo da cama, entre o motor e a caixa de roda esquerda. Na frente, 2 × Victron SmartSolar MPPT 250/60-Tr (185 × 250 × 95 mm, 3 kg cada) em pé carregam o banco de 48 V com os painéis. Atrás, o Epic Power EPC 3k5 648i (DC/DC bidirecional isolado de 3,5 kW entre o pack e o banco de 48 V, 98 %, 6 kg) e, em cima dele, o Daygreen de 150 A / 1800 W para os 12 V (6,3 kg); sobre os MPPT, o Foccci (recarga CCS), o ESP32 (VCU e gateway CAN) e a interface MK3-USB. As medidas do Epic e do Daygreen são hipótese. Cotação: R$ 116,0 mil, R$ 96,1 mil só no Epic."},
   {"id": "inv230", "grupo": "eletrico", "nome": "Inversores 3 × Victron Phoenix 48/5000 (48 V → 230 V)", "s": [5.36, 6.138], "x": [-0.222, 0.964], "h": [0.29, 0.695], "forma": "partes", "partes": [[[5.81, 6.138], [0.06, 0.504], [0.455, 0.695]], [[5.81, 6.138], [0.52, 0.964], [0.455, 0.695]], [[5.36, 5.688], [-0.222, 0.222], [0.29, 0.53]]], "nota": "Três Phoenix Inverter 48/5000 (4 kW contínuos e 10 kW de pico cada, 95 %, 444 × 328 × 240 mm, 30 kg) em paralelo no banco de 48 V: atendem os 8,6 kW em CA da casa com 25 % de folga (2 FreshWell, cooktop e tomadas). Dois ficam lado a lado atrás da caixa de roda esquerda, debaixo da cama, com tampa pelo lado esquerdo; o terceiro fica no meio, logo atrás do redutor. Cotação: R$ 33,3 mil."},
-  {"id": "bat48", "grupo": "eletrico", "nome": "Banco de 48 V: 56 × LG E72B (14S4P, 14,9 kWh) + BMS JK", "s": [5.25, 5.65], "x": [-0.54, -0.27], "h": [0.4, 0.66], "nota": "14S4P: 42,0 a 58,4 V (51,4 V nominal), 290 Ah, 14,9 kWh (11,9 kWh úteis com 80 % de descarga), 50,7 kg de células e até 580 A. Alimenta a casa (21,1 kWh por dia) e recebe energia do solar pelos MPPT e do pack de tração pelo Epic. BMS JK PB2A16S30P (300 A, CAN). Caixa de 0,40 × 0,28 × 0,26 m (hipótese), debaixo da cama, entre o motor e a caixa de roda direita. Cotação: R$ 15,9 mil."},
+  {"id": "bat48", "grupo": "eletrico", "nome": "Banco de 48 V: 56 × LG E72B (14S4P, 14,9 kWh) + BMS JK", "s": [5.25, 5.65], "x": [-0.48, -0.225], "h": [0.4, 0.66], "nota": "14S4P: 42,0 a 58,4 V (51,4 V nominal), 290 Ah, 14,9 kWh (11,9 kWh úteis com 80 % de descarga), 50,7 kg de células e até 580 A. Alimenta a casa (21,1 kWh por dia) e recebe energia do solar pelos MPPT e do pack de tração pelo Epic. BMS JK PB2A16S30P (300 A, CAN). Caixa de 0,40 × 0,28 × 0,26 m (hipótese), debaixo da cama, entre o motor e a caixa de roda direita. Cotação: R$ 15,9 mil."},
   {"id": "ccs", "grupo": "eletrico", "nome": "Tomada de carga CCS2 (80 kW em CC)", "s": [6.0, 6.18], "x": [0.92, 0.99], "h": [0.95, 1.1], "nota": "Inlet CCS2 de 200 A no lado esquerdo, atrás de uma tampinha. A recarga em CC vai direto para a bateria, comandada pelo Foccci (DIN 70121) e pelos dois contatores de recarga; acima de 35 °C de ambiente o BMS reduz a potência. A cotação não inclui carregador de bordo, então não há recarga em CA. Cotação: R$ 2,7 mil."},
   {"id": "agua", "grupo": "agua", "nome": "Água limpa (~100 L)", "s": [4.11, 4.61], "x": [-1.0, -0.1], "h": [0.04, 0.28], "nota": "0,50 × 0,90 × 0,24 m. No piso duplo, à frente do eixo traseiro e dentro do isolamento."},
   {"id": "cinza", "grupo": "agua", "nome": "Água cinza (~80 L)", "s": [4.11, 4.61], "x": [0.1, 0.85], "h": [0.04, 0.28], "nota": "0,50 × 0,75 × 0,24 m, ao lado da água limpa."},
@@ -703,7 +703,7 @@ const COMPONENTES = [
   {"id": "redutor", "grupo": "mecanico", "nome": "Redutor Cascadia SR-309 + diferencial Ford 9″ (12,7:1)", "s": [5.0, 5.32], "x": [-0.25, 0.25], "h": [0.2, 0.36], "nota": "SR-309 de 3,09:1 aparafusado ao iM-375 (engrenagens da BorgWarner 31-03) + terceiro membro Ford 9″ de 4,11:1 numa carcaça independente: 12,70:1, perto dos 13:1 da Planilha Final – Elétrica. 580 × 12,7 = 7,4 kN·m nas rodas no pico e 139 km/h a 12.000 rpm; η ≈ 0,93. Lubrificação própria, separada do óleo do motor: Mobilube 1 SHC 75W-90 (≈ 2,7 L), bomba Stackpole de 120 W que liga acima de 90 °C e trocador óleo-água Alfa Laval CB20-18H. No eixo traseiro (5,2 m); o fundo sobe a partir de 4,75 m e os semieixos trabalham inclinados. Medidas e massa de 60 kg são hipótese."},
   {"id": "cabosCC", "grupo": "eletrico", "nome": "Cabos CC de alta tensão (caixa AT → iM-375)", "s": [3.95, 4.88], "x": [0.0, 0.43], "h": [0.13, 0.43], "forma": "cabos", "nota": "Dois cabos (+ e −) Coroplast 70 mm² blindados, Ø 18,2 mm, T180, da caixa de alta tensão até o iM-375, passando entre os tanques de água no piso duplo e entrando pela tampa do motor. Com o inversor integrado ao motor, os antigos cabos de fase U, V e W ficaram dentro do módulo."},
   {"id": "direcao", "grupo": "mecanico", "nome": "Caixa de direção + freios", "s": [0.95, 1.1], "x": [-0.55, 0.55], "h": [0.15, 0.3], "nota": "Junto ao eixo dianteiro (1,2 m da frente). Direção de pinhão e cremalheira com assistência elétrica, 18:1. Freios do kit Iveco Daily 65C/70C: disco ventilado Ø 301 × 30 mm com pinça de 2 pistões Ø 52 mm na frente e Ø 306 × 28 mm atrás (ferro fundido). No cálculo térmico toda a frenagem vai para o atrito, sem regeneração: 586 kJ por disco e 266 °C no fim da frenagem de 30 para 10 m/s (Ansys: 267 °C)."},
-  {"id": "estepe", "grupo": "mecanico", "nome": "Estepe Ø0,78 m (ou kit de reparo)", "s": [5.66, 6.44], "x": [-0.84, -0.06], "h": [0.555, 0.775], "forma": "roda", "nota": "Deitado debaixo da cama, lado direito. Se trocar por kit de reparo, a baía técnica cresce."},
+  {"id": "estepe", "grupo": "mecanico", "nome": "Estepe Ø0,74 m (ou kit de reparo)", "s": [5.678, 6.422], "x": [-0.822, -0.078], "h": [0.55, 0.775], "forma": "roda", "nota": "225/75 R16C 121/120R em roda aro 16, deitado debaixo da cama, lado direito. Se trocar por kit de reparo, a baía técnica cresce."},
   {"id": "portaE", "grupo": "aberturas", "nome": "Porta do motorista", "s": [1.755, 2.55], "x": [1.063, 1.093], "h": [0.21, 1.99], "forma": "porta", "furo": "frenteE", "nota": "Lado esquerdo do carro. Ocupa o vão do STL com o mesmo contorno; vidro na metade de cima."},
   {"id": "portaD", "grupo": "aberturas", "nome": "Porta do passageiro", "s": [1.755, 2.55], "x": [-1.093, -1.063], "h": [0.21, 1.99], "forma": "porta", "furo": "frenteD", "nota": "Lado direito do carro. Ocupa o vão do STL com o mesmo contorno; vidro na metade de cima."},
   {"id": "portaCasa", "grupo": "aberturas", "nome": "Porta de entrada do motorhome", "s": [2.705, 3.7], "x": [-1.085, -1.055], "h": [0.26, 2.04], "forma": "porta", "furo": "casa", "vidroH": 1.4, "pelicula": "CR30", "dobradica": "tras", "nota": "Lado direito, logo atrás da porta do passageiro. Soleira a 0,26 m, quase no nível do piso (0,31 m). Abre de frente para a cozinha."},
@@ -782,7 +782,9 @@ const SOLAR = {
   fixo:   {s:[1.90, 6.30], x:[-1.00, 1.00], afast:0.08},   // segue o teto, 8 cm acima
   gaveta: {s:[2.20, 5.60], larg:1.30, curso:1.40, h:[2.215, 2.245]}, // 2 gavetas laterais
 };
-const RODAS = { s:[1.20, 5.20], x:0.85, r:0.39, larg:0.215, hc:0.20 };
+/* 225/75 R16C (Ø 0,744 m) em roda aro 16: simples na frente (x = ±0,85) e rodado duplo atrás (pares centrados em ±0,775,
+   pneus a ±0,6525 e ±0,8975; parede interna da caixa em ±0,51). Centro a 0,182 m do fundo, mantendo o vão livre de 0,19 m. */
+const RODAS = { s:[1.20, 5.20], x:0.85, xDuplo:[0.6525,0.8975], r:0.372, larg:0.225, hc:0.182, aro:0.2032 };
 const VAO = 0.19; // vão livre: h = 0 fica 0,19 m acima do solo
 /* ===================================================================== */
 
@@ -959,10 +961,11 @@ async function carregaMalha(){
 }
 
 /* ---------- rodas ----------
-   Pneu 245/45 R20 (Ø0,78 m), roda aro 20″ com tampa aerodinâmica de 5 aberturas, disco ventilado e pinça. */
+   Pneu 225/75 R16C 121/120R (Ø 0,744 m), roda aro 16 com tampa aerodinâmica de 5 aberturas, disco ventilado e pinça.
+   Atrás, rodado duplo: as duas rodas ficam costas com costas e o freio fica dentro da roda interna. */
 const pincaMats=[]; let aroMat;
 {
-  const R=RODAS.r, L=RODAS.larg, rAro=0.254;
+  const R=RODAS.r, L=RODAS.larg, rAro=RODAS.aro;
   // pneu: perfil girado em torno do eixo (ombro arredondado, flanco abaulado)
   const n=14;
   const perfil=[new THREE.Vector2(rAro,-L/2+0.012), new THREE.Vector2(rAro+0.04,-L/2-0.004), new THREE.Vector2(R-0.06,-L/2-0.006)];
@@ -973,7 +976,7 @@ const pincaMats=[]; let aroMat;
   // face da roda: disco com 5 aberturas
   const face=new THREE.Shape(); face.absarc(0,0,rAro+0.004,0,Math.PI*2);
   for(let k=0;k<5;k++){
-    const a0=k*2*Math.PI/5+0.18, a1=a0+2*Math.PI/5-0.36, r0=0.105, r1=0.215;
+    const a0=k*2*Math.PI/5+0.18, a1=a0+2*Math.PI/5-0.36, r0=0.085, r1=0.168;
     const hole=new THREE.Path(); hole.absarc(0,0,r1,a0,a1,false); hole.absarc(0,0,r0,a1,a0,true); face.holes.push(hole);
   }
   const faceG=new THREE.ExtrudeGeometry(face,{depth:0.018,bevelEnabled:true,bevelThickness:0.006,bevelSize:0.004,bevelSegments:2,curveSegments:40});
@@ -982,17 +985,20 @@ const pincaMats=[]; let aroMat;
   const anel=new THREE.MeshPhysicalMaterial({color:'#b9c2c8',roughness:0.18,metalness:1,envMap:envTex,envMapIntensity:1.1});
   const disco=new THREE.MeshStandardMaterial({color:'#7a7f83',roughness:0.45,metalness:0.85,envMap:envTex});
   const pinca=new THREE.MeshPhysicalMaterial({color:PINTURAS[0].pinca,roughness:0.3,metalness:0.1,clearcoat:1,envMap:envTex}); pincaMats.push(pinca);
-  for(const s of RODAS.s) for(const sx of [1,-1]){
+  const POS=[]; for(const sx of [1,-1]){ POS.push([RODAS.s[0],sx*RODAS.x,sx,true]);
+    for(const xd of RODAS.xDuplo) POS.push([RODAS.s[1],sx*xd,xd>0.775?sx:-sx,xd<0.775]); }   // [s, x, lado da face, tem freio]
+  for(const [s,xw,sx,freio] of POS){
     const g=new THREE.Group();
     g.add(new THREE.Mesh(pneuG,pneu));
     const barril=new THREE.Mesh(new THREE.CylinderGeometry(rAro,rAro,L-0.02,48,1,true),aroInt); barril.rotation.x=Math.PI/2; g.add(barril);
     const f=new THREE.Mesh(faceG,aro); f.position.z= sx>0 ? L/2-0.03 : -(L/2-0.03); if(sx<0){ f.rotation.y=Math.PI; } g.add(f);
     const lip=new THREE.Mesh(new THREE.TorusGeometry(rAro+0.004,0.007,8,64),anel); lip.position.z=sx*(L/2-0.008); g.add(lip);
-    const cubo=new THREE.Mesh(new THREE.CylinderGeometry(0.05,0.055,0.03,32),anel); cubo.rotation.x=Math.PI/2; cubo.position.z=sx*(L/2-0.002); g.add(cubo);
+    if(Math.sign(sx)===Math.sign(xw)){ const cubo=new THREE.Mesh(new THREE.CylinderGeometry(0.05,0.055,0.03,32),anel); cubo.rotation.x=Math.PI/2; cubo.position.z=sx*(L/2-0.002); g.add(cubo); }   // a roda interna do rodado duplo não tem calota
     // disco de freio e pinça visíveis pelas aberturas
-    const dg=new THREE.Mesh(new THREE.CylinderGeometry(0.19,0.19,0.03,48),disco); dg.rotation.x=Math.PI/2; dg.position.z=sx*0.02; g.add(dg);
-    const pc=new THREE.Mesh(new THREE.BoxGeometry(0.11,0.06,0.05),pinca); pc.position.set(s<3?-0.12:0.12,0.12,sx*0.04); pc.rotation.z= s<3?0.8:-0.8; g.add(pc);
-    g.position.copy(W(s,sx*RODAS.x,RODAS.hc));
+    if(freio){   // disco de 301/306 mm e pinça, voltados para a face da roda (atrás, dentro da roda interna do rodado duplo)
+      const dg=new THREE.Mesh(new THREE.CylinderGeometry(0.152,0.152,0.03,48),disco); dg.rotation.x=Math.PI/2; dg.position.z=sx*0.02; g.add(dg);
+      const pc=new THREE.Mesh(new THREE.BoxGeometry(0.10,0.055,0.05),pinca); pc.position.set(s<3?-0.10:0.10,0.10,sx*0.04); pc.rotation.z= s<3?0.8:-0.8; g.add(pc); }
+    g.position.copy(W(s,xw,RODAS.hc));
     layers.rodas.add(g);
   }
 }
@@ -1260,7 +1266,7 @@ BUILD.mesa=c=>{ const mad=MI.carvalho(), inx=MI.inox(), o=[];
   o.push(rb(4.45,4.58,-0.90,-0.68,1.03+d,1.05+d,new THREE.MeshStandardMaterial({color:'#3d5a80',roughness:0.8,clippingPlanes:[clip]}),0.006), rb(4.452,4.578,-0.898,-0.682,1.05+d,1.058+d,MI.branco(),0.003));
   return o; };
 BUILD.bancoB=c=>{ const es=MI.estofado(), cr=MI.creme(), mad=MI.carvalho(), mo=MI.mostarda(), o=[];
-  o.push(rb(4.64,4.67,-1.03,-0.45,0.30,0.72,cr,0.012), rb(4.665,5.10,-0.565,-0.45,0.30,0.72,cr,0.012), rb(4.64,5.10,-1.03,-0.45,0.72,0.745,cr,0.01));
+  o.push(rb(4.64,4.67,-1.03,-0.45,0.30,0.72,cr,0.012), rb(4.665,5.10,-0.505,-0.45,0.30,0.72,cr,0.012), rb(4.64,5.10,-1.03,-0.45,0.72,0.745,cr,0.01));
   // a mesma banqueta, sem a base, assentada no tampo sobre a caixa de roda
   o.push(slotModelo('banqueta',{caixa:[4.63,5.106,-1.45,-0.45,0.489,1.358],rotY:Math.PI,modo:'uniforme',tecido:{VINIPIEL_NARANJA:'estofado'},cortes:[['x','>',-1.02],['h','>',0.745]]}));
   o.push(rb(4.64,5.10,-1.035,-0.99,0.745,1.33,MI.creme(),0.015));   // tampa lateral junto à parede
@@ -1270,7 +1276,7 @@ BUILD.degrau1=c=>{ return [ rb(4.63,4.80,-0.40,0.10,0.045,0.47,MI.creme(),0.015)
 BUILD.degrau=c=>{ return [ rb(4.80,4.83,-0.45,0.45,0.05,0.68,MI.creme(),0.012), rb(4.795,5.20,-0.455,0.455,0.675,0.70,MI.carvalho(),0.012),
   rb(4.86,4.96,-0.06,0.06,0.699,0.702,MI.preto(),0.01) ]; };
 BUILD.estrado=c=>{ const cr=MI.creme(); return [ rb(5.20,6.62,-0.955,0.955,0.775,0.80,MI.carvalho(),0.012), rb(5.20,5.23,-0.955,0.955,0.745,0.80,cr,0.01),
-  rb(5.20,5.23,0.45,0.54,0.128,0.715,cr,0.01), rb(5.20,5.23,-0.54,-0.45,0.128,0.715,cr,0.01) ]; };
+  rb(5.20,5.23,0.45,0.50,0.128,0.715,cr,0.01), rb(5.20,5.23,-0.50,-0.45,0.128,0.715,cr,0.01) ]; };   // colunas junto às caixas de roda (parede em ±0,51)
 BUILD.cama=c=>{ const le=MI.lencol(), ed=MI.edredom(), es=MI.estofado(), mo=MI.mostarda(), o=[];
   o.push(rb(5.21,6.59,-0.945,0.945,0.80,0.935,le,0.06));
   o.push(rb(5.20,6.60,-0.95,0.52,0.925,0.975,ed,0.04), rb(5.215,6.585,0.33,0.56,0.965,1.01,ed,0.03));
@@ -2275,11 +2281,11 @@ for(const p of PINTURAS){
 setPintura(PINTURAS[0]);
 
 /* =================== CONFIGURADOR (etapas, opções e preço) ===================
-   Preço = custo estimado de materiais e componentes (sem mão de obra). Base: R$ 684,4 mil no meio da faixa do levantamento
+   Preço = custo estimado de materiais e componentes (sem mão de obra). Base: R$ 686,0 mil no meio da faixa do levantamento
    (Elétrica cotada em 27/11/2026 e revisada em 30/11: R$ 537.297), menos os opcionais abaixo, que entram pelo custo deles:
-   gavetas = 4 Sungi 400 W (R$ 1.770) + quadros, trilhos e atuadores (R$ 4.600); toldo R$ 2.900; estepe R$ 2.100.
+   gavetas = 4 Sungi 400 W (R$ 1.770) + quadros, trilhos e atuadores (R$ 4.600); toldo R$ 2.900; estepe R$ 1.700.
    Pintura, rodas e acabamento interno continuam ilustrativos. */
-const PRECO_BASE = 673000;
+const PRECO_BASE = 675000;
 const PRECO_PINT = { 'sólida':0, 'metálica':6900, 'perolizada':9800 };
 const OPC = {
   teto:  { preto:{nome:'Teto e colunas em preto brilhante',preco:0}, cor:{nome:'Teto e colunas na cor da carroceria',preco:0} },
@@ -2288,7 +2294,7 @@ const OPC = {
            preto:{nome:'Rodas aero preto brilhante',preco:4500,cor:'#0e1113',rug:0.12,met:0.35} },
   solar: { fixo:{nome:'Teto solar fixo',preco:0}, gavetas:{nome:'Teto solar + 2 gavetas extensíveis',preco:6400} },
   toldo: { sim:{nome:'Toldo em cassete de 3,1 m',preco:2900}, nao:{nome:'Sem toldo',preco:0} },
-  estepe:{ estepe:{nome:'Estepe Ø0,78 m',preco:2100}, kit:{nome:'Kit de reparo de pneu',preco:0} },
+  estepe:{ estepe:{nome:'Estepe Ø0,74 m',preco:1700}, kit:{nome:'Kit de reparo de pneu',preco:0} },
   amb: {
     carvalho:{nome:'Carvalho e petróleo',txt:'Madeira natural, estofado petróleo e almofadas mostarda',preco:0,
       madeira:'#ffffff',estofado:'#4f7177',mostarda:'#c99437',creme:'#ebe5d8',frente:'#e6dfcf',edredom:'#cdb998',piso:'#ffffff',
@@ -2363,7 +2369,7 @@ function linhasResumo(){
     ['Nômade · 7,00 m · 203,6 kWh', PRECO_BASE],
     [`Pintura ${p.nome} (${p.tipo})`, PRECO_PINT[p.tipo]],
     [OPC.teto[CFG.teto].nome, precoDe('teto',CFG.teto)],
-    [OPC.roda[CFG.roda].nome+' aro 20″', precoDe('roda',CFG.roda)],
+    [OPC.roda[CFG.roda].nome+' aro 16', precoDe('roda',CFG.roda)],
     [OPC.solar[CFG.solar].nome+` (${fmt(KWP_FIXO+(CFG.solar==='gavetas'?KWP_GAV:0),1)} kWp)`, precoDe('solar',CFG.solar)],
     ['Interior '+OPC.amb[CFG.amb].nome, precoDe('amb',CFG.amb)],
     [OPC.toldo[CFG.toldo].nome, precoDe('toldo',CFG.toldo)],

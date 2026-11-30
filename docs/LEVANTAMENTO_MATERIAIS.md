@@ -17,13 +17,13 @@ Baseado no **Inventário de Massas — Motorhome Solar (v3)** (`4.469,7 kg` carr
 
 | Subárea | Itens | Massa (kg) | Faixa Estimada — Rota Custo-Benefício (R$) | % do Custo Médio | Principal Alavanca de Economia |
 | :--- | :---: | :---: | :---: | :---: | :--- |
-| **Mecânica** | 37 | 2.120,0 | R$ 77.150 – R$ 130.000 | 15,1% | Painel PRFV+PIR nacional, aço A572 nas longarinas, conjunto rodagem/suspensão de van doadora (Daily/Sprinter) |
-| **Elétrica** | 12 | 1.439,0 | **R$ 537.297** (cotação de 27/11/2026, revisada em 30/11) | 78,5% | Células LG E72B e DC/DC Epic são 57 % do valor e são estimativas; cotar as células com um distribuidor e o Epic com o fabricante |
+| **Mecânica** | 37 | 2.070,8 | R$ 78.300 – R$ 132.000 | 15,3% | Painel PRFV+PIR nacional, aço A572 nas longarinas, conjunto rodagem/suspensão de van doadora (Daily/Sprinter) |
+| **Elétrica** | 12 | 1.439,0 | **R$ 537.297** (cotação de 27/11/2026, revisada em 30/11) | 78,3% | Células LG E72B e DC/DC Epic são 57 % do valor e são estimativas; cotar as células com um distribuidor e o Epic com o fabricante |
 | **Térmica** | 12 | 152,0 | R$ 4.500 – R$ 7.600 | 0,9% | Split Inverter 9.000 BTU residencial (via inversor) em vez de AC 12V dedicado; radiador automotivo |
 | **Hidráulica** | 3 | 26,0 | R$ 1.700 – R$ 2.700 | 0,3% | Tanques PEAD rotomoldados de prateleira + PEX nacional |
 | **Interiores** | 25 | 544,0 | R$ 17.950 – R$ 37.950 | 4,1% | Compensado Naval de Paricá (no lugar do choupo), frigobar 220V, Porta Potti, bancos de van usados + base giratória |
 | **Acessórios externos** | 5 | 62,5 | R$ 3.850 – R$ 10.850 | 1,1% | Toldo nacional/saco, degrau manual/nacional, iluminação LED comercial universal |
-| **Total Construtivo** | **94** | **4.343,5** | **R$ 642.450 – R$ 726.400** | **100%** | — |
+| **Total Construtivo** | **94** | **4.294,3** | **R$ 643.600 – R$ 728.400** | **100%** | — |
 | *Carga útil (operacional)* | *11* | *503,5* | *Fora da BOM construtiva* | — | *Ocupantes, água, bagagem, roupas, camping* |
 
 > [!IMPORTANT]
@@ -52,7 +52,7 @@ Vários materiais especificados na planilha seguem catálogos europeus (caros ou
 
 ## 3. Levantamento Detalhado Item a Item (85 Itens Construtivos)
 
-### 3.1 Mecânica (37 itens — 2.120,0 kg)
+### 3.1 Mecânica (37 itens — 2.070,8 kg)
 
 #### A. Casca, Estrutura da Carroceria, Portas e Vidros
 
@@ -90,9 +90,9 @@ Vários materiais especificados na planilha seguem catálogos europeus (caros ou
 
 | # | Item (Planilha) | Qtd / Massa | Especificação Original | Opção Comercial Econômica (BR) | Onde Comprar | Custo Est. (R$) |
 | :-: | :--- | :--- | :--- | :--- | :--- | :---: |
-| 23 | Rodas + pneus dianteiros (2) | 2 / 108,0 kg | Roda aço 17,5×6,75 + pneu 245/70 R17.5 **143/141M** (30/11; era 136/134) | 2× Roda aço Maxion/equivalente 17,5×6,75 6 furos (R$ 800–1.000/un) + 2× pneu all-position **Falken RI151 245/70 R17.5 143/141M** 18 lonas (preço a recotar; o 136/134 custava R$ 1.000–1.400/un) | Truck Rodas, Mundo do Caminhão, PneuStore, atacadistas | 3.600 – 4.800 |
-| 24 | Rodas + pneus traseiros (2) | 2 / 108,0 kg | Igual às dianteiras | Mesmo conjunto do item 23 (2 unidades) | Idem acima | 3.600 – 4.800 |
-| 25 | Estepe | 1 / 54,0 kg | Mesma roda e pneu *(ou kit reparo)* | 1× conjunto roda + pneu (R$ 1.800–2.400). *Alternativa ultra-barata/leve: kit reparo + compressor 12V por ~R$ 350* | Idem acima | 1.800 – 2.400 |
+| 23 | Rodas + pneus dianteiros (2) | 2 / 64,0 kg | Roda de aço 16 × 6J + pneu **225/75 R16C 121/120R** (30/11; o 245/70 R17.5 143/141M só ia até 130 km/h) | 2× roda de aço 16 × 6J 6 furos da Iveco Daily 70C (R$ 350–500/un, estimativa) + 2× **Michelin Agilis 3 225/75 R16C 121/120R** 10 lonas, índice R (170 km/h) (R$ 1.100–1.500/un, estimativa a cotar) | Concessionárias Iveco, PneuStore, Pneus Fácil, atacadistas | 2.900 – 4.000 |
+| 24 | Rodas + pneus traseiros (rodado duplo, 4) | 4 / 128,0 kg | Rodado duplo com o mesmo conjunto do item 23 | 4 conjuntos roda + pneu do item 23 (1.400 kg por pneu no duplo) | Idem acima | 5.800 – 8.000 |
+| 25 | Estepe | 1 / 32,0 kg | Mesma roda e pneu *(ou kit reparo)* | 1× conjunto roda + pneu (R$ 1.450–2.000). *Alternativa ultra-barata/leve: kit reparo + compressor 12V por ~R$ 350* | Idem acima | 1.450 – 2.000 |
 | 26 | Freios dianteiros (2) | 2 / 32,0 kg | Cubo, disco ventilado **Ø 301 × 30 mm** e pinça de 2 pistões Ø 52 mm (Daily IV 65C/70C, catálogo Brembo, 30/11) | Kit cubo + disco ventilado + pinça + pastilha de **Iveco Daily 55C/70C** ou **Sprinter 516** (reposição Fremax/Hipper Freios/TRW) | Autopeças linha pesada / Mercado Livre / desmanche legalizado | 2.800 – 4.800 |
 | 27 | Freios traseiros (2) | 2 / 32,0 kg | Disco ventilado **Ø 306 × 28 mm** (Brembo / Iveco 7186848), ferro fundido | Mesmo padrão comercial com pinça/tambor de freio de estacionamento integrado (Daily/Sprinter) | Idem acima | 2.800 – 4.800 |
 | 28 | Suspensão diant.: não suspensa | 2 / 44,0 kg | Mangas, metade dos braços e amortecedores | Mangas de eixo + pivôs + terminais de **Iveco Daily 55C/70C** (ou Sprinter 516) | Autopeças comerciais / desmanche credenciado (CDV) | 2.500 – 4.500 |
@@ -111,7 +111,7 @@ Vários materiais especificados na planilha seguem catálogos europeus (caros ou
 | 36 | Suporte do painel solar fixo | 1 / 17,6 kg | Perfis de Al (8,8 m², 8 cm acima do teto) | Perfis extrudados padrão fotovoltaico (40×40 mm) + grampos *end/mid clamp* + suportes L em inox | Distribuidoras solares (Aldo, Ecori, Minha Casa Solar, ML) | 700 – 1.300 |
 | 37 | Quadros das gavetas solares + trilhos e atuadores | 1 / 56,5 kg | Al + 30 kg de trilhos e atuadores (curso 1,40 m) | Quadro em tubo Al 6063 25×25×2 mm + 4 corrediças telescópicas industriais carga pesada (1,4 m, 150–220 kg) + 2 atuadores lineares 12V. *Obs.: acionamento manual com trava cai para R$ 1.800–2.800* | Mercado Livre, lojas de ferragens industriais, AliExpress/Alibaba | 3.200 – 6.000 |
 
-**Subtotal Mecânica (37 itens):** **R$ 77.150 – R$ 130.000**
+**Subtotal Mecânica (37 itens):** **R$ 78.300 – R$ 132.000**
 
 ---
 
@@ -263,4 +263,4 @@ Se o objetivo do grupo for apresentar o **menor custo viável** (ou construir um
 | ~~Célula 314 Ah (MB31) vs 280 Ah (LF280K)~~ | **Decidido:** LG E72B NCMA 72,6 Ah, 191S4P (Planilha Final – Elétrica) | 203,6 kWh em 692 kg de células. |
 | ~~Barramento auxiliar 12 V (22 kg) vs 48 V (89 kg)~~ | **Decidido:** banco de 48 V com 56 × LG E72B (14S4P, 14,9 kWh, 50,7 kg) e DC/DC Daygreen para 12 V | Banco de baixa custa R$ 15,9 mil (células + BMS JK). |
 | ~~Boiler 10 L + inv. 3 kVA vs Chuveiro 5 kW + inv. 9,6 kW~~ | **Decidido (30/11):** chuveiro elétrico de 5 kW, sem boiler (Planilha Final – Elétrica) | Os 3 inversores Victron Phoenix 48/5000 (12 kW contínuos) já atendem o chuveiro, ≈ 0,33 h por dia; saem 17 kg (boiler e 10 L de água). |
-| ~~Pneus 245/70 R17.5 (136/134)~~ | **Decidido (30/11):** 245/70 R17.5 **143/141M** (Falken RI151), mesma roda 17,5×6,75 | Com 2.240 kg por roda a roda traseira externa na curva de 0,6 g passava 41 kg da capacidade; com 2.725 kg sobram 430 kg. Pressão a frio de 5,0 bar na frente e 8,0 bar atrás (aba Pneus, suspensão e direção). |
+| ~~Pneus 245/70 R17.5 (136/134 e depois 143/141M)~~ | **Decidido (30/11):** **225/75 R16C 121/120R** (Michelin Agilis 3), simples na frente e **rodado duplo atrás**, roda de aço 16 × 6J da Iveco Daily 70C | O 245/70 R17.5 143/141M tinha índice M (130 km/h), abaixo da máxima do Nômade (128–136 km/h pela rotação do motor), e nenhum pneu de carga aro 17,5 ou 19,5 passa do M. O 225/75 R16C tem índice R (170 km/h): 1.450 kg por roda na frente e 4 × 1.400 kg atrás; 5,75 bar na frente e 5,5 bar atrás. O kit de freio Daily já é para aro 16. Na curva de 0,6 g a roda dianteira externa passa 6 % da capacidade (carga momentânea). |

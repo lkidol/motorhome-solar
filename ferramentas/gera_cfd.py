@@ -122,7 +122,7 @@ import json, re
 html = (RAIZ / 'site' / 'configurador.html').read_text(encoding='utf8')
 i = html.index('const COMPONENTES = ['); comps = json.loads(html[i + len('const COMPONENTES = '):html.index('];', i) + 1])
 nomes = {c['id']: c['nome'] for c in comps}
-nomes.update({'carcaca': 'Carcaça (STL do Fusion, simplificado) e caixas de roda', 'vidro': 'Para-brisa', 'rodas': '4 rodas (pneu 245/70 R17.5, Ø 0,79 m)',
+nomes.update({'carcaca': 'Carcaça (STL do Fusion, simplificado) e caixas de roda', 'vidro': 'Para-brisa', 'rodas': '6 rodas: simples na frente e rodado duplo atrás (pneu 225/75 R16C, Ø 0,744 m)',
               'solar': 'Painel solar: moldura e estrutura', 'sol_fixo': 'Painel solar fixo do teto', 'gav0': 'Gaveta solar esquerda (recolhida)',
               'gav1': 'Gaveta solar direita (recolhida)', 'detalhes': 'Detalhes externos sem peça própria', 'interior': 'Objetos decorativos e acabamentos sem peça própria'})
 GRUPO = {'carcaca': 'Carroceria', 'vidro': 'Para-brisa', 'aberturas': 'Portas e janela (fechadas)', 'detalhes': 'Detalhes externos', 'rodas': 'Rodas',

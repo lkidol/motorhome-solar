@@ -66,8 +66,9 @@ EIXO_D = (yr[yr < 0].min() + yr[yr < 0].max()) / 2
 EIXO_T = (yr[yr > 0].min() + yr[yr > 0].max()) / 2
 xr = rod[:, 0]
 LPNEU = xr.max() - xr[xr > 0].min()
-BITOLA = 1.70                     # aba Projeto (centro dos pneus); a malha da roda tem o aro assimétrico
-D_PNEU = 0.788                    # 245/70 R17.5 (o 3D usa Ø 0,78 m)
+BITOLA = 1.70                     # aba Projeto: bitola dianteira (centro dos pneus); a malha da roda tem o aro assimétrico
+BITOLA_T = 1.55                   # aba Projeto: centro dos pares do rodado duplo traseiro
+D_PNEU = 0.744                    # 225/75 R16C 121/120R
 SF0, SF1 = ext(['solar/sol_fixo'], 1)
 XSF0, XSF1 = ext(['solar/sol_fixo'], 0)
 
@@ -287,10 +288,10 @@ def folha_geral(pdf):
     rotulo(fig, 140 + wl / 2, 165 + hl + 8, tl.upper())
     rotulo(fig, 140 - 20 - wf / 2, 165 + hl + 8, tf.upper())
     rotulo(fig, 140 + ws / 2, 165 - 15 + 6, ts.upper())
-    notas = [f'Entre-eixos {round((EIXO_T - EIXO_D) * 1000)} · bitola {round(BITOLA * 1000)}',
-             f'Pneus 245/70 R17.5 143/141M · Ø {round(D_PNEU * 1000)}',
+    notas = [f'Entre-eixos {round((EIXO_T - EIXO_D) * 1000)} · bitola {round(BITOLA * 1000)} na frente e {round(BITOLA_T * 1000)} atrás (rodado duplo)',
+             f'Pneus 225/75 R16C 121/120R (170 km/h) · Ø {round(D_PNEU * 1000)} · rodado duplo atrás',
              f'Ângulos: ataque {A_ATAQUE:.0f}° · saída {A_SAIDA:.0f}°',
-             'Painel solar fixo 4 × Trina 509 W; gavetas recolhidas']
+             'Painel solar fixo 4 × Trina 510 W; gavetas recolhidas']
     W, H = fig.get_size_inches() / MM
     for i, n in enumerate(notas):
         fig.text(18 / W, (60 - i * 6) / H, n, fontsize=7, color=TINTA)
