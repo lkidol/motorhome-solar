@@ -11,7 +11,7 @@ Normas seguidas:
 - NBR 8403: linha contínua larga (0,25 mm) para arestas e contornos visíveis; contínua estreita (0,13 mm) para
   cotas, linhas de chamada e solo; traço e ponto estreita para eixos e linhas de simetria. Linhas ocultas omitidas.
 - NBR 10067: 1º diedro, vista principal (lateral esquerda do veículo), vista de frente à direita, vista traseira
-  à esquerda e vista superior abaixo.
+  à esquerda e vista superior abaixo; perspectiva isométrica (sem escala) na faixa de baixo.
 - NBR 8196: escala 1:50.
 - NBR 10126: cotas em milímetros sem unidade, setas cheias, texto acima da linha de cota e legível de baixo ou
   da direita; linhas de chamada afastadas 1 mm do contorno e passando 2 mm da linha de cota.
@@ -95,6 +95,9 @@ VISTAS = {
     'traseira':  dict(u=lambda p: -p[..., 0], v=lambda p: p[..., 2], d=lambda p: p[..., 1], dir=(0, 1, 0)),
     'superior':  dict(u=lambda p: p[..., 1], v=lambda p: -p[..., 0], d=lambda p: p[..., 2], dir=(0, 0, 1)),
 }
+# perspectiva isométrica: observador acima, à frente e à esquerda do veículo (direção (1, −1, 1))
+_D = np.array([1.0, -1.0, 1.0]) / math.sqrt(3); _R = np.array([1.0, 1.0, 0.0]) / math.sqrt(2); _U = np.array([-1.0, 1.0, 2.0]) / math.sqrt(6)
+VISTAS['iso'] = dict(u=lambda p: p @ _R, v=lambda p: p @ _U, d=lambda p: p @ _D, dir=tuple(_D))
 PIX = 0.0025
 
 
@@ -244,6 +247,19 @@ def desenha_vista(F, nome, ox, oy):
     return seg
 
 
+def desenha_iso(F, cx, cy, larg_max, alt_max):
+    """Perspectiva isométrica centrada em (cx, cy), no maior tamanho que cabe em larg_max × alt_max mm."""
+    S = arestas_visiveis('iso')
+    u = np.r_[S[:, 0], S[:, 2]]; v = np.r_[S[:, 1], S[:, 3]]
+    k = min(larg_max / (u.max() - u.min()), alt_max / (v.max() - v.min()))
+    um, vm = (u.max() + u.min()) / 2, (v.max() + v.min()) / 2
+    seg = np.empty((len(S), 2, 2))
+    seg[:, 0, 0] = cx + (S[:, 0] - um) * k; seg[:, 0, 1] = cy + (S[:, 1] - vm) * k
+    seg[:, 1, 0] = cx + (S[:, 2] - um) * k; seg[:, 1, 1] = cy + (S[:, 3] - vm) * k
+    F.ax.add_collection(LineCollection(seg, colors=TINTA, linewidths=LARGA * PT, capstyle='round', joinstyle='round'))
+    return (v.max() - v.min()) * k, (u.max() - u.min()) * k
+
+
 def solo(F, x0, x1, y):
     """Linha de solo (estreita) com hachura curta."""
     F.linha([(x0, y), (x1, y)])
@@ -319,7 +335,7 @@ def margem_e_legenda(F):
     # 4: título e subtítulo
     rot(L0, r[4], 'TÍTULO')
     F.texto(L0 + 4, r[3] + 9.0, 'NÔMADE · MOTORHOME ELÉTRICO SOLAR', h=H_TIT)
-    F.texto(L0 + 4, r[3] + 3.0, 'VISTAS PRINCIPAIS · CONJUNTO EXTERNO', h=H_TXT)
+    F.texto(L0 + 4, r[3] + 3.0, 'VISTAS PRINCIPAIS E PERSPECTIVA · CONJUNTO EXTERNO', h=H_TXT)
     # 5: disciplina e revisão
     rot(L0, r[5], 'DISCIPLINA'); val(L0 + 2, r[4] + 0.4, 'Projeto de Sistemas Térmicos e Fluídicos · 2026')
     rot(L1 - 26, r[5], 'REVISÃO'); val(L1 - 13, r[4] + 0.2, '0', H_TXT, 'center')
@@ -348,8 +364,10 @@ def diedro(F, x, y):
 
 def notas(F, x, y):
     F.texto(x, y, 'NOTAS', h=H_TXT)
-    linhas = ['1. Cotas em milímetros; projeção no primeiro diedro (NBR 10067).',
-              '2. Medidas tiradas do modelo 3D (cad/stl); linhas ocultas omitidas.',
+    linhas = ['1. Cotas em milímetros; projeção no primeiro diedro',
+              '    (NBR 10067).',
+              '2. Medidas tiradas do modelo 3D (cad/stl); linhas ocultas',
+              '    omitidas.',
               '3. Pneus 225/75 R16C 121/120R; rodado duplo traseiro.',
               '4. Painel solar fixo no teto; gavetas solares recolhidas.',
               '5. Bitola dianteira entre centros dos pneus; traseira entre',
@@ -361,7 +379,8 @@ def notas(F, x, y):
 def dados(F, x, y):
     lin = [('Comprimento total', '7094'), ('Comprimento da carroceria', '7000'), ('Largura da carroceria', '2294'),
            ('Altura total (com painel solar)', '2470'), ('Entre-eixos', '4000'), ('Bitola dianteira / traseira', '1700 / 1550'),
-           ('Vão livre', '190'), ('Massa em ordem de marcha', '4389 kg'), ('PBT', '5200 kg')]
+           ('Vão livre', '190'), ('Massa em ordem de marcha', '4389 kg'),
+           ('Massa com 2 ocupantes e carga', '4798 kg'), ('PBT', '5200 kg')]
     w0, w1, h = 54, 24, 5.0
     F.texto(x, y, 'DADOS GERAIS', h=H_TXT)
     top = y - 2.5
@@ -378,11 +397,12 @@ def gerar():
     L0, _ = margem_e_legenda(F)
 
     # posições das vistas (mm de papel); u = 0 no centro do modelo, chão em y_solo
-    y_solo = 196.0
-    ox_p = 196.0                         # centro do veículo na vista principal (Y = 0)
-    ox_f = 330.0                         # eixo de simetria da vista de frente
-    ox_t = 62.0                          # eixo de simetria da vista traseira
-    y_sup = 138.0                        # eixo de simetria da vista superior
+    # a linha de cima (traseira, principal, frente) fica centrada na largura útil do quadro, com 30 mm entre as vistas
+    y_solo = 222.0
+    ox_t = 79.7                          # eixo de simetria da vista traseira
+    ox_p = 222.5                         # centro do veículo na vista principal (Y = 0)
+    ox_f = 358.3                         # eixo de simetria da vista de frente
+    y_sup = 160.0                        # eixo de simetria da vista superior
 
     desenha_vista(F, 'principal', ox_p, y_solo)
     desenha_vista(F, 'frente', ox_f, y_solo)
@@ -460,8 +480,11 @@ def gerar():
     F.cota_lin(Su(V.SF0, -V.XSF1), Su(V.SF1, -V.XSF1), Su(0, -V.XC1)[1] - 8, f'{round((V.SF1 - V.SF0) * 1000)}')
     F.cota_lin(Su(V.SF1, -V.XSF1), Su(V.SF1, -V.XSF0), Su(V.Y1, 0)[0] + 8, f'{round((V.XSF1 - V.XSF0) * 1000)}', horiz=False)
 
-    dados(F, 30, 160)
-    notas(F, 30, 98)
+    notas(F, 34, 186)
+    dados(F, 316, 172)
+    # perspectiva isométrica na faixa de baixo, à esquerda da legenda
+    h_iso, _ = desenha_iso(F, 132, 72, 190, 100)
+    F.texto(132, 72 - h_iso / 2 - 7, 'PERSPECTIVA ISOMÉTRICA (SEM ESCALA)', h=H_TXT, ha='center')
     return F
 
 

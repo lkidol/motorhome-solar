@@ -40,7 +40,7 @@ ferramentas/filme.sh /tmp/quadros
 ```
 O primeiro grava os quadros (1280 × 720, 30 fps, cerca de uma hora sem GPU); o segundo junta as tomadas com fusões e gera `site/video/heroi.mp4`, `heroi.webm` e o pôster.
 
-**Desenho técnico (ABNT):** `python3 ferramentas/desenho_abnt.py` gera `cad/desenhos/NMD-001_conjunto_externo.pdf`, folha A3 em 1:50 no 1º diedro com legenda, quadro de revisões, cotas gerais, dados e notas (NBR 10068, 10582, 8403, 10067, 8196, 10126 e 8402). As arestas saem dos STL externos com remoção de linhas ocultas; a fonte é a osifont (ISO 3098, LGPL com exceção para fontes), em `ferramentas/fontes/`.
+**Desenho técnico (ABNT):** `python3 ferramentas/desenho_abnt.py` gera `cad/desenhos/NMD-001_conjunto_externo.pdf`, folha A3 em 1:50 no 1º diedro com perspectiva isométrica, legenda, quadro de revisões, cotas gerais, dados e notas (NBR 10068, 10582, 8403, 10067, 8196, 10126 e 8402). As arestas saem dos STL externos com remoção de linhas ocultas; a fonte é a osifont (ISO 3098, LGPL com exceção para fontes), em `ferramentas/fontes/`.
 
 **Vistas cotadas:** `python3 ferramentas/vistas.py` lê os STL externos de `cad/stl/`, mede as cotas na própria geometria e gera `cad/desenhos/vistas_cotadas.pdf` (folha geral em 1:50 e uma folha por vista em 1:25) e os PNG.
 

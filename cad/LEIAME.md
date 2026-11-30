@@ -8,7 +8,7 @@ Exportado do modelo 3D do site (`site/configurador.html`), que já tem as mudan�
 - bateria NCM com placas frias;
 - cabos CC de alta tensão;
 - Vistas cotadas do carro em `desenhos/` (gerar com `python3 ferramentas/vistas.py`).
-- Desenho técnico NMD-001 em `desenhos/NMD-001_conjunto_externo.pdf` (A3, 1:50, normas ABNT: NBR 10068, 10582, 8403, 10067, 8196, 10126 e 8402; gerar com `python3 ferramentas/desenho_abnt.py`). Arestas tiradas dos STL com remoção de linhas ocultas, em vetor.
+- Desenho técnico NMD-001 em `desenhos/NMD-001_conjunto_externo.pdf` (A3, 1:50, quatro vistas e perspectiva isométrica, normas ABNT: NBR 10068, 10582, 8403, 10067, 8196, 10126 e 8402; gerar com `python3 ferramentas/desenho_abnt.py`). Arestas tiradas dos STL com remoção de linhas ocultas, em vetor.
 - Cascadia iM-375 sobre o redutor SR-309 + diferencial Ford 9″ (12,7:1), banco de 48 V, 3 inversores Victron e rack de conversores debaixo da cama (Planilha Final – Elétrica).
 
 Todos os arquivos estão em metros, nas coordenadas da equipe no Fusion:
