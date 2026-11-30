@@ -1499,8 +1499,9 @@ for(const c of COMPONENTES){
   const mat = new THREE.MeshStandardMaterial({color:cor,roughness:0.75,metalness:0.05,emissive:0x000000,clippingPlanes:[clip]});
   const [s0,s1]=c.s,[x0,x1]=c.x,[h0,h1]=c.h;
   const g = new THREE.Group(); const parts=[];
-  if(BUILD[c.id]||BUILD[c.forma]){
-    parts.push(...(BUILD[c.id]||BUILD[c.forma])(c));
+  const constroi = BUILD[c.id] || (c.forma!=='degrau' && BUILD[c.forma]);   // 'degrau' é forma do degrau externo, não o BUILD do degrau interno
+  if(constroi){
+    parts.push(...constroi(c));
   } else if(c.forma==='malha'){
     if(c.id==='farolE') parts.push(...fazModulos(1));
     if(c.id==='farolD') parts.push(...fazModulos(-1));

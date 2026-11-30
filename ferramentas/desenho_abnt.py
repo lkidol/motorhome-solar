@@ -87,6 +87,19 @@ def malha(tris, tol=1e-4):
 MALHAS = {k: malha(v) for k, v in PECAS.items()}
 TRIS = np.concatenate(list(PECAS.values()))
 
+
+def estacionado():
+    """Troca as peças que mudam com o carro estacionado (gavetas solares abertas, trilhos e degrau estendido),
+    exportadas por `ABERTO=1 SAIDA=<pasta temporária> node ferramentas/exporta_stl.js`; da exportação
+    só se copiam para cad/stl_estacionado/ as gavetas, os trilhos (solar/solar) e o degrau externo."""
+    global TRIS
+    pasta = RAIZ / 'cad' / 'stl_estacionado'
+    for f in sorted(pasta.rglob('*.stl')):
+        k = str(f.relative_to(pasta))[:-4]
+        if k in PECAS:
+            PECAS[k] = V.le(f); MALHAS[k] = malha(PECAS[k])
+    TRIS = np.concatenate(list(PECAS.values()))
+
 # ---------------- vistas (1º diedro) ----------------
 # (u, v) no papel e profundidade d (maior = mais perto do observador); 'dir' aponta para o observador
 VISTAS = {
@@ -278,7 +291,7 @@ def mm(u, v, ox, oy, v_chao):            # ponto do modelo (m) → papel (mm)
 
 
 # ---------------- folha ----------------
-def margem_e_legenda(F):
+def margem_e_legenda(F, numero='NMD-001', subtitulo='VISTAS PRINCIPAIS E PERSPECTIVA · CONJUNTO EXTERNO'):
     ax = F.ax
     X0, Y0, X1, Y1 = 25, 7, 413, 290                    # quadro (NBR 10068, A3)
     F.ret(X0, Y0, X1, Y1, QUADRO)
@@ -321,7 +334,7 @@ def margem_e_legenda(F):
     val = lambda x, y, s, h=H_COTA, ha='left': F.texto(x, y + 1.8, s, h=h, ha=ha)
     # 1: desenhista, número do desenho, folha, formato
     rot(L0, r[1], 'DESENHISTA'); val(L0 + 2, r[0], 'Lucas Kido')
-    rot(c1, r[1], 'NÚMERO DO DESENHO'); val((c1 + c2) / 2, r[0], 'NMD-001', H_TXT, 'center')
+    rot(c1, r[1], 'NÚMERO DO DESENHO'); val((c1 + c2) / 2, r[0], numero, H_TXT, 'center')
     rot(c2, r[1], 'FOLHA'); val((c2 + c3) / 2, r[0], '1/1', ha='center')
     rot(c3, r[1], 'FORMATO'); val((c3 + L1) / 2, r[0], 'A3', ha='center')
     # 2: verificado/aprovado, escala, unidade, data
@@ -335,7 +348,7 @@ def margem_e_legenda(F):
     # 4: título e subtítulo
     rot(L0, r[4], 'TÍTULO')
     F.texto(L0 + 4, r[3] + 9.0, 'NÔMADE · MOTORHOME ELÉTRICO SOLAR', h=H_TIT)
-    F.texto(L0 + 4, r[3] + 3.0, 'VISTAS PRINCIPAIS E PERSPECTIVA · CONJUNTO EXTERNO', h=H_TXT)
+    F.texto(L0 + 4, r[3] + 3.0, subtitulo, h=H_TXT)
     # 5: disciplina e revisão
     rot(L0, r[5], 'DISCIPLINA'); val(L0 + 2, r[4] + 0.4, 'Projeto de Sistemas Térmicos e Fluídicos · 2026')
     rot(L1 - 26, r[5], 'REVISÃO'); val(L1 - 13, r[4] + 0.2, '0', H_TXT, 'center')
@@ -362,9 +375,9 @@ def diedro(F, x, y):
     F.eixo((x + 5 - r2 - 2, y), (x + 5 + r2 + 2, y)); F.eixo((x + 5, y - r2 - 2), (x + 5, y + r2 + 2))
 
 
-def notas(F, x, y):
+def notas(F, x, y, linhas=None):
     F.texto(x, y, 'NOTAS', h=H_TXT)
-    linhas = ['1. Cotas em milímetros; projeção no primeiro diedro',
+    linhas = linhas or ['1. Cotas em milímetros; projeção no primeiro diedro',
               '    (NBR 10067).',
               '2. Medidas tiradas do modelo 3D (cad/stl); linhas ocultas',
               '    omitidas.',
@@ -376,12 +389,12 @@ def notas(F, x, y):
         F.texto(x, y - 6 - i * 4.6, s, h=H_COTA)
 
 
-def dados(F, x, y):
-    lin = [('Comprimento total', '7094'), ('Comprimento da carroceria', '7000'), ('Largura da carroceria', '2294'),
+def dados(F, x, y, lin=None, w0=54, w1=24):
+    lin = lin or [('Comprimento total', '7094'), ('Comprimento da carroceria', '7000'), ('Largura da carroceria', '2294'),
            ('Altura total (com painel solar)', '2470'), ('Entre-eixos', '4000'), ('Bitola dianteira / traseira', '1700 / 1550'),
            ('Vão livre', '190'), ('Massa em ordem de marcha', '4389 kg'),
            ('Massa com 2 ocupantes e carga', '4798 kg'), ('PBT', '5200 kg')]
-    w0, w1, h = 54, 24, 5.0
+    h = 5.0
     F.texto(x, y, 'DADOS GERAIS', h=H_TXT)
     top = y - 2.5
     F.ret(x, top - h * len(lin), x + w0 + w1, top, 0.35)
@@ -488,9 +501,81 @@ def gerar():
     return F
 
 
+def gerar_estacionado():
+    """NMD-002: carro estacionado, com as gavetas solares abertas (lateral, frente, superior e perspectiva)."""
+    estacionado()
+    F = Folha()
+    margem_e_legenda(F, 'NMD-002', 'GAVETAS SOLARES ABERTAS · VEÍCULO ESTACIONADO')
+    gav = np.concatenate([PECAS['solar/gav0'], PECAS['solar/gav1']]).reshape(-1, 3)
+    GX1 = gav[:, 0].max(); GXI = PECAS['solar/gav0'].reshape(-1, 3)[:, 0].min()        # borda externa e interna da gaveta
+    GY0, GY1 = gav[:, 1].min(), gav[:, 1].max(); GZ0 = gav[:, 2].min()
+
+    y_solo, ox_p, ox_f, y_sup = 222.0, 156.5, 317.5, 149.0
+    desenha_vista(F, 'principal', ox_p, y_solo)
+    desenha_vista(F, 'frente', ox_f, y_solo)
+    desenha_vista(F, 'superior', ox_p, y_sup)
+    P = lambda u, v: mm(u, v, ox_p, y_solo, V.CHAO)
+    Fr = lambda u, v: mm(u, v, ox_f, y_solo, V.CHAO)
+    Su = lambda u, v: (ox_p + u * K, y_sup + v * K)
+
+    solo(F, P(V.Y0 - 0.5, 0)[0], P(V.Y1 + 0.5, 0)[0], y_solo)
+    solo(F, Fr(-GX1 - 0.4, 0)[0], Fr(GX1 + 0.4, 0)[0], y_solo)
+    zc = V.ZEIXO
+    for yc in (V.EIXO_D, V.EIXO_T):
+        F.eixo(P(yc, V.CHAO - 0.08), P(yc, zc + V.RAIO + 0.08)); F.eixo(P(yc - V.RAIO - 0.08, zc), P(yc + V.RAIO + 0.08, zc))
+        F.eixo(Su(yc, -GX1 - 0.1), Su(yc, GX1 + 0.1))
+    F.eixo(Fr(0, V.CHAO - 0.1), Fr(0, V.ZTOP + 0.1)); F.eixo(Su(V.Y0 - 0.15, 0), Su(V.Y1 + 0.15, 0))
+
+    # lateral: posição e comprimento das gavetas (em cadeia, acima do teto), comprimento e altura totais
+    ytop = P(0, V.ZTOP)[1] + 8
+    pf = extremo(['carcaca/carcaca'], 1, -1)                                    # ponta dianteira da carroceria
+    F.cota_lin(P(V.YC0, pf[2]), P(GY0, GZ0), ytop, f'{round((GY0 - V.YC0) * 1000)}')
+    F.cota_lin(P(GY0, GZ0), P(GY1, GZ0), ytop, f'{round((GY1 - GY0) * 1000)}')
+    F.cota_lin(P(V.Y0, V.CHAO), P(V.Y1, V.CHAO), y_solo - 8, f'{round((V.Y1 - V.Y0) * 1000)}')
+    yt_sol = extremo(list(PECAS), 2, +1)[1]
+    F.cota_lin(P(V.Y0, V.CHAO), P(yt_sol, V.ZTOP), P(V.Y0, 0)[0] - 8, f'{round((V.ZTOP - V.CHAO) * 1000)}', horiz=False)
+
+    # frente: largura com as gavetas abertas, largura de cada gaveta e altura das gavetas ao solo
+    yf = y_solo - 8
+    F.cota_lin(Fr(-GX1, GZ0), Fr(-GXI, GZ0), yf, f'{round((GX1 - GXI) * 1000)}')
+    F.cota_lin(Fr(-GXI, GZ0), Fr(GXI, GZ0), yf, f'{round(2 * GXI * 1000)}')
+    F.cota_lin(Fr(GXI, GZ0), Fr(GX1, GZ0), yf, f'{round((GX1 - GXI) * 1000)}')
+    F.cota_lin(Fr(-GX1, GZ0), Fr(GX1, GZ0), yf - 7, f'{round(2 * GX1 * 1000)}')
+    F.cota_lin(Fr(GX1, V.CHAO), Fr(GX1, GZ0), Fr(GX1, 0)[0] + 8, f'{round((GZ0 - V.CHAO) * 1000)}', horiz=False)
+
+    # superior: painel fixo e curso das gavetas (da borda da carroceria à borda externa da gaveta aberta)
+    F.cota_lin(Su(V.SF0, -V.XSF1), Su(V.SF1, -V.XSF1), Su(0, -GX1)[1] - 8, f'{round((V.SF1 - V.SF0) * 1000)}')
+    F.cota_lin(Su(V.SF1, -V.XSF1), Su(V.SF1, -V.XSF0), Su(V.Y1, 0)[0] + 8, f'{round((V.XSF1 - V.XSF0) * 1000)}', horiz=False)
+    curso = 1.40
+    F.cota_lin(Su(GY1, GX1 - curso), Su(GY1, GX1), Su(V.Y1, 0)[0] + 8, f'{round(curso * 1000)}', horiz=False)
+
+    h_iso, _ = desenha_iso(F, 332, 140, 150, 105)
+    F.texto(332, 140 - h_iso / 2 - 7, 'PERSPECTIVA ISOMÉTRICA', h=H_TXT, ha='center')
+
+    dados(F, 30, 84, [('Área do painel fixo (4,41 × 2,00 m)', '8,8 m²'), ('Área das gavetas (2 × 3,40 × 1,30 m)', '8,8 m²'),
+                      ('Área solar total, estacionado', '17,7 m²'), ('Painel fixo: 4 × Trina 510 W', '2,04 kWp'),
+                      ('Gavetas: 4 × Sungi 400 W', '1,60 kWp'), ('Potência solar total', '3,64 kWp'),
+                      ('Curso de cada gaveta', '1400'), ('Largura com as gavetas abertas', f'{round(2 * GX1 * 1000)}'),
+                      ('Altura das gavetas ao solo', f'{round((GZ0 - V.CHAO) * 1000)}')], w0=62, w1=22)
+    notas(F, 124, 84, ['1. Cotas em milímetros; projeção no primeiro',
+                       '    diedro (NBR 10067); linhas ocultas omitidas.',
+                       '2. Gavetas abertas só com o veículo parado: correm',
+                       '    1400 mm para cada lado em trilhos telescópicos.',
+                       '3. Degrau elétrico da porta de entrada estendido.',
+                       '4. O painel fixo gera também com o veículo rodando;',
+                       '    os 4 módulos das gavetas formam uma string e só',
+                       '    geram com as duas gavetas abertas.',
+                       '5. Conjunto fechado: desenho NMD-001.'])
+    return F
+
+
 if __name__ == '__main__':
     SAI.mkdir(parents=True, exist_ok=True)
     F = gerar()
     F.fig.savefig(SAI / 'NMD-001_conjunto_externo.pdf')
     F.fig.savefig(SAI / 'NMD-001_conjunto_externo.png', dpi=200)
+    plt.close(F.fig)
+    F = gerar_estacionado()
+    F.fig.savefig(SAI / 'NMD-002_gavetas_abertas.pdf')
+    F.fig.savefig(SAI / 'NMD-002_gavetas_abertas.png', dpi=200)
     print('ok')

@@ -8,12 +8,15 @@
 // Peças com planos de corte no 3D (ex.: banquetas recortadas rente à parede) saem já cortadas.
 const { chromium } = require('playwright');
 const fs = require('fs'), path = require('path');
-const RAIZ = path.resolve(__dirname, '..'), SAIDA = path.join(RAIZ, 'cad', 'stl');
+// ABERTO=1 exporta com as gavetas solares abertas e o degrau elétrico estendido (carro estacionado);
+// SAIDA=<pasta> troca a pasta de saída (padrão: cad/stl).
+const RAIZ = path.resolve(__dirname, '..'), SAIDA = process.env.SAIDA ? path.resolve(process.env.SAIDA) : path.join(RAIZ, 'cad', 'stl');
+const ABERTO = process.env.ABERTO === '1' ? 1 : 0;
 
 const NA_PAGINA = `(async()=>{
   await window.__MODELOS_PRONTOS; await window.__PROPS_PRONTOS;
   for(const a of Object.values(ABRE)){ a.alvo=a.t=0; a.apl(0); }          // portas, janela e toldo fechados
-  aberturaAlvo=abertura=0; setAbertura(0);                                  // gavetas solares recolhidas
+  aberturaAlvo=abertura=__ABERTO__; setAbertura(__ABERTO__);                // gavetas solares (0 = recolhidas)
   Object.keys(GRUPOS).forEach(k=>setLayer(k,true)); setOpacity(100); setCut(250);
   scene.updateMatrixWorld(true);
   const dono=new Map(); for(const [id,o] of Object.entries(compObj)) dono.set(o.g,id);
@@ -77,7 +80,7 @@ function stlBinario(nome, tri) {          // tri: Float32Array com 9 valores por
     r.fulfill({ response: res, body: t, headers: { 'content-type': 'text/html' } }); });
   await p.goto('http://localhost:8765/configurador.html', { waitUntil: 'load' });
   await p.waitForFunction(() => window.__ev && document.querySelector('#vp.pronto'), null, { timeout: 300000 });
-  const res = await p.evaluate(c => window.__ev(c), NA_PAGINA);
+  const res = await p.evaluate(c => window.__ev(c), NA_PAGINA.replace(/__ABERTO__/g, String(ABERTO)));
   await b.close();
   fs.rmSync(SAIDA, { recursive: true, force: true });
   let total = 0;
