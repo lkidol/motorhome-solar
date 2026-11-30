@@ -11,7 +11,7 @@ Normas seguidas:
 - NBR 8403: linha contínua larga (0,25 mm) para arestas e contornos visíveis; contínua estreita (0,13 mm) para
   cotas, linhas de chamada e solo; traço e ponto estreita para eixos e linhas de simetria. Linhas ocultas omitidas.
 - NBR 10067: 1º diedro, vista principal (lateral esquerda do veículo), vista de frente à direita, vista traseira
-  à esquerda e vista superior abaixo; perspectiva isométrica (sem escala) na faixa de baixo.
+  à esquerda e vista superior abaixo; perspectiva isométrica na faixa de baixo.
 - NBR 8196: escala 1:50.
 - NBR 10126: cotas em milímetros sem unidade, setas cheias, texto acima da linha de cota e legível de baixo ou
   da direita; linhas de chamada afastadas 1 mm do contorno e passando 2 mm da linha de cota.
@@ -484,7 +484,7 @@ def gerar():
     dados(F, 316, 172)
     # perspectiva isométrica na faixa de baixo, à esquerda da legenda
     h_iso, _ = desenha_iso(F, 132, 72, 190, 100)
-    F.texto(132, 72 - h_iso / 2 - 7, 'PERSPECTIVA ISOMÉTRICA (SEM ESCALA)', h=H_TXT, ha='center')
+    F.texto(132, 72 - h_iso / 2 - 7, 'PERSPECTIVA ISOMÉTRICA', h=H_TXT, ha='center')
     return F
 
 
