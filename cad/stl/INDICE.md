@@ -10,11 +10,11 @@ Gerado por `ferramentas/gera_cfd.py` a partir de `ferramentas/exporta_stl.js`. M
 | `aberturas/portaE.stl` | Portas e janela (fechadas): Porta do motorista | 912 | 1,063 a 1,103 | -1,741 a -0,952 | -0,886 a 0,886 |
 | `agua/ac.stl` | Água e térmico: Climatização: 2 × Dometic FreshWell 3000 + dutos | 3.672 | -0,410 a 0,410 | -3,180 a -2,548 | -1,060 a -0,370 |
 | `agua/agua.stl` | Água e térmico: Água limpa (~100 L) | 588 | -1,000 a -0,100 | 0,610 a 1,110 | -1,060 a -0,820 |
-| `agua/bombaAgua.stl` | Água e térmico: Bomba d'água 12 V (diafragma) | 588 | 0,800 a 0,950 | -0,700 a -0,500 | -0,710 a -0,590 |
+| `agua/bombaAgua.stl` | Água e térmico: Bomba d'água 12 V (diafragma) | 588 | 0,800 a 0,950 | -0,700 a -0,500 | -0,700 a -0,580 |
 | `agua/cinza.stl` | Água e térmico: Água cinza (~80 L) | 588 | 0,100 a 0,850 | 0,610 a 1,110 | -1,060 a -0,820 |
 | `agua/rad.stl` | Água e térmico: Radiador sob medida + 2 ventiladores SPAL VA18 de 16″ | 8.864 | -0,440 a 0,440 | -3,345 a -3,162 | -0,765 a -0,345 |
-| `cabine/bmot.stl` | Cabine: Banco do motorista (com cinto) | 55.600 | 0,299 a 0,801 | -1,520 a -0,840 | -0,800 a 0,182 |
-| `cabine/bpas.stl` | Cabine: Banco do passageiro (com cinto) | 55.600 | -0,801 a -0,299 | -1,520 a -0,840 | -0,800 a 0,182 |
+| `cabine/bmot.stl` | Cabine: Banco do motorista (com cinto) | 55.600 | 0,299 a 0,801 | -1,520 a -0,840 | -0,790 a 0,192 |
+| `cabine/bpas.stl` | Cabine: Banco do passageiro (com cinto) | 55.600 | -0,801 a -0,299 | -1,520 a -0,840 | -0,790 a 0,192 |
 | `cabine/cluster.stl` | Cabine: Quadro de instrumentos | 888 | 0,300 a 0,800 | -2,050 a -1,870 | -0,240 a -0,020 |
 | `cabine/console.stl` | Cabine: Console central (porta-copos, carregador, seletor) | 7.672 | -0,170 a 0,170 | -1,980 a -1,080 | -0,800 a -0,220 |
 | `cabine/painel.stl` | Cabine: Painel de instrumentos | 10.584 | -0,980 a 0,980 | -3,100 a -1,932 | -0,360 a -0,080 |
@@ -70,18 +70,18 @@ Gerado por `ferramentas/gera_cfd.py` a partir de `ferramentas/exporta_stl.js`. M
 | `interior/acab.stl` | Interior: Fechamentos, forros e soleiras | 14.112 | -1,070 a 1,070 | -2,880 a 1,700 | -1,070 a -0,320 |
 | `interior/arm_coz.stl` | Interior: Armário aéreo da cozinha | 3.196 | 0,652 a 1,000 | -0,760 a 0,240 | 0,507 a 0,970 |
 | `interior/arm_tras.stl` | Interior: Armários sobre o pé da cama (3 portas) | 11.758 | -0,800 a 0,800 | 3,092 a 3,430 | 0,400 a 0,848 |
-| `interior/bancoA.stl` | Interior: Banco fixo da sala (frente) | 19.924 | -1,035 a -0,450 | 0,195 a 0,750 | -0,800 a 0,310 |
-| `interior/bancoB.stl` | Interior: Banco fixo da sala (trás, sobre a caixa de roda) | 20.194 | -1,035 a -0,393 | 1,130 a 1,615 | -0,800 a 0,247 |
-| `interior/banho.stl` | Interior: Banheiro 0,9 × 0,9 m (vaso cassete + chuveiro elétrico) | 45.478 | 0,115 a 1,020 | 0,280 a 1,180 | -0,800 a 0,980 |
+| `interior/bancoA.stl` | Interior: Banco fixo da sala (frente) | 19.924 | -1,035 a -0,450 | 0,195 a 0,750 | -0,790 a 0,320 |
+| `interior/bancoB.stl` | Interior: Banco fixo da sala (trás, sobre a caixa de roda) | 20.291 | -1,035 a -0,393 | 1,130 a 1,615 | -0,790 a 0,257 |
+| `interior/banho.stl` | Interior: Banheiro 0,9 × 0,9 m (vaso cassete + chuveiro elétrico) | 45.478 | 0,115 a 1,020 | 0,280 a 1,180 | -0,790 a 0,990 |
 | `interior/cama.stl` | Interior: Cama transversal 1,4 × 1,9 m | 14.706 | -0,962 a 0,985 | 1,690 a 3,110 | -0,300 a 0,693 |
-| `interior/coz.stl` | Interior: Bancada da cozinha (pia + cooktop 2 bocas) | 23.236 | 0,437 a 1,038 | -0,773 a -0,247 | -0,800 a 0,411 |
+| `interior/coz.stl` | Interior: Bancada da cozinha (pia + cooktop 2 bocas) | 23.236 | 0,437 a 1,038 | -0,773 a -0,247 | -0,790 a 0,421 |
 | `interior/degrau.stl` | Interior: Degrau 2 / tampa do motor | 1.764 | -0,455 a 0,455 | 1,295 a 1,700 | -1,050 a -0,398 |
 | `interior/degrau1.stl` | Interior: Degrau 1 de acesso à cama | 1.764 | -0,410 a 0,110 | 1,112 a 1,300 | -1,055 a -0,600 |
 | `interior/estrado.stl` | Interior: Estrado da cama (garagem/técnico embaixo) | 2.352 | -0,955 a 0,955 | 1,700 a 3,120 | -0,972 a -0,300 |
-| `interior/gel.stl` | Interior: Geladeira 90 L (compressor 12 V) | 27.769 | 0,437 a 1,038 | -0,284 a 0,253 | -0,800 a 0,367 |
-| `interior/interior.stl` | Interior: Objetos decorativos e acabamentos sem peça própria | 14.208 | -0,994 a 0,995 | -1,512 a 3,358 | -0,795 a 1,062 |
-| `interior/mesa.stl` | Interior: Mesa da sala (sobre tablado de 15,5 cm) | 57.728 | -1,030 a -0,412 | 0,200 a 1,140 | -0,800 a 0,240 |
-| `interior/piso.stl` | Interior: Piso elevado (sobre bateria e tanques) | 2.352 | -1,040 a 1,040 | -1,950 a 1,300 | -1,060 a -0,794 |
+| `interior/gel.stl` | Interior: Geladeira 90 L (compressor 12 V) | 27.769 | 0,437 a 1,038 | -0,284 a 0,253 | -0,790 a 0,377 |
+| `interior/interior.stl` | Interior: Objetos decorativos e acabamentos sem peça própria | 14.208 | -0,994 a 0,995 | -1,512 a 3,358 | -0,785 a 1,062 |
+| `interior/mesa.stl` | Interior: Mesa da sala (sobre tablado de 15,5 cm) | 57.728 | -1,030 a -0,412 | 0,200 a 1,140 | -0,790 a 0,250 |
+| `interior/piso.stl` | Interior: Piso elevado (sobre bateria e tanques) | 2.352 | -1,040 a 1,040 | -1,950 a 1,300 | -1,060 a -0,784 |
 | `interior/roupa.stl` | Interior: Guarda-roupa sobre a caixa de roda (esq.) | 2.352 | 0,555 a 1,030 | 1,220 a 1,700 | -0,370 a 0,960 |
 | `mecanico/direcao.stl` | Mecânico: Caixa de direção + freios | 588 | -0,550 a 0,550 | -2,550 a -2,400 | -0,950 a -0,800 |
 | `mecanico/estepe.stl` | Mecânico: Estepe Ø0,78 m (ou kit de reparo) | 144 | -0,840 a -0,060 | 2,160 a 2,940 | -0,545 a -0,325 |

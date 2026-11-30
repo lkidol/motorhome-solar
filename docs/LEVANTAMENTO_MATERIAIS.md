@@ -17,13 +17,13 @@ Baseado no **Inventário de Massas — Motorhome Solar (v3)** (`4.469,7 kg` carr
 
 | Subárea | Itens | Massa (kg) | Faixa Estimada — Rota Custo-Benefício (R$) | % do Custo Médio | Principal Alavanca de Economia |
 | :--- | :---: | :---: | :---: | :---: | :--- |
-| **Mecânica** | 37 | 2.110,3 | R$ 76.700 – R$ 129.200 | 15,1% | Painel PRFV+PIR nacional, aço A572 nas longarinas, conjunto rodagem/suspensão de van doadora (Daily/Sprinter) |
-| **Elétrica** | 12 | 1.448,7 | **R$ 537.297** (cotação de 27/11/2026, revisada em 30/11) | 78,6% | Células LG E72B e DC/DC Epic são 57 % do valor e são estimativas; cotar as células com um distribuidor e o Epic com o fabricante |
+| **Mecânica** | 37 | 2.120,0 | R$ 77.150 – R$ 130.000 | 15,1% | Painel PRFV+PIR nacional, aço A572 nas longarinas, conjunto rodagem/suspensão de van doadora (Daily/Sprinter) |
+| **Elétrica** | 12 | 1.439,0 | **R$ 537.297** (cotação de 27/11/2026, revisada em 30/11) | 78,5% | Células LG E72B e DC/DC Epic são 57 % do valor e são estimativas; cotar as células com um distribuidor e o Epic com o fabricante |
 | **Térmica** | 12 | 152,0 | R$ 4.500 – R$ 7.600 | 0,9% | Split Inverter 9.000 BTU residencial (via inversor) em vez de AC 12V dedicado; radiador automotivo |
 | **Hidráulica** | 3 | 26,0 | R$ 1.700 – R$ 2.700 | 0,3% | Tanques PEAD rotomoldados de prateleira + PEX nacional |
 | **Interiores** | 25 | 544,0 | R$ 17.950 – R$ 37.950 | 4,1% | Compensado Naval de Paricá (no lugar do choupo), frigobar 220V, Porta Potti, bancos de van usados + base giratória |
 | **Acessórios externos** | 5 | 62,5 | R$ 3.850 – R$ 10.850 | 1,1% | Toldo nacional/saco, degrau manual/nacional, iluminação LED comercial universal |
-| **Total Construtivo** | **94** | **4.343,5** | **R$ 642.000 – R$ 725.600** | **100%** | — |
+| **Total Construtivo** | **94** | **4.343,5** | **R$ 642.450 – R$ 726.400** | **100%** | — |
 | *Carga útil (operacional)* | *11* | *503,5* | *Fora da BOM construtiva* | — | *Ocupantes, água, bagagem, roupas, camping* |
 
 > [!IMPORTANT]
@@ -52,7 +52,7 @@ Vários materiais especificados na planilha seguem catálogos europeus (caros ou
 
 ## 3. Levantamento Detalhado Item a Item (85 Itens Construtivos)
 
-### 3.1 Mecânica (37 itens — 2.049,9 kg)
+### 3.1 Mecânica (37 itens — 2.120,0 kg)
 
 #### A. Casca, Estrutura da Carroceria, Portas e Vidros
 
@@ -81,7 +81,7 @@ Vários materiais especificados na planilha seguem catálogos europeus (caros ou
 | 16 | Travessas do chassi (8) | 8 × 1,9 m / 46,6 kg | Al 6061-T6 tubo 100×50×4 mm | Tubo retangular 100×50×3 mm em aço A572/A36 (ou Al 6063-T6 100×50×3–4 mm) — 3 barras de 6 m | Distribuidores de aço/alumínio | 1.400 – 2.800 |
 | 17 | Subchassi dianteiro | 1 / 60,0 kg | Aço S355 soldado (torres, direção) | Chapa e tubo **Aço ASTM A572 Gr.50** (ou A36) cortado a laser/plasma + suportes aproveitados de van doadora | Corte laser / serralheria estrutural + desmanche legalizado | 2.500 – 4.500 |
 | 18 | Subchassi traseiro | 1 / 55,0 kg | Aço S355 soldado (motor, suspensão) | Chapa e tubo **Aço ASTM A572 Gr.50** cortado e soldado (com coxins automotivos padrão caminhão leve) | Idem acima | 2.200 – 4.000 |
-| 19 | Berço e chapa de proteção da bateria | 1 / 47,0 kg | Al 5083 5 mm + quadro 6061 | Chapa **Al 5052-H32 4–5 mm** (1,6×1,4 m) + quadro em cantoneira/tubo aço A36 ou Al 6063 | Distribuidores de metais não ferrosos | 1.800 – 3.200 |
+| 19 | Berço e chapa de proteção da bateria | 1 / 56,7 kg | Al 5083 5 mm + quadro 6061 (2,0 × 1,4 m, sob o conjunto montado da bateria) | Chapa **Al 5052-H32 4–5 mm** (2,0×1,4 m) + quadro em cantoneira/tubo aço A36 ou Al 6063 | Distribuidores de metais não ferrosos | 2.250 – 4.000 |
 | 20 | Barra de impacto dianteira e suportes | 1 / 10,0 kg | Aço / Al | Perfil U / tubo aço A36 4,75 mm + suportes fusíveis (crash-box dobrado) | Distribuidor de aço / serralheria | 400 – 800 |
 | 21 | Barra traseira, engate e suportes | 1 / 15,0 kg | Aço / Al | Para-choque traseiro tubular homologado (padrão VUC/van) + engate reboque reforçado aço A36 | Autopeças pesadas / implementadoras | 700 – 1.400 |
 | 22 | Piso elevado estrutural | 1 (~6,1 m²) / 42,5 kg | Painel colmeia Al 20 mm + apoios | **2 chapas Compensado Naval Paricá 18 mm** + grade de apoio em tubo Al 6063 30×30 mm | Leo Madeiras / Gasômetro + distribuidor Al | 1.000 – 1.800 |
@@ -111,11 +111,11 @@ Vários materiais especificados na planilha seguem catálogos europeus (caros ou
 | 36 | Suporte do painel solar fixo | 1 / 17,6 kg | Perfis de Al (8,8 m², 8 cm acima do teto) | Perfis extrudados padrão fotovoltaico (40×40 mm) + grampos *end/mid clamp* + suportes L em inox | Distribuidoras solares (Aldo, Ecori, Minha Casa Solar, ML) | 700 – 1.300 |
 | 37 | Quadros das gavetas solares + trilhos e atuadores | 1 / 56,5 kg | Al + 30 kg de trilhos e atuadores (curso 1,40 m) | Quadro em tubo Al 6063 25×25×2 mm + 4 corrediças telescópicas industriais carga pesada (1,4 m, 150–220 kg) + 2 atuadores lineares 12V. *Obs.: acionamento manual com trava cai para R$ 1.800–2.800* | Mercado Livre, lojas de ferragens industriais, AliExpress/Alibaba | 3.200 – 6.000 |
 
-**Subtotal Mecânica (37 itens):** **R$ 76.700 – R$ 129.200**
+**Subtotal Mecânica (37 itens):** **R$ 77.150 – R$ 130.000**
 
 ---
 
-### 3.2 Elétrica (12 itens no inventário — 1.448,7 kg)
+### 3.2 Elétrica (12 itens no inventário — 1.439,0 kg)
 
 > [!NOTE]
 > **Recotada em 29/11/2026 com a Planilha Final – Elétrica e revisada pela equipe em 30/11/2026** (aba Cotação Materiais Elétricos, preços consultados em 27/11/2026). A mesma tabela, com as fórmulas, está na aba **Custos elétricos** de `plan/Inventario_de_Massas_Motorhome_Solar.xlsx`. Câmbio PTAX de venda de 27/11/2026 (US$ 5,543 · € 6,0646 · £ 7,2647 · NOK 0,5652 · AUD 3,6822). Importação formal: II pela TEC, IPI, PIS + COFINS, ICMS de 18 % por dentro e 3 % de despesas aduaneiras; remessa simplificada (até US$ 3.000): II de 60 % e ICMS de 17 %. Método 1 = mercado brasileiro; 2 = importação com frete e impostos; 3 = equipamento equivalente com ajuste %. (E) = estimativa.

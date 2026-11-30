@@ -508,7 +508,7 @@ body.dentro .doca,body.dentro .cenas-vitrine{display:none}
           <div><dt>Banheiro 0,9 × 0,9 m</dt><dd><button class="ver" data-ver="banho">Ver no modelo</button></dd></div>
           <div><dt>Sala com mesa</dt><dd><button class="ver" data-ver="mesa">Ver no modelo</button></dd></div>
           <div><dt>Cama 1,4 × 1,9 m</dt><dd><button class="ver" data-ver="cama">Ver no modelo</button></dd></div>
-          <div><dt>Pé-direito na sala</dt><dd>1,87 m</dd></div>
+          <div><dt>Pé-direito na sala</dt><dd>1,86 m</dd></div>
         </dl>
       </section>
 
@@ -622,7 +622,7 @@ body.dentro .doca,body.dentro .cenas-vitrine{display:none}
         <div class="row" style="margin-top:10px"><button id="copy">Copiar tabela</button><span id="copy-o"></span></div>
         <h3>A conferir no CAD</h3>
         <ol class="todo">
-          <li>A porta de entrada (lado direito, 2,70–3,70 m) tem soleira a 0,26 m, quase no nível do piso elevado (0,30 m): um degrau de 4 cm.</li>
+          <li>A porta de entrada (lado direito, 2,70–3,70 m) tem soleira a 0,26 m, quase no nível do piso elevado (0,31 m): um degrau de 5 cm.</li>
           <li>As portas da frente têm soleira a 0,21 m e topo a 1,99 m. Acima do piso da cabine o vão livre fica em 1,69 m.</li>
           <li>O motor assenta no fundo, que sobe a partir de 4,75 m. Ele fica ~0,2 m acima do centro das rodas traseiras, então os semieixos trabalham inclinados.</li>
           <li>O banco de trás da sala fica sobre a caixa de roda (topo a 0,72 m); o tablado de 15,5 cm deixa os dois bancos com assento a 0,42 m.</li>
@@ -696,7 +696,7 @@ const COMPONENTES = [
   {"id": "ccs", "grupo": "eletrico", "nome": "Tomada de carga CCS2 (80 kW em CC)", "s": [6.0, 6.18], "x": [0.92, 0.99], "h": [0.95, 1.1], "nota": "Inlet CCS2 de 200 A no lado esquerdo, atrás de uma tampinha. A recarga em CC vai direto para a bateria, comandada pelo Foccci (DIN 70121) e pelos dois contatores de recarga; acima de 35 °C de ambiente o BMS reduz a potência. A cotação não inclui carregador de bordo, então não há recarga em CA. Cotação: R$ 2,7 mil."},
   {"id": "agua", "grupo": "agua", "nome": "Água limpa (~100 L)", "s": [4.11, 4.61], "x": [-1.0, -0.1], "h": [0.04, 0.28], "nota": "0,50 × 0,90 × 0,24 m. No piso duplo, à frente do eixo traseiro e dentro do isolamento."},
   {"id": "cinza", "grupo": "agua", "nome": "Água cinza (~80 L)", "s": [4.11, 4.61], "x": [0.1, 0.85], "h": [0.04, 0.28], "nota": "0,50 × 0,75 × 0,24 m, ao lado da água limpa."},
-  {"id": "bombaAgua", "grupo": "agua", "nome": "Bomba d'água 12 V (diafragma)", "s": [2.8, 3.0], "x": [0.8, 0.95], "h": [0.39, 0.51], "nota": "Dentro do gabinete da cozinha: puxa a água limpa e alimenta a pia e o chuveiro elétrico de 5 kW (230 V, ≈ 0,33 h/dia, Planilha Final – Elétrica). Sem boiler: o de 10 L saiu do projeto."},
+  {"id": "bombaAgua", "grupo": "agua", "nome": "Bomba d'água 12 V (diafragma)", "s": [2.8, 3.0], "x": [0.8, 0.95], "h": [0.4, 0.52], "nota": "Dentro do gabinete da cozinha: puxa a água limpa e alimenta a pia e o chuveiro elétrico de 5 kW (230 V, ≈ 0,33 h/dia, Planilha Final – Elétrica). Sem boiler: o de 10 L saiu do projeto."},
   {"id": "rad", "grupo": "agua", "nome": "Radiador sob medida + 2 ventiladores SPAL VA18 de 16″", "s": [0.15, 0.34], "x": [-0.44, 0.44], "h": [0.33, 0.755], "nota": "Módulo de 880 × 175 × 420 mm projetado para o motorhome (item 35): núcleo de alumínio brasado 800 × 400 × 66 mm, fluxo cruzado em 4 passes, rejeita os 10,9 kW de perdas do iM-375 na potência máxima, com o fluido a 40,0 °C na entrada do iM-375 e ar a 25 °C. Ventiladores aspirantes, 5.470 m³/h juntos. Um só circuito resfria o iM-375 (motor e inversor) e a bateria (sem chiller): bomba Pierburg CWA 150 (200 W), bomba da bateria Rheinmetall CWP 50 (54 W), válvula de 3 vias, reservatório de 1 L, 16 m de mangueira e 19,8 L de etilenoglicol 50 %."},
   {"id": "ac", "grupo": "agua", "nome": "Climatização: 2 × Dometic FreshWell 3000 + dutos", "s": [0.32, 0.948], "x": [-0.41, 0.41], "h": [0.04, 0.73], "nota": "No lugar da antiga caixa do ar-condicionado, sob o painel. Cada unidade: 628 × 400 × 286 mm, 21 kg, 990 W em 230 V, 2,7 kW de frio e 3,0 kW de calor (COP 2,73). Os dutos de insuflamento sobem até o painel; o condensador troca ar pelo fundo (2 grelhas) e o condensado sai por um dreno no fundo. Com as películas 3M, a carga de frio cai de 4,5 para 3,5 kW. Com o cooktop ligado junto, a demanda chega a 4,3 kW, dentro dos 12 kW contínuos dos 3 inversores Phoenix."},
   {"id": "motor", "grupo": "mecanico", "nome": "Cascadia iM-375: motor e inversor integrados", "s": [4.85, 5.25], "x": [-0.21, 0.21], "h": [0.36, 0.665], "nota": "Módulo iM-375 (motor SS-250-115 + inversor CM350DZ): 400 kW e 580 N·m de pico por 30 s, 175 kW e 300 N·m contínuos, 12.000 rpm, 200 a 850 V CC, 95 % de eficiência, 73 kg. Com os 400 A da bateria o pico fica em 210 kW no eixo. Como o inversor vem no módulo, não há cabos de fase expostos: do pack chegam só os dois cabos CC. Refrigerado a líquido no circuito do radiador; o óleo ATF interno (≈ 1,8 L) circula por uma bomba auxiliar Stackpole de 120 W. Perdas de 10,9 kW na potência máxima (6,5 kW no motor e 4,4 kW no inversor). As medidas são um volume reservado (a Cascadia não publica o desenho). Cotação: R$ 111,8 mil (US$ 12.500 com frete e impostos de importação)."},
@@ -706,7 +706,7 @@ const COMPONENTES = [
   {"id": "estepe", "grupo": "mecanico", "nome": "Estepe Ø0,78 m (ou kit de reparo)", "s": [5.66, 6.44], "x": [-0.84, -0.06], "h": [0.555, 0.775], "forma": "roda", "nota": "Deitado debaixo da cama, lado direito. Se trocar por kit de reparo, a baía técnica cresce."},
   {"id": "portaE", "grupo": "aberturas", "nome": "Porta do motorista", "s": [1.755, 2.55], "x": [1.063, 1.093], "h": [0.21, 1.99], "forma": "porta", "furo": "frenteE", "nota": "Lado esquerdo do carro. Ocupa o vão do STL com o mesmo contorno; vidro na metade de cima."},
   {"id": "portaD", "grupo": "aberturas", "nome": "Porta do passageiro", "s": [1.755, 2.55], "x": [-1.093, -1.063], "h": [0.21, 1.99], "forma": "porta", "furo": "frenteD", "nota": "Lado direito do carro. Ocupa o vão do STL com o mesmo contorno; vidro na metade de cima."},
-  {"id": "portaCasa", "grupo": "aberturas", "nome": "Porta de entrada do motorhome", "s": [2.705, 3.7], "x": [-1.085, -1.055], "h": [0.26, 2.04], "forma": "porta", "furo": "casa", "vidroH": 1.4, "pelicula": "CR30", "dobradica": "tras", "nota": "Lado direito, logo atrás da porta do passageiro. Soleira a 0,26 m, quase no nível do piso (0,30 m). Abre de frente para a cozinha."},
+  {"id": "portaCasa", "grupo": "aberturas", "nome": "Porta de entrada do motorhome", "s": [2.705, 3.7], "x": [-1.085, -1.055], "h": [0.26, 2.04], "forma": "porta", "furo": "casa", "vidroH": 1.4, "pelicula": "CR30", "dobradica": "tras", "nota": "Lado direito, logo atrás da porta do passageiro. Soleira a 0,26 m, quase no nível do piso (0,31 m). Abre de frente para a cozinha."},
   {"id": "janela", "grupo": "aberturas", "nome": "Janela da sala (2 folhas)", "s": [3.805, 4.8], "x": [-1.075, -1.045], "h": [0.91, 1.89], "forma": "janela", "furo": "janela", "pelicula": "CR30", "nota": "Lado direito, sobre a mesa da sala. Duas folhas separadas por um montante de 4,5 cm, como no STL."},
   {"id": "farolE", "grupo": "detalhes", "nome": "Farol esquerdo (LED: baixo, alto e seta)", "s": [0.03, 0.3], "x": [0.52, 1.0], "h": [0.78, 1.01], "forma": "malha", "nota": "Fecha o vão do farol que já existe no STL. Lente 6 mm recuada da superfície, dois projetores e seta âmbar em diagonal. Centro a ≈ 1,08 m do solo."},
   {"id": "farolD", "grupo": "detalhes", "nome": "Farol direito (LED: baixo, alto e seta)", "s": [0.03, 0.3], "x": [-1.0, -0.52], "h": [0.78, 1.01], "forma": "malha", "nota": "Fecha o vão do farol que já existe no STL. Lente 6 mm recuada da superfície, dois projetores e seta âmbar em diagonal."},
@@ -753,7 +753,7 @@ const COMPONENTES = [
   {"id": "bmot", "grupo": "cabine", "nome": "Banco do motorista (com cinto)", "s": [2.04, 2.64], "x": [0.28, 0.82], "h": [0.3, 1.62], "forma": "banco_cab", "nota": "Lado esquerdo, ao lado da porta. Gira 180° para a sala."},
   {"id": "bpas", "grupo": "cabine", "nome": "Banco do passageiro (com cinto)", "s": [2.04, 2.64], "x": [-0.82, -0.28], "h": [0.3, 1.62], "forma": "banco_cab", "nota": "Lado direito, ao lado da porta. Gira 180° para a sala."},
   {"id": "console", "grupo": "cabine", "nome": "Console central (porta-copos, carregador, seletor)", "s": [1.52, 2.42], "x": [-0.17, 0.17], "h": [0.3, 0.88], "nota": "Liga o painel ao chão entre os bancos. Apoio de braço estofado atrás, porta-copos e carregador sem fio na frente."},
-  {"id": "piso", "grupo": "interior", "nome": "Piso elevado (sobre bateria e tanques)", "s": [1.74, 4.665], "x": [-1.04, 1.04], "h": [0.29, 0.3], "forma": "placa", "nota": "Topo a 0,30 m do fundo. Pé-direito na sala ≈ 1,87 m."},
+  {"id": "piso", "grupo": "interior", "nome": "Piso elevado (sobre bateria e tanques)", "s": [1.74, 4.665], "x": [-1.04, 1.04], "h": [0.29, 0.31], "forma": "placa", "nota": "Painel colmeia de alumínio de 20 mm apoiado na tampa da bateria: topo a 0,31 m do fundo (30 mm de fundo + 260 mm de bateria + 20 mm de painel). Pé-direito na sala ≈ 1,86 m."},
   {"id": "coz", "grupo": "interior", "nome": "Bancada da cozinha (pia + cooktop 2 bocas)", "s": [2.74, 3.24], "x": [0.45, 1.03], "h": [0.3, 1.2], "nota": "Lado esquerdo, de frente para a porta de entrada. Bancada a 0,90 m do piso."},
   {"id": "gel", "grupo": "interior", "nome": "Geladeira 90 L (compressor 12 V)", "s": [3.24, 3.74], "x": [0.45, 1.03], "h": [0.3, 1.2], "nota": "Embaixo da bancada, no fim da cozinha."},
   {"id": "arm_coz", "grupo": "interior", "nome": "Armário aéreo da cozinha", "s": [2.74, 3.74], "x": [0.68, 1.0], "h": [1.62, 2.07]},
@@ -762,7 +762,7 @@ const COMPONENTES = [
   {"id": "mesa", "grupo": "interior", "nome": "Mesa da sala (sobre tablado de 15,5 cm)", "s": [4.16, 4.62], "x": [-1.0, -0.42], "h": [0.3, 1.165], "forma": "mesa", "nota": "Bem embaixo da janela. A sala fica num tablado de 15,5 cm para os dois bancos ficarem na mesma altura (o de trás não desce por causa da caixa de roda). Tampo a 0,71 m do tablado, 29 cm acima dos assentos."},
   {"id": "bancoB", "grupo": "interior", "nome": "Banco fixo da sala (trás, sobre a caixa de roda)", "s": [4.64, 5.1], "x": [-1.03, -0.45], "h": [0.3, 1.3], "forma": "partes", "partes": [[[4.64, 4.665], [-1.03, -0.45], [0.3, 0.73]], [[4.665, 5.1], [-0.565, -0.45], [0.3, 0.73]], [[4.64, 5.1], [-1.03, -0.45], [0.73, 0.86]], [[4.98, 5.1], [-1.03, -0.45], [0.86, 1.3]]], "nota": "A mesma banqueta, sem a base, assentada num tampo fino logo acima da caixa de roda (0,745 m). Assento a 0,42 m do tablado, igual ao da frente."},
   {"id": "roupa", "grupo": "interior", "nome": "Guarda-roupa sobre a caixa de roda (esq.)", "s": [4.72, 5.2], "x": [0.585, 1.03], "h": [0.73, 2.06], "nota": "Apoiado no topo da caixa de roda traseira (0,72 m), até 2,06 m."},
-  {"id": "degrau1", "grupo": "interior", "nome": "Degrau 1 de acesso à cama", "s": [4.62, 4.8], "x": [-0.4, 0.1], "h": [0.045, 0.5], "nota": "Do piso da sala (0,30 m) para 0,50 m."},
+  {"id": "degrau1", "grupo": "interior", "nome": "Degrau 1 de acesso à cama", "s": [4.62, 4.8], "x": [-0.4, 0.1], "h": [0.045, 0.5], "nota": "Do piso da sala (0,31 m) para 0,50 m."},
   {"id": "degrau", "grupo": "interior", "nome": "Degrau 2 / tampa do motor", "s": [4.8, 5.2], "x": [-0.45, 0.45], "h": [0.05, 0.7], "forma": "partes", "partes": [[[4.8, 4.82], [-0.45, 0.45], [0.05, 0.68]], [[4.8, 5.2], [-0.45, 0.45], [0.68, 0.7]]], "nota": "Tampa a 0,70 m sobre o motor; de lá se sobe para o estrado da cama (0,80 m)."},
   {"id": "estrado", "grupo": "interior", "nome": "Estrado da cama (garagem/técnico embaixo)", "s": [5.2, 6.62], "x": [-0.955, 0.955], "h": [0.78, 0.8], "forma": "placa"},
   {"id": "acab", "grupo": "interior", "nome": "Fechamentos, forros e soleiras", "s": [0.62, 5.2], "x": [-1.07, 1.07], "h": [0.0, 0.76], "nota": "Escondem o vão sob o piso nas portas, as caixas de roda e o vão dos pés. Soleiras de alumínio nas três portas."},
@@ -1170,9 +1170,9 @@ BUILD.banco_cab=c=>{
   const piv=pivo(o,(s0+s1)/2,(x0+x1)/2,0); bancosPiv.push(piv); return [piv];
 };
 BUILD.piso=c=>{ const L=c.s[1]-c.s[0], Wd=c.x[1]-c.x[0]; const pm=MI.piso(L,Wd);
-  return [ rb(c.s[0],c.s[1],c.x[0],c.x[1],0.29,0.30,pm,0.004),   // 10 mm sobre a tampa da bateria (h = 0,29)
-           rb(4.66,4.80,-0.56,0.56,0.285,0.30,MI.piso(0.14,1.12),0.004), rb(1.55,1.74,-0.56,0.56,0.04,0.05,MI.preto(),0.01),
-           rb(3.30,4.45,-0.36,0.36,0.30,0.306,new THREE.MeshStandardMaterial({color:'#8b6e57',...pbr('tecido',[3,2],false),normalScale:NS(1.5),roughness:1,clippingPlanes:[clip]}),0.003) ]; };
+  return [ rb(c.s[0],c.s[1],c.x[0],c.x[1],0.29,0.31,pm,0.004),   // painel de 20 mm sobre a tampa da bateria (h = 0,29); topo a 0,31 m
+           rb(4.66,4.80,-0.56,0.56,0.29,0.31,MI.piso(0.14,1.12),0.004), rb(1.55,1.74,-0.56,0.56,0.04,0.05,MI.preto(),0.01),
+           rb(3.30,4.45,-0.36,0.36,0.31,0.316,new THREE.MeshStandardMaterial({color:'#8b6e57',...pbr('tecido',[3,2],false),normalScale:NS(1.5),roughness:1,clippingPlanes:[clip]}),0.003) ]; };
 function armario(s0,s1,x0,x1,h0,h1,{portas=1,frenteX=null,frenteS=null,rodape=false,puxa='baixo'}={}){
   const cr=MI.creme(), fr=MI.frente(), mad=MI.carvalho(), o=[];
   o.push(rb(s0,s1,x0,x1,h0+(rodape?0.08:0),h1,cr,0.02));
@@ -1283,14 +1283,14 @@ BUILD.acab=c=>{ const m=MI.macio(), cr=MI.creme(), al=MI.alu(), o=[];
   for(const r of [1,-1]){
     o.push(rb(0.62,1.725,r*0.535,r*0.56,0.03,0.76,m,0.008), rb(0.62,1.725,r*0.535,r*1.07,0.712,0.76,m,0.012));
     o.push(rb(1.725,1.76,r*0.535,r*1.05,0.03,0.76,m,0.008));
-    o.push(rb(1.76,2.62,r*1.0,r*1.056,0.035,0.29,m,0.006));
-    o.push(rb(1.78,2.54,r*0.975,r*1.05,0.285,0.302,al,0.005));
+    o.push(rb(1.76,2.62,r*1.0,r*1.056,0.035,0.30,m,0.006));
+    o.push(rb(1.78,2.54,r*0.975,r*1.05,0.295,0.312,al,0.005));
   }
   o.push(rb(1.40,1.47,-0.535,0.535,0.04,0.76,m,0.02));
-  o.push(rb(1.725,1.76,-0.535,0.535,0.03,0.30,m,0.008));
-  o.push(rb(2.715,3.69,-1.047,-1.0,0.035,0.29,cr,0.006), rb(2.72,3.685,-1.047,-0.97,0.285,0.302,al,0.005));
-  o.push(/* lateral do degrau: o fundo sobe a partir de 4,75 m */ rb(4.66,4.8,0.45,0.47,0.042,0.735,cr,0.006), rb(4.8,5.0,0.45,0.47,0.075,0.735,cr,0.006), rb(5.0,5.2,0.45,0.47,0.117,0.735,cr,0.006), rb(4.648,4.666,0.47,0.99,0.04,0.30,cr,0.006), rb(4.68,5.20,0.47,1.015,0.708,0.735,cr,0.008));
-  o.push(rb(4.66,4.8,-0.47,-0.45,0.042,0.78,cr,0.006), rb(4.8,5.0,-0.47,-0.45,0.075,0.78,cr,0.006), rb(5.0,5.2,-0.47,-0.45,0.117,0.78,cr,0.006), rb(4.648,4.666,-0.99,-0.47,0.04,0.30,cr,0.006), rb(5.10,5.20,-1.03,-0.47,0.708,0.745,cr,0.008));
+  o.push(rb(1.725,1.76,-0.535,0.535,0.03,0.31,m,0.008));
+  o.push(rb(2.715,3.69,-1.047,-1.0,0.035,0.30,cr,0.006), rb(2.72,3.685,-1.047,-0.97,0.295,0.312,al,0.005));
+  o.push(/* lateral do degrau: o fundo sobe a partir de 4,75 m */ rb(4.66,4.8,0.45,0.47,0.042,0.735,cr,0.006), rb(4.8,5.0,0.45,0.47,0.075,0.735,cr,0.006), rb(5.0,5.2,0.45,0.47,0.117,0.735,cr,0.006), rb(4.648,4.666,0.47,0.99,0.04,0.31,cr,0.006), rb(4.68,5.20,0.47,1.015,0.708,0.735,cr,0.008));
+  o.push(rb(4.66,4.8,-0.47,-0.45,0.042,0.78,cr,0.006), rb(4.8,5.0,-0.47,-0.45,0.075,0.78,cr,0.006), rb(5.0,5.2,-0.47,-0.45,0.117,0.78,cr,0.006), rb(4.648,4.666,-0.99,-0.47,0.04,0.31,cr,0.006), rb(5.10,5.20,-1.03,-0.47,0.708,0.745,cr,0.008));
   return o; };
 BUILD.arm_tras=c=>armario(6.62,6.93,-0.80,0.80,1.50,1.86,{portas:3,frenteS:6.62});
 /* =================== TÉRMICA (itens 11, 30 a 35) =================== */
@@ -1485,6 +1485,9 @@ function fazJanela(c){
   }
   return g;
 }
+/* o piso elevado subiu 10 mm (topo a 0,31 m, painel de 20 mm sobre a bateria): bancos, cozinha, banheiro e sala sobem junto,
+   com os objetos decorativos e os pivôs dos bancos giratórios, que são filhos do grupo da peça */
+const SOBE_PISO=0.01, NO_PISO=new Set(['bmot','bpas','coz','gel','banho','bancoA','mesa','bancoB']);   // o console fica preso ao painel
 for(const c of COMPONENTES){
   const cor = c.cor || CORES[c.id] || GRUPOS[c.grupo].cor;
   const mat = new THREE.MeshStandardMaterial({color:cor,roughness:0.75,metalness:0.05,emissive:0x000000,clippingPlanes:[clip]});
@@ -1541,12 +1544,13 @@ for(const c of COMPONENTES){
   } else {
     parts.push(boxAt(s0,s1,x0,x1,h0,h1,mat));
   }
+  if(NO_PISO.has(c.id)){ g.position.y+=SOBE_PISO; c.h=[h0+SOBE_PISO,h1+SOBE_PISO]; }
   const edges=[];
   for(const p of parts){ p.userData.comp=c; g.add(p); pickables.push(p); if(!['volante','janela','limp','malha'].includes(c.forma)&&false) edges.push(addEdges(p)); }
   layers[c.grupo].add(g);
   const meshes=[]; g.traverse(o=>{ if(o.isMesh&&!parts.includes(o)){ o.userData.comp=c; pickables.push(o); } if(o.isMesh) meshes.push(o); });
   const mats=[...new Set(meshes.flatMap(p=>Array.isArray(p.material)?p.material:[p.material]))].filter(m=>m&&m!==vidroMat&&m!==vidroMat30&&m!==fitaMat);
-  compObj[c.id]={c,g,mat,mats,edges,center:W((s0+s1)/2,(x0+x1)/2,(h0+h1)/2)};
+  compObj[c.id]={c,g,mat,mats,edges,center:W((s0+s1)/2,(x0+x1)/2,(c.h[0]+c.h[1])/2)};
   for(const pm of MODELOS_PEND) if(!pm.comp) pm.comp=c.id;
 }
 /* posiciona o modelo: gira, mede, escala e centraliza na caixa do slot (fundo apoiado em h0) */
@@ -1981,7 +1985,7 @@ const luzTras=new THREE.PointLight(0xff2030,0,3.2,2); luzTras.position.copy(W(7.
 /* ---- luzes internas: plafons no forro + luz pontual ---- */
 const INTERNAS=[ {s:2.45,x:0.78}, {s:3.95,x:0.70}, {s:5.65,x:0.70}, {s:2.45,x:-0.78}, {s:3.95,x:-0.80}, {s:5.65,x:-0.70}, {s:4.22,x:0.56,h:1.95} ];
 const fitaLoop=fita(FITA_LOOP,true,0.0075); layers.interior.add(fitaLoop);
-const rodape=[ fita([[2.76,0.505,0.315],[3.72,0.505,0.315]],false,0.005), fita([[3.78,-0.465,0.315],[4.12,-0.465,0.315]],false,0.005), fita([[4.70,-0.438,0.31],[5.08,-0.438,0.31]],false,0.005) ];
+const rodape=[ fita([[2.76,0.505,0.325],[3.72,0.505,0.325]],false,0.005), fita([[3.78,-0.465,0.325],[4.12,-0.465,0.325]],false,0.005), fita([[4.70,-0.438,0.32],[5.08,-0.438,0.32]],false,0.005) ];
 rodape.forEach(m=>layers.interior.add(m));
 const luzesInt=INTERNAS.map(p=>{ const h=p.h ?? (roofH(p.s)-0.22);
   const l=new THREE.PointLight(0xffd6a0,0,p.h?1.6:2.6,2); l.position.copy(W(p.s,p.x,h)); scene.add(l); return l; });
@@ -2013,7 +2017,7 @@ if(compObj.toldo){ for(const o of [lona,barra]){ o.userData.comp=compObj.toldo.c
 /* ---- objetos reais do interior (modelos fotogramétricos Poly Haven, CC0) ---- */
 const PROPS=[
   // [modelo, nó (ou null = todos), s, x, h (apoio), rotY, escala, componente]
-  // a sala fica num tablado de 15,5 cm: tampo da mesa a 1,165 m e tablado a 0,455 m do fundo
+  // a sala fica num tablado de 15,5 cm: tampo da mesa a 1,175 m e tablado a 0,465 m do fundo (o grupo da peça sobe 10 mm com o piso)
   ['potted_plant_04',null, 3.64, 0.90, 1.200,  0.6, 1.00,'gel'],
   ['wooden_cutting_board',null, 3.42, 0.70, 1.200, 0.25, 0.85,'gel'],
   ['lemon',null, 3.47, 0.66, 1.226, 0.0, 1.0,'gel'],
@@ -2157,12 +2161,12 @@ const LIMP_SINAL=-1;
 /* ---- entrar no motorhome (primeira pessoa) ---- */
 const FP={on:false,yaw:0,pitch:0,s:3.2,x:-0.7,eye:1.9,keys:{},pad:{f:0,t:0},drag:null};
 const LUGARES=[
-  {id:'porta',  nome:'Porta de entrada', s:3.20,x:-0.80,eye:1.90,yaw:Math.PI/2, pitch:-0.15},
-  {id:'mot',    nome:'Banco do motorista',s:2.36,x:0.55, eye:1.42,yaw:0,          pitch:-0.10},
-  {id:'pas',    nome:'Banco do passageiro',s:2.36,x:-0.55,eye:1.42,yaw:0,          pitch:-0.10},
-  {id:'coz',    nome:'Cozinha',          s:3.05,x:0.05, eye:1.90,yaw:Math.PI/2, pitch:-0.42},
-  {id:'sala',   nome:'Sala (sentado)',   s:3.95,x:-0.74,eye:1.42,yaw:Math.PI,   pitch:-0.12},
-  {id:'banho',   nome:'Banheiro',         s:4.50,x:0.26, eye:1.78,yaw:0.95,      pitch:-0.32},
+  {id:'porta',  nome:'Porta de entrada', s:3.20,x:-0.80,eye:1.91,yaw:Math.PI/2, pitch:-0.15},
+  {id:'mot',    nome:'Banco do motorista',s:2.36,x:0.55, eye:1.43,yaw:0,          pitch:-0.10},
+  {id:'pas',    nome:'Banco do passageiro',s:2.36,x:-0.55,eye:1.43,yaw:0,          pitch:-0.10},
+  {id:'coz',    nome:'Cozinha',          s:3.05,x:0.05, eye:1.91,yaw:Math.PI/2, pitch:-0.42},
+  {id:'sala',   nome:'Sala (sentado)',   s:3.95,x:-0.74,eye:1.43,yaw:Math.PI,   pitch:-0.12},
+  {id:'banho',   nome:'Banheiro',         s:4.50,x:0.26, eye:1.79,yaw:0.95,      pitch:-0.32},
   {id:'cama',    nome:'Cama',             s:6.10,x:0.10, eye:1.55,yaw:0,          pitch:-0.12},
 ];
 const fpEl=document.getElementById('fp');
@@ -2271,11 +2275,11 @@ for(const p of PINTURAS){
 setPintura(PINTURAS[0]);
 
 /* =================== CONFIGURADOR (etapas, opções e preço) ===================
-   Preço = custo estimado de materiais e componentes (sem mão de obra). Base: R$ 683,8 mil no meio da faixa do levantamento
+   Preço = custo estimado de materiais e componentes (sem mão de obra). Base: R$ 684,4 mil no meio da faixa do levantamento
    (Elétrica cotada em 27/11/2026 e revisada em 30/11: R$ 537.297), menos os opcionais abaixo, que entram pelo custo deles:
    gavetas = 4 Sungi 400 W (R$ 1.770) + quadros, trilhos e atuadores (R$ 4.600); toldo R$ 2.900; estepe R$ 2.100.
    Pintura, rodas e acabamento interno continuam ilustrativos. */
-const PRECO_BASE = 672400;
+const PRECO_BASE = 673000;
 const PRECO_PINT = { 'sólida':0, 'metálica':6900, 'perolizada':9800 };
 const OPC = {
   teto:  { preto:{nome:'Teto e colunas em preto brilhante',preco:0}, cor:{nome:'Teto e colunas na cor da carroceria',preco:0} },
