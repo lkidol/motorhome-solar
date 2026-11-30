@@ -29,7 +29,7 @@ python3 mec/massa.py > mec/massa.txt
 ```bash
 python3 mec/estrut.py > mec/estrut.txt
 ```
-`massa.py` lê a aba Materiais e refaz os cenários vazio, em ordem de marcha e carregado em `mec/massa.json`; `estrut.py` usa esse arquivo para as longarinas. Se a planilha do Google for alterada, baixe como .xlsx (Arquivo → Fazer download → Microsoft Excel) e substitua o arquivo de `plan/`.
+`massa.py` lê a aba Materiais e refaz os cenários vazio, em ordem de marcha e carregado em `mec/massa.json`; `estrut.py` usa esse arquivo para as longarinas. A planilha oficial é a do Google ("Inventário de Massas — Nômade"); se ela for alterada, baixe como .xlsx (Arquivo → Fazer download → Microsoft Excel) e substitua o arquivo de `plan/`.
 
 **Imagens e vídeo do site:** as fotos de `site/img/` saem do próprio configurador. Com o site servido, `configurador.html?shot=<nome>` monta cada cena (lista em `SHOTS`, no fim do arquivo) e o título da página vira `PRONTO` quando a imagem pode ser capturada em 2400 × 1350. O vídeo do topo usa `configurador.html?filme`: o carro fica parado e a estrada corre por baixo, em três tomadas. Para refazê-lo:
 ```bash

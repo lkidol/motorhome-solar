@@ -29,27 +29,27 @@
 ### Pendências
 
 - No STL: trocar os volumes reservados do iM-375 e do redutor SR-309 + diferencial 9″ pelas peças reais quando a Cascadia mandar os desenhos; prever ventilação para os inversores e o rack de conversores debaixo da cama; aumentar a altura da tomada de ar do radiador; abrir o furo de 356 × 356 mm do MaxxFan; traçar as mangueiras e posicionar bombas, válvula de 3 vias e reservatório (no 3D do site eles ainda não aparecem).
-- Elétrica: falta um carregador de bordo se a recarga em CA continuar no projeto; a Planilha Final ainda conta um chuveiro de 5 kW (o projeto usa boiler); a massa da dinâmica (5.200 kg) passa do PBT proposto (5.000 kg).
+- Elétrica: falta um carregador de bordo se a recarga em CA continuar no projeto. Água quente por boiler (sem chuveiro elétrico) e PBT de 5.200 kg, iguais aos da Planilha Final.
 - Vídeo do HyperFrames (projeto `5dc46289-e875-4bce-8ca8-197d01d23a26`) não será refeito.
 
 ## Massa e planilha
 
-Fonte: planilha do Google "Inventário de Massas — Motorhome Solar" (exportada em `plan/Inventario_de_Massas_Motorhome_Solar.xlsx`). `mec/massa.py` lê a exportação e chega aos mesmos números da aba Resumo.
+Fonte: planilha do Google "Inventário de Massas — Nômade" (exportada em `plan/Inventario_de_Massas_Motorhome_Solar.xlsx`). `mec/massa.py` lê a exportação e chega aos mesmos números da aba Resumo.
 
 | Cenário | Massa | CG do solo | Eixo dianteiro / traseiro |
 |---|---|---|---|
-| Vazio | 4.278 kg | 0,855 m | 1.770 / 2.508 kg |
-| Em ordem de marcha | 4.373 kg | 0,857 m | 1.830 / 2.543 kg |
-| Carregado de projeto | 4.792 kg | 0,852 m | 1.908 / 2.883 kg |
-| PBT proposto | 5.000 kg | | margem de 208 kg |
+| Vazio | 4.350 kg | 0,838 m | 1.843 / 2.506 kg |
+| Em ordem de marcha | 4.445 kg | 0,840 m | 1.903 / 2.542 kg |
+| Carregado de projeto | 4.863 kg | 0,836 m | 1.977 / 2.886 kg |
+| PBT proposto | 5.200 kg | | margem de 337 kg |
 
-- Por subárea: Mecânica 2.110 kg, Elétrica 1.378 kg, Térmica 154 kg, Hidráulica 26 kg, Interiores 548 kg, Acessórios externos 63 kg e Carga útil 514 kg.
+- Por subárea: Mecânica 2.110 kg, Elétrica 1.453 kg, Térmica 154 kg, Hidráulica 26 kg, Interiores 544 kg, Acessórios externos 63 kg e Carga útil 514 kg.
 - A Térmica foi detalhada conforme o inventário térmico (itens 11 e 30 a 35): 2 FreshWell, radiador, ventiladores, bombas, placas frias, gap filler, fluido, mangueiras, MaxxFan e óleos. As caixas de roda passaram para a parede sanduíche.
-- A Elétrica segue a Planilha Final – Elétrica (29/11/2026): iM-375 com 73 kg, redutor SR-309 + diferencial Ford 9″ com 60 kg estimados, 3 inversores Phoenix (90 kg) e banco de 48 V (50,7 kg de células). Ainda a acertar (aba Pendências): a caixa do pack (143,2 kg) ainda é a do pack LFP, que incluía uma placa fria.
-- **Pneus, suspensão e direção** (aba nova da planilha, ligada ao Resumo): pneu Falken RI151 245/70 R17.5 143/141M (2.725 kg por roda, folga de 417 kg na roda mais carregada), 5,0 bar na frente e 8,0 bar atrás a frio. Suspensão independente com 1,3 e 1,45 Hz: molas de ≈ 125 e 226 N/mm, amortecimento ζ = 0,25, barras estabilizadoras de ≈ 30 e 21 mm (3,5°/g). Direção 18:1 com 4 voltas, diâmetro de giro de 14,2 m entre meios-fios e ≈ 4,5 kN na cremalheira parado. Freios sem mudança.
+- A Elétrica segue o bloco que a equipe refez na planilha do Google a partir da Planilha Final – Elétrica: iM-375 com 73 kg, redutor SR-309 + diferencial Ford 9″ com 60 kg estimados, caixa do pack de 251 kg (razão célula/pack de 65 %), 3 inversores Phoenix (90 kg), conversores e BMS do 48 V (15,7 kg), banco de 48 V (50,7 kg de células) e chicotes de 38 kg pela lista de cabos.
+- **Pneus, suspensão e direção** (aba nova da planilha, ligada ao Resumo): pneu Falken RI151 245/70 R17.5 143/141M (2.725 kg por roda, folga de 430 kg na roda mais carregada), 5,0 bar na frente e 8,0 bar atrás a frio. Suspensão independente com 1,3 e 1,45 Hz: molas de ≈ 125 e 226 N/mm, amortecimento ζ = 0,25, barras estabilizadoras de ≈ 30 e 21 mm (3,5°/g). Direção 18:1 com 4 voltas, diâmetro de giro de 14,2 m entre meios-fios e ≈ 4,5 kN na cremalheira parado. Freios sem mudança.
 - **Freios** (kit Iveco Daily 65C/70C, verificado no catálogo Brembo): disco ventilado de 301 × 30 mm com pinça de 2 pistões de 52 mm na frente e de 306 × 28 mm com freio de estacionamento atrás. A 0,8 g pedem ≈ 4,2 e 3,2 kN·m por roda e ≈ 100 bar na linha. Sem vácuo, o pedal ficaria com ≈ 1,3 kN (limite da ECE R13: 700 N), então falta um servofreio sem vácuo (aba Pendências).
 - **Vistas cotadas** em `cad/desenhos/` (`ferramentas/vistas.py`): 7.094 mm de comprimento (7.000 de carcaça), 2.294 de largura (2.341 nos alargadores, 2.581 nos retrovisores), 2.470 de altura com o painel solar, entre-eixos de 4.000, bitola de 1.700, vão livre de 190, ataque de 11° e saída de 29°.
-- `mec/estrut.py`: com o pack de 883 kg (células, caixa, placas frias e gap filler), a longarina chega a 30 MPa (75 MPa com fator 2,5) e 5,2 mm de flecha.
+- `mec/estrut.py`: com o pack de 991 kg (células, caixa, placas frias e gap filler), a longarina chega a 31 MPa (78 MPa com fator 2,5) e 5,5 mm de flecha.
 - Isolamento térmico está zerado na planilha porque entra na casca (≈41 kg).
 - Ocupantes: 2 × 75 kg no cenário carregado.
 - Boiler de 10 L fica no site, não na planilha.

@@ -18,12 +18,12 @@ Baseado no **Inventário de Massas — Motorhome Solar (v3)** (`4.469,7 kg` carr
 | Subárea | Itens | Massa (kg) | Faixa Estimada — Rota Custo-Benefício (R$) | % do Custo Médio | Principal Alavanca de Economia |
 | :--- | :---: | :---: | :---: | :---: | :--- |
 | **Mecânica** | 37 | 2.110,3 | R$ 76.700 – R$ 129.200 | 12,0% | Painel PRFV+PIR nacional, aço A572 nas longarinas, conjunto rodagem/suspensão de van doadora (Daily/Sprinter) |
-| **Elétrica** | 16 | 1.377,8 | **R$ 707.674** (cotação de 27/11/2026) | 82,7% | Motor iM-375 e células LG E72B são 70 % do valor e são estimativas; cotar o motor com a Cascadia e as células com um distribuidor |
+| **Elétrica** | 12 | 1.453,3 | **R$ 707.674** (cotação de 27/11/2026) | 82,7% | Motor iM-375 e células LG E72B são 70 % do valor e são estimativas; cotar o motor com a Cascadia e as células com um distribuidor |
 | **Térmica** | 12 | 153,6 | R$ 6.200 – R$ 9.650 | 0,9% | Split Inverter 9.000 BTU residencial (via inversor) em vez de AC 12V dedicado; radiador automotivo |
 | **Hidráulica** | 3 | 26,0 | R$ 1.700 – R$ 2.700 | 0,3% | Tanques PEAD rotomoldados de prateleira + PEX nacional |
-| **Interiores** | 25 | 548,0 | R$ 17.950 – R$ 37.950 | 3,3% | Compensado Naval de Paricá (no lugar do choupo), frigobar 220V, Porta Potti, bancos de van usados + base giratória |
+| **Interiores** | 25 | 544,0 | R$ 17.950 – R$ 37.950 | 3,3% | Compensado Naval de Paricá (no lugar do choupo), frigobar 220V, Porta Potti, bancos de van usados + base giratória |
 | **Acessórios externos** | 5 | 62,5 | R$ 3.850 – R$ 10.850 | 0,9% | Toldo nacional/saco, degrau manual/nacional, iluminação LED comercial universal |
-| **Total Construtivo** | **98** | **4.278,1** | **R$ 814.100 – R$ 898.000** | **100%** | — |
+| **Total Construtivo** | **94** | **4.349,7** | **R$ 814.100 – R$ 898.000** | **100%** | — |
 | *Carga útil (operacional)* | *11* | *513,5* | *Fora da BOM construtiva* | — | *Ocupantes, água, bagagem, roupas, camping* |
 
 > [!IMPORTANT]
@@ -251,4 +251,4 @@ Se o objetivo do grupo for apresentar o **menor custo viável** (ou construir um
 | ~~Célula 314 Ah (MB31) vs 280 Ah (LF280K)~~ | **Decidido:** LG E72B NCMA 72,6 Ah, 191S4P (Planilha Final – Elétrica) | 203,6 kWh em 692 kg de células. |
 | ~~Barramento auxiliar 12 V (22 kg) vs 48 V (89 kg)~~ | **Decidido:** banco de 48 V com 56 × LG E72B (14S4P, 14,9 kWh, 50,7 kg) e DC/DC Daygreen para 12 V | Banco de baixa custa R$ 15,9 mil (células + BMS JK). |
 | **Boiler 10 L + inv. 3 kVA vs Chuveiro 5 kW + inv. 9,6 kW** | **Boiler 10 L + Inversor 3 kVA** | Um inversor 3 kVA custa ~R$ 1.000–1.800; já um inversor ≥ 9,6 kW + fiação/banco compatível custaria R$ 7.000–15.000+. O boiler 10 L (R$ 1.800–2.300) sai muito mais barato no sistema total. |
-| ~~Pneus 245/70 R17.5 (136/134)~~ | **Decidido (30/11):** 245/70 R17.5 **143/141M** (Falken RI151), mesma roda 17,5×6,75 | Com 2.240 kg por roda a roda traseira externa na curva de 0,6 g passava 41 kg da capacidade; com 2.725 kg sobram 417 kg. Pressão a frio de 5,0 bar na frente e 8,0 bar atrás (aba Pneus, suspensão e direção). |
+| ~~Pneus 245/70 R17.5 (136/134)~~ | **Decidido (30/11):** 245/70 R17.5 **143/141M** (Falken RI151), mesma roda 17,5×6,75 | Com 2.240 kg por roda a roda traseira externa na curva de 0,6 g passava 41 kg da capacidade; com 2.725 kg sobram 430 kg. Pressão a frio de 5,0 bar na frente e 8,0 bar atrás (aba Pneus, suspensão e direção). |
