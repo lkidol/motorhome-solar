@@ -50,6 +50,15 @@ O primeiro grava os quadros (1280 × 720, 30 fps, cerca de uma hora sem GPU); o 
 
 **STL e Fluent:** `node ferramentas/exporta_stl.js` exporta as peças do configurador para `cad/stl/` e `python3 ferramentas/gera_cfd.py` monta os conjuntos de `cad/cfd/`. O passo a passo do Fluent está em `docs/FLUENT.md`.
 
+**Vídeo 3D do escoamento (Python):** `cfd_python/video.sh` refaz `cfd_python/resultados/escoamento_3d.mp4` (10 s, 1920 × 1080, 30 fps): simulação LBM (`video_sim.py`), texturas do plano de simetria (`video_prep.py`), render com three.js no Chromium headless (`video_render.js`) e montagem com ffmpeg.
+```bash
+python3 -m venv .venv && .venv/bin/pip install -r cfd_python/requirements.txt
+```
+```bash
+PYTHON=.venv/bin/python cfd_python/video.sh --teste
+```
+O `--teste` (grade de 12 cm, 60 quadros) leva cerca de 3 min em 4 núcleos e gera `escoamento_3d_teste.mp4`; sem a opção, a grade é de 6 cm e a simulação leva cerca de 45 min. Precisa também de Node com o pacote `playwright` disponível, do ffmpeg e do three.js de `site/node_modules` (o script roda `npm ci --prefix site` se faltar). Os parâmetros ficam todos no topo de `video_sim.py`. A velocidade é 100 km/h, mas o Reynolds da simulação é o de rede, 2 × 10⁴ (o real é cerca de 1,2 × 10⁷; com valores maiores a conta diverge nessa grade). Por isso o vídeo é qualitativo: mostra o padrão do escoamento, e o Cd de projeto continua sendo o do Fluent (≈ 0,365).
+
 **Geometria:** os scripts de `ferramentas/geometria/` leem `site/malha.json` e precisam do `trimesh` (`pip install trimesh`). `mapa.py` gera `lado.npy`, que o `gen_relevos.py` usa para refazer `site/relevos.json`.
 
 ## Créditos dos modelos 3D

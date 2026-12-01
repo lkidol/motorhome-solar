@@ -1,7 +1,7 @@
 // Renderiza o vídeo 3D: STL do motorhome + plano de velocidade + partículas de fumaça com rastro.
 // Uso: node cfd_python/video_render.js [pasta-de-saída]   (depois de video_sim.py e video_prep.py)
 //   THREE_DIR=<pasta do pacote three@0.160.0> serve o three.js local quando o CDN não está acessível.
-// Saída: quadros PNG em resultados/video/render/ ; o mp4 sai com ffmpeg (ver README da pasta).
+// Saída: quadros PNG em resultados/video/render/ ; o mp4 sai com ffmpeg (cfd_python/video.sh faz tudo).
 const { chromium } = require('playwright');
 const fs = require('fs'), path = require('path');
 const AQUI = __dirname, D = path.join(AQUI, 'resultados', 'video');
