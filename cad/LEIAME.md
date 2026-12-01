@@ -22,7 +22,7 @@ Todos os arquivos estão em metros, nas coordenadas da equipe no Fusion:
 
 | Pasta | Conteúdo |
 |---|---|
-| `stl/` | O carro inteiro, uma peça por arquivo (87 peças), com portas, janela, toldo e gavetas solares fechados. Lista com medidas em `stl/INDICE.md` |
+| `stl/` | O carro inteiro, uma peça por arquivo (89 peças), com portas, janela, toldo e gavetas solares fechados. Lista com medidas em `stl/INDICE.md` |
 | `cfd/01_aerodinamica/` | Carro fechado (`veiculo`), rodas dianteiras e traseiras separadas, túnel virtual com faces nomeadas, plano de simetria para meio carro, caixa de refino da esteira e a área frontal (5,314 m²) |
 | `cfd/02_radiador/` | Tomada de ar 840 × 280 mm → bocal → núcleo 800 × 400 × 66 mm → coifa → plano dos ventiladores |
 | `cfd/03_placa_fria/` | Fatia de um canal da placa fria (10 × 3 mm, passo de 13 mm, 1,25 m) com o alumínio em volta |
