@@ -4,6 +4,8 @@ Projeto em grupo da disciplina de Sistemas Térmicos e Fluídicos: um motorhome 
 
 Entrega: 02/12/2026.
 
+Site: <https://motorhome-solar.nomadesolar.workers.dev/> · apresentação: <https://motorhome-solar.nomadesolar.workers.dev/apresentacao.html>
+
 ## Estrutura
 
 | Pasta | Conteúdo |
