@@ -322,9 +322,19 @@ body.apres.limpo .apr-card{opacity:0}
 .apr-ficha dt,.apr-ficha dd{margin:0;padding:9px 0;border-top:1px solid var(--fio)}
 .apr-ficha dt{padding-right:20px;color:var(--mudo)}
 .apr-ficha dd{color:#e6ebef}
-.apr-dica{position:absolute;top:20px;right:var(--m);font-size:12.5px;color:rgba(255,255,255,.5);transition:opacity .3s;animation:apr-some .6s 10s forwards}
+.apr-dica{position:absolute;top:24px;left:var(--m);font-size:12.5px;color:rgba(255,255,255,.5);transition:opacity .3s;animation:apr-some .6s 10s forwards}
 @keyframes apr-some{to{opacity:0}}
 body.apres.limpo .apr-dica{opacity:0}
+.apr-tela{position:absolute;top:16px;right:var(--m);width:38px;height:38px;display:grid;place-items:center;padding:0;border:0;border-radius:50%;background:transparent;color:rgba(255,255,255,.55);cursor:pointer;transition:color .2s,background .2s}
+.apr-tela:hover{color:#fff;background:rgba(255,255,255,.1)}
+.apr-tela svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.apr-tela .sai{display:none}
+:fullscreen .apr-tela .entra{display:none} :fullscreen .apr-tela .sai{display:block}
+/* cursor de apresentação: círculo que acompanha o ponteiro, como no Canva */
+.apr-cursor{position:fixed;left:0;top:0;z-index:50;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;border:2px solid rgba(255,214,102,.95);background:rgba(255,214,102,.16);box-shadow:0 0 0 4px rgba(255,214,102,.12);pointer-events:none;opacity:0;transition:opacity .25s,width .15s,height .15s,margin .15s}
+.apr-cursor.on{opacity:1}
+.apr-cursor.clique{width:30px;height:30px;margin:-15px 0 0 -15px;background:rgba(255,214,102,.32)}
+body.apres.sem-cursor .apr-cursor{display:none}
 /* navegação */
 .apr-nav{position:absolute;left:var(--m);right:var(--m);bottom:26px;display:flex;align-items:center;gap:10px}
 .apr-prog{flex:1;display:flex;gap:4px;align-items:center;min-width:0}
@@ -1929,7 +1939,7 @@ function onde(c){
 }
 function infoVazio(){ info.classList.add('vazio'); info.innerHTML=`<div class="t">Clique numa peça ou escolha na lista</div><div class="m">Os números nas peças batem com a lista ao lado. Esc limpa a seleção.</div>`; }
 infoVazio();
-const ray=new THREE.Raycaster(); const ptr=new THREE.Vector2(); let down=null;
+const ray=new THREE.Raycaster(); const ptr=new THREE.Vector2(); let down=null, APR_CLIQUE=null;
 renderer.domElement.addEventListener('pointerdown',e=>{down=[e.clientX,e.clientY];});
 renderer.domElement.addEventListener('pointerup',e=>{
   if(!down||Math.hypot(e.clientX-down[0],e.clientY-down[1])>5) return;
@@ -1939,6 +1949,7 @@ renderer.domElement.addEventListener('pointerup',e=>{
   const cutY=clip.constant;
   const hit=ray.intersectObjects(vis,false).find(h=>h.point.y<=cutY+1e-3);
   if(FP.on){ const id=hit?.object.userData.comp?.id; if(id&&ABRE[id]) abre(id); return; }
+  if(APR_CLIQUE){ if(e.button===0) APR_CLIQUE(); return; }   // na apresentação, um clique (sem arrastar) passa o slide
   if(hit) select(hit.object.userData.comp.id,false); else { if(selId) select(null); }
 });
 addEventListener('keydown',e=>{ if(e.key==='Escape'&&selId) select(null); });
@@ -3065,7 +3076,11 @@ function montaApresentacao(){
       <div class="apr-g-topo"><div class="apr-g-abas" role="tablist"></div><span class="apr-g-item"></span></div>
       <h3></h3><p class="apr-g-nota"></p><div class="apr-g-leg"></div><div class="apr-g-area"></div>
     </section>
-    <div class="apr-dica">Arraste para girar · G mostra os gráficos · ↑ ↓ trocam o gráfico · H esconde o texto</div>
+    <div class="apr-dica">Clique, Enter ou → avançam · Backspace volta · G gráficos · H texto · C cursor</div>
+    <button class="apr-tela" data-a="tela" aria-label="Tela cheia (F)" title="Tela cheia (F)">
+      <svg class="entra" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
+      <svg class="sai" viewBox="0 0 24 24"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg>
+    </button>
     <nav class="apr-nav" aria-label="Slides da apresentação">
       <button class="apr-b seta" data-a="ant" aria-label="Slide anterior">‹</button>
       <div class="apr-prog"></div>
@@ -3073,7 +3088,6 @@ function montaApresentacao(){
       <button class="apr-b seta" data-a="prox" aria-label="Próximo slide">›</button>
       <button class="apr-b" data-a="graf" aria-pressed="true" hidden>Gráficos</button>
       <button class="apr-b extra" data-a="txt" aria-pressed="true">Texto</button>
-      <button class="apr-b extra" data-a="tela">Tela cheia</button>
     </nav>`;
   vp.appendChild(ui);
   const card=ui.querySelector('.apr-card'), num=ui.querySelector('.apr-n'), prog=ui.querySelector('.apr-prog'), btTxt=ui.querySelector('[data-a=txt]');
@@ -3140,8 +3154,9 @@ function montaApresentacao(){
   addEventListener('keydown',e=>{
     if(FP.on||e.altKey||e.ctrlKey||e.metaKey) return;
     const emBotao=!!e.target.closest?.('button'), k=e.key;
-    if(k==='ArrowRight'||k==='PageDown'||(k===' '&&!emBotao)){ e.preventDefault(); vai(atual+1); }
-    else if(k==='ArrowLeft'||k==='PageUp'){ e.preventDefault(); vai(atual-1); }
+    if(k==='ArrowRight'||k==='PageDown'||((k===' '||k==='Enter')&&!emBotao)){ e.preventDefault(); vai(atual+1); }
+    else if(k==='ArrowLeft'||k==='PageUp'||k==='Backspace'){ e.preventDefault(); vai(atual-1); }
+    else if(k==='c'||k==='C') document.body.classList.toggle('sem-cursor');
     else if(k==='Home'){ e.preventDefault(); vai(0); }
     else if(k==='End'){ e.preventDefault(); vai(SL.length-1); }
     else if(k==='h'||k==='H') texto(document.body.classList.contains('limpo'));
@@ -3149,6 +3164,14 @@ function montaApresentacao(){
     else if((k==='ArrowDown'||k==='ArrowUp')&&!gp.hidden&&gLista.length>1){ e.preventDefault(); abreGraf(gIdx+(k==='ArrowDown'?1:-1)); }
     else if(k==='f'||k==='F') tela();
   });
+  APR_CLIQUE=()=>vai(atual+1);
+  const cur=document.createElement('div'); cur.className='apr-cursor'; document.body.appendChild(cur);
+  let tCur=0;
+  addEventListener('pointermove',e=>{ if(e.pointerType!=='mouse') return; cur.style.transform=`translate(${e.clientX}px,${e.clientY}px)`; cur.classList.add('on');
+    clearTimeout(tCur); tCur=setTimeout(()=>cur.classList.remove('on'),2500); });
+  addEventListener('pointerdown',e=>{ if(e.pointerType==='mouse') cur.classList.add('clique'); });
+  addEventListener('pointerup',()=>cur.classList.remove('clique'));
+  document.documentElement.addEventListener('mouseleave',()=>cur.classList.remove('on'));
   garanteProps();
   vai(Math.max(0,Math.min(SL.length-1,parseInt(PARAMS.get('s'))||0)));
 }
