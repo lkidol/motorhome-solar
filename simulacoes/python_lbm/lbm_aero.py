@@ -1,10 +1,10 @@
 """Aerodinâmica externa do Motorhome Solar em Python: Lattice Boltzmann 3D (D3Q19) com LES.
 
 Simulação independente do Fluent, para comparar Cd e Cl e ver o escoamento. Usa os mesmos STL de
-cad/cfd/01_aerodinamica (veiculo + rodas), voxelizados numa grade cartesiana.
+simulacoes/fluent/01_aerodinamica (veiculo + rodas), voxelizados numa grade cartesiana.
 
-    python3 cfd_python/lbm_aero.py            # simulação completa (dx = 6 cm, ~1 h em 4 núcleos)
-    python3 cfd_python/lbm_aero.py --teste    # grade grossa e poucos passos, para conferir
+    python3 simulacoes/python_lbm/lbm_aero.py            # simulação completa (dx = 6 cm, ~1 h em 4 núcleos)
+    python3 simulacoes/python_lbm/lbm_aero.py --teste    # grade grossa e poucos passos, para conferir
 
 Modelo
 - D3Q19, colisão BGK regularizada + Smagorinsky (Cs = 0,17); Mach de rede 0,17.
@@ -21,9 +21,9 @@ import numpy as np
 import numba as nb
 from scipy import ndimage
 
-RAIZ = pathlib.Path(__file__).resolve().parent.parent
-STL = RAIZ / 'cad' / 'cfd' / '01_aerodinamica'
-SAI = RAIZ / 'cfd_python' / 'resultados'
+RAIZ = pathlib.Path(__file__).resolve().parents[2]
+STL = RAIZ / 'simulacoes' / 'fluent' / '01_aerodinamica'
+SAI = RAIZ / 'simulacoes' / 'python_lbm' / 'resultados'
 
 # ---------------- dados físicos (os mesmos do docs/FLUENT.md) ----------------
 U_FIS, RHO_FIS = 27.78, 1.153            # 100 km/h, ar a 33 °C

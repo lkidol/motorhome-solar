@@ -1,8 +1,8 @@
-"""Desenho técnico do Nômade em folha A3 conforme as normas ABNT, a partir dos STL de cad/stl.
+"""Desenho técnico do Nômade em folha A3 conforme as normas ABNT, a partir dos STL de modelos_3d/stl.
 
     python3 ferramentas/desenho_abnt.py
 
-Gera cad/desenhos/NMD-001_conjunto_externo.pdf (vetorial) e um PNG de conferência.
+Gera desenhos/NMD-001_conjunto_externo.pdf (vetorial) e um PNG de conferência.
 
 Normas seguidas:
 - NBR 10068: folha A3 (420 × 297 mm), margem de 25 mm à esquerda e 7 mm nas demais, quadro em linha larga,
@@ -91,9 +91,9 @@ TRIS = np.concatenate(list(PECAS.values()))
 def estacionado():
     """Troca as peças que mudam com o carro estacionado (gavetas solares abertas, trilhos e degrau estendido),
     exportadas por `ABERTO=1 SAIDA=<pasta temporária> node ferramentas/exporta_stl.js`; da exportação
-    só se copiam para cad/stl_estacionado/ as gavetas, os trilhos (solar/solar) e o degrau externo."""
+    só se copiam para modelos_3d/stl_estacionado/ as gavetas, os trilhos (solar/solar) e o degrau externo."""
     global TRIS
-    pasta = RAIZ / 'cad' / 'stl_estacionado'
+    pasta = RAIZ / 'modelos_3d' / 'stl_estacionado'
     for f in sorted(pasta.rglob('*.stl')):
         k = str(f.relative_to(pasta))[:-4]
         if k in PECAS:
@@ -344,7 +344,7 @@ def margem_e_legenda(F, numero='NMD-001', subtitulo='VISTAS PRINCIPAIS E PERSPEC
     rot(c3, r[2], 'DATA'); val((c3 + L1) / 2, r[1], '30/11/2026', ha='center')
     # 3: diedro e material
     rot(L0, r[3], 'DIEDRO'); diedro(F, (L0 + c1) / 2, r[2] + 5.0)
-    rot(c1, r[3], 'MATERIAL'); val(c1 + 2, r[2] + 1.2, 'Conforme lista de materiais (plan/)')
+    rot(c1, r[3], 'MATERIAL'); val(c1 + 2, r[2] + 1.2, 'Conforme lista de materiais (planilhas/)')
     # 4: título e subtítulo
     rot(L0, r[4], 'TÍTULO')
     F.texto(L0 + 4, r[3] + 9.0, 'NÔMADE · MOTORHOME ELÉTRICO SOLAR', h=H_TIT)
@@ -379,7 +379,7 @@ def notas(F, x, y, linhas=None):
     F.texto(x, y, 'NOTAS', h=H_TXT)
     linhas = linhas or ['1. Cotas em milímetros; projeção no primeiro diedro',
               '    (NBR 10067).',
-              '2. Medidas tiradas do modelo 3D (cad/stl); linhas ocultas',
+              '2. Medidas tiradas do modelo 3D (modelos_3d/stl); linhas ocultas',
               '    omitidas.',
               '3. Pneus 245/70 R17.5 143/141M; rodagem simples.',
               '4. Painel solar fixo no teto; gavetas solares recolhidas.',

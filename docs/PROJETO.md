@@ -37,7 +37,7 @@
 
 ## Massa e planilha
 
-Fonte: planilha do Google "Inventário de Massas — Nômade" (exportada em `plan/Inventario_de_Massas_Motorhome_Solar.xlsx`). `mec/massa.py` lê a exportação e chega aos mesmos números da aba Resumo.
+Fonte: planilha do Google "Inventário de Massas — Nômade" (exportada em `planilhas/Inventario_de_Massas_Motorhome_Solar.xlsx`). `calculos/massa.py` lê a exportação e chega aos mesmos números da aba Resumo.
 
 | Cenário | Massa | CG do solo | Eixo dianteiro / traseiro |
 |---|---|---|---|
@@ -60,12 +60,12 @@ Fonte: planilha do Google "Inventário de Massas — Nômade" (exportada em `pla
   - As peças do Daily entram como compra no Brasil (o Daily é fabricado em Sete Lagoas, MG), com o preço europeu convertido e 10 % de frete, sem imposto de importação. Com elas, o material soma R$ 1.055.710 (Mecânica R$ 256.858).
 - **Parâmetros da simulação da Elétrica (mantidos em 01/12)**, na aba Projeto da planilha: raio da roda r = 0,39 m, 4 rodas, relação N = 13, altura do CG hcg = 0,81 m, CG a 1,71 m do eixo traseiro e a 2,29 m do dianteiro (levantamento de 17/11, carregado), inércia de 4 kg·m² por roda e área frontal de 5,1 m². A equipe voltou atrás no rodado duplo 225/75 R16C (r = 0,36 m) e na relação de 12,7:1 porque mudavam esses números; o inventário atual dá CG a 0,828 m e 2,39 m do eixo dianteiro, diferenças pequenas que ficam como referência.
 - **Freios** (kit Iveco Daily 65C/70C, verificado no catálogo Brembo): disco ventilado de 301 × 30 mm com pinça de 2 pistões de 52 mm na frente e de 306 × 28 mm com freio de estacionamento atrás. A 0,8 g pedem ≈ 4,2 e 3,2 kN·m por roda e ≈ 100 bar na linha. Sem vácuo, o pedal ficaria com ≈ 1,3 kN (limite da ECE R13: 700 N), então falta um servofreio sem vácuo (aba Pendências). Item 33 revisado: 586 kJ por disco e 266 °C no fim da frenagem de 30 para 10 m/s, sem regeneração (Ansys: 267 °C).
-- **Vistas cotadas** em `cad/desenhos/` (`ferramentas/vistas.py`): 7.094 mm de comprimento (7.000 de carcaça), 2.294 de largura (2.341 nos alargadores, 2.581 nos retrovisores), 2.470 de altura com o painel solar, entre-eixos de 4.000, bitola de 1.700, vão livre de 190, ataque de 11° e saída de 29°.
-- `mec/estrut.py`: com o pack de 991 kg (células, caixa, placas frias e gap filler), a longarina chega a 31 MPa (77 MPa com fator 2,5) e 5,4 mm de flecha.
+- **Vistas cotadas** em `desenhos/` (`ferramentas/vistas.py`): 7.094 mm de comprimento (7.000 de carcaça), 2.294 de largura (2.341 nos alargadores, 2.581 nos retrovisores), 2.470 de altura com o painel solar, entre-eixos de 4.000, bitola de 1.700, vão livre de 190, ataque de 11° e saída de 29°.
+- `calculos/estrut.py`: com o pack de 991 kg (células, caixa, placas frias e gap filler), a longarina chega a 31 MPa (77 MPa com fator 2,5) e 5,4 mm de flecha.
 - Isolamento térmico está zerado na planilha porque entra na casca (≈41 kg).
 - Ocupantes: 2 × 75 kg no cenário carregado.
 
 ## Próximos passos
 
-1. Fazer no STL os ajustes pendentes da Térmica (lista acima). Depois de mudar a planilha do Google, exportar o xlsx para `plan/` e rodar `python3 mec/massa.py`.
+1. Fazer no STL os ajustes pendentes da Térmica (lista acima). Depois de mudar a planilha do Google, exportar o xlsx para `planilhas/` e rodar `python3 calculos/massa.py`.
 2. Renderização final em Cycles (ver `docs/RENDER_BLENDER.md`), se o vídeo for refeito no Blender.

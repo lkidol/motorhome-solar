@@ -1,10 +1,10 @@
 """Roda a simulação LBM (mesmo núcleo de lbm_aero.py) e grava o que o vídeo 3D precisa:
 velocidade no plano de simetria e posições de partículas de "fumaça" soltas à frente do carro.
 
-    python3 cfd_python/video_sim.py            # ~45 min em 4 núcleos (dx = 6 cm)
-    python3 cfd_python/video_sim.py --teste    # grade grossa, poucos quadros
+    python3 simulacoes/python_lbm/video_sim.py            # ~45 min em 4 núcleos (dx = 6 cm)
+    python3 simulacoes/python_lbm/video_sim.py --teste    # grade grossa, poucos quadros
 
-Saída: cfd_python/resultados/video/ (dados.npz) — depois rode cfd_python/video_render.py.
+Saída: simulacoes/python_lbm/resultados/video/ (dados.npz) — depois rode simulacoes/python_lbm/video_render.py.
 """
 import argparse, math, pathlib, time
 import numpy as np, numba as nb

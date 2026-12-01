@@ -1,4 +1,4 @@
-// Exporta o modelo 3D do configurador para STL, uma peça por arquivo, em cad/stl/<grupo>/<peça>.stl.
+// Exporta o modelo 3D do configurador para STL, uma peça por arquivo, em modelos_3d/stl/<grupo>/<peça>.stl.
 // Uso: (cd site && python3 -m http.server 8765) e, na raiz do repositório:
 //   node ferramentas/exporta_stl.js
 //   THREE_DIR=<pasta do pacote three@0.160.0> serve o three.js local quando o CDN não está acessível.
@@ -9,8 +9,8 @@
 const { chromium } = require('playwright');
 const fs = require('fs'), path = require('path');
 // ABERTO=1 exporta com as gavetas solares abertas e o degrau elétrico estendido (carro estacionado);
-// SAIDA=<pasta> troca a pasta de saída (padrão: cad/stl).
-const RAIZ = path.resolve(__dirname, '..'), SAIDA = process.env.SAIDA ? path.resolve(process.env.SAIDA) : path.join(RAIZ, 'cad', 'stl');
+// SAIDA=<pasta> troca a pasta de saída (padrão: modelos_3d/stl).
+const RAIZ = path.resolve(__dirname, '..'), SAIDA = process.env.SAIDA ? path.resolve(process.env.SAIDA) : path.join(RAIZ, 'modelos_3d', 'stl');
 const ABERTO = process.env.ABERTO === '1' ? 1 : 0;
 
 const NA_PAGINA = `(async()=>{

@@ -1,6 +1,6 @@
-"""Vistas cotadas do Nômade (lateral, superior e frontal) a partir dos STL de cad/stl.
+"""Vistas cotadas do Nômade (lateral, superior e frontal) a partir dos STL de modelos_3d/stl.
 
-Gera cad/desenhos/vistas_cotadas.pdf (folha geral em 1:50 e uma folha por vista em 1:25, A3) e os PNG
+Gera desenhos/vistas_cotadas.pdf (folha geral em 1:50 e uma folha por vista em 1:25, A3) e os PNG
 de cada folha. As cotas são medidas na própria geometria; o vão livre, as bitolas e os eixos vêm das
 mesmas coordenadas usadas no configurador (Y = s − 3,5, Z = h − 1,1, chão em Z = −1,29).
 
@@ -15,8 +15,8 @@ from matplotlib.collections import PolyCollection
 from matplotlib.backends.backend_pdf import PdfPages
 
 RAIZ = pathlib.Path(__file__).resolve().parent.parent
-STL = RAIZ / 'cad' / 'stl'
-SAI = RAIZ / 'cad' / 'desenhos'
+STL = RAIZ / 'modelos_3d' / 'stl'
+SAI = RAIZ / 'desenhos'
 CHAO = -1.29
 MM = 1 / 25.4
 
@@ -262,7 +262,7 @@ def moldura(fig, titulo, escala):
     a.text(x0 + 4, y0 + 24, 'NÔMADE', fontsize=15, weight='bold', color=TINTA, va='center')
     a.text(x0 + 58, y0 + 24, 'Motorhome elétrico solar', fontsize=8, color=TINTA, va='center')
     a.text(x0 + 4, y0 + 11, titulo, fontsize=8, color=TINTA, va='center')
-    a.text(x0 + 4, y0 + 5, 'Cotas em mm · 1º diedro · fonte: modelo 3D (cad/stl)', fontsize=5.5, color='#555', va='center')
+    a.text(x0 + 4, y0 + 5, 'Cotas em mm · 1º diedro · fonte: modelo 3D (modelos_3d/stl)', fontsize=5.5, color='#555', va='center')
     a.text(x0 + 114, y0 + 11, f'Escala 1:{escala}  ·  A3', fontsize=7.5, color=TINTA, va='center')
     a.text(x0 + 114, y0 + 5, datetime.date.today().strftime('%d/%m/%Y'), fontsize=6, color='#555', va='center')
     return a

@@ -1,7 +1,7 @@
 """Prepara os quadros do vídeo 3D a partir de resultados/video/dados.npz (video_sim.py):
 texturas do plano de simetria coloridas pela velocidade e posições das partículas em binário.
 
-    python3 cfd_python/video_prep.py [--teste]
+    python3 simulacoes/python_lbm/video_prep.py [--teste]
 """
 import argparse, json, pathlib
 import numpy as np

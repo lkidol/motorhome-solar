@@ -1,4 +1,4 @@
-"""Gera os conjuntos de STL prontos para o Ansys Fluent em cad/cfd/, a partir de cad/stl/ (ferramentas/exporta_stl.js).
+"""Gera os conjuntos de STL prontos para o Ansys Fluent em simulacoes/fluent/, a partir de modelos_3d/stl/ (ferramentas/exporta_stl.js).
 
     python3 ferramentas/gera_cfd.py
 
@@ -14,7 +14,7 @@ import glob, pathlib, struct
 import numpy as np
 
 RAIZ = pathlib.Path(__file__).resolve().parent.parent
-STL, CFD = RAIZ / 'cad' / 'stl', RAIZ / 'cad' / 'cfd'
+STL, CFD = RAIZ / 'modelos_3d' / 'stl', RAIZ / 'simulacoes' / 'fluent'
 CHAO = -1.29                       # h = -0,19 (vão livre de 0,19 m)
 
 def le(f):
@@ -117,7 +117,7 @@ grava(P / 'placa_fundo.stl', sum((ret_z(0.0, i, False) for i in range(3)), []))
 grava(P / 'placa_simetria.stl', sum((ret_x(xs[0], k, False) + ret_x(xs[3], k, True) for k in range(3)), []))
 grava(P / 'placa_extremidades.stl', [q for y, nm in ((0.0, True), (Lc, False)) for i in range(3) for k in range(3) if (i, k) != (1, 1) for q in ret_y(y, i, k, nm)])
 
-# ---------------- índice das peças em cad/stl ----------------
+# ---------------- índice das peças em modelos_3d/stl ----------------
 import json, re
 html = (RAIZ / 'site' / 'configurador.html').read_text(encoding='utf8')
 i = html.index('const COMPONENTES = ['); comps = json.loads(html[i + len('const COMPONENTES = '):html.index('];', i) + 1])

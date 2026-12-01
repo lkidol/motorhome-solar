@@ -1,8 +1,8 @@
-"""Animação, figuras e comparação com o Fluent a partir de cfd_python/resultados/campos.npz.
+"""Animação, figuras e comparação com o Fluent a partir de simulacoes/python_lbm/resultados/campos.npz.
 
-    python3 cfd_python/anima.py --fluent-cd 0.36 [--fluent-cl -0.1]
+    python3 simulacoes/python_lbm/anima.py --fluent-cd 0.36 [--fluent-cl -0.1]
 
-Gera em cfd_python/resultados/:
+Gera em simulacoes/python_lbm/resultados/:
   escoamento.mp4 / escoamento.gif   velocidade no plano de simetria (vista lateral) e a meia altura (vista de cima)
   medias.png                        velocidade média e Cp médio no plano de simetria
   historico.png                     Cd e Cl ao longo do tempo, com a média e o valor do Fluent

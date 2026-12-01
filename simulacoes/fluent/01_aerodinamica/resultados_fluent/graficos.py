@@ -1,6 +1,6 @@
 """Gráficos de convergência do Cd e do Cl do Fluent (aerodinâmica externa, 100 km/h).
 
-    python3 cad/cfd/01_aerodinamica/resultados_fluent/graficos.py
+    python3 simulacoes/fluent/01_aerodinamica/resultados_fluent/graficos.py
 
 Lê cd-rfile.out e cl-rfile.out (Report Files do Fluent) e gera cd.png, cl.png, cd_cl.png e resumo.txt.
 O valor convergido é a média das últimas 50 iterações.

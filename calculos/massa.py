@@ -1,6 +1,6 @@
 """Massas, centro de gravidade e inércias do motorhome.
 
-Lê a aba Materiais de plan/Inventario_de_Massas_Motorhome_Solar.xlsx (exportação da planilha
+Lê a aba Materiais de planilhas/Inventario_de_Massas_Motorhome_Solar.xlsx (exportação da planilha
 "Inventário de Massas — Motorhome Solar" do Google, que é a fonte oficial) e refaz as contas da
 aba Resumo: cenários vazio, em ordem de marcha e carregado. Gera massa.json, usado por estrut.py.
 
@@ -9,7 +9,7 @@ Coordenadas: s da frente (m), x lateral (+ à esquerda), h do fundo da carcaça;
 import json, pathlib, openpyxl
 
 AQUI = pathlib.Path(__file__).resolve().parent
-XLSX = AQUI.parent / 'plan' / 'Inventario_de_Massas_Motorhome_Solar.xlsx'
+XLSX = AQUI.parent / 'planilhas' / 'Inventario_de_Massas_Motorhome_Solar.xlsx'
 
 wb = openpyxl.load_workbook(XLSX, data_only=True)
 proj = {r[0]: r[1] for r in wb['Projeto'].iter_rows(min_row=2, max_row=13, max_col=2, values_only=True) if r[0]}

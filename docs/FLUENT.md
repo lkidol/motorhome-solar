@@ -1,12 +1,12 @@
 # Simulação no Ansys Fluent: passo a passo
 
-Três simulações, todas a partir dos STL de `cad/`:
+Três simulações, todas a partir dos STL de `modelos_3d/` e `simulacoes/fluent/`:
 
 | # | Simulação | Pasta | Responde |
 |---|---|---|---|
-| 1 | Aerodinâmica externa | `cad/cfd/01_aerodinamica/` | Cd, Cl, potência de arrasto, pressão disponível na tomada de ar do radiador |
-| 2 | Ar pelo radiador | `cad/cfd/02_radiador/` | Perda de carga no módulo, distribuição de velocidade no núcleo, aquecimento do ar com 10,9 kW (itens 11 e 35) |
-| 3 | Placa fria da bateria | `cad/cfd/03_placa_fria/` | Perda de carga (141 Pa no inventário), temperatura da face das células (item 34) |
+| 1 | Aerodinâmica externa | `simulacoes/fluent/01_aerodinamica/` | Cd, Cl, potência de arrasto, pressão disponível na tomada de ar do radiador |
+| 2 | Ar pelo radiador | `simulacoes/fluent/02_radiador/` | Perda de carga no módulo, distribuição de velocidade no núcleo, aquecimento do ar com 10,9 kW (itens 11 e 35) |
+| 3 | Placa fria da bateria | `simulacoes/fluent/03_placa_fria/` | Perda de carga (141 Pa no inventário), temperatura da face das células (item 34) |
 
 Os números abaixo valem para o Fluent 2023 R2 ou mais novo. Os nomes das etapas do Fluent Meshing mudam um pouco entre versões, mas a ordem é a mesma.
 
@@ -20,10 +20,10 @@ Os números abaixo valem para o Fluent 2023 R2 ou mais novo. Os nomes das etapas
 
 O ar vem da frente, ou seja, escoa no sentido +Y.
 
-**O que tem em `cad/`:**
+**Onde ficam os arquivos:**
 
-- `cad/stl/`: o carro inteiro, uma peça por arquivo, com portas, janela, toldo e gavetas solares fechados. A lista completa, com medidas, está em `cad/stl/INDICE.md`. São 87 peças: carroceria, vidro, rodas, detalhes externos, painel solar, cabine, interior, elétrico, água e térmico, e mecânico. Servem de referência e para montar outros casos. As peças internas não precisam ser fechadas (estanques).
-- `cad/cfd/`: os três conjuntos prontos para malhar. Cada arquivo vira uma zona com o mesmo nome no Fluent Meshing, então as condições de contorno já chegam nomeadas.
+- `modelos_3d/stl/`: o carro inteiro, uma peça por arquivo, com portas, janela, toldo e gavetas solares fechados. A lista completa, com medidas, está em `modelos_3d/stl/INDICE.md`. São 87 peças: carroceria, vidro, rodas, detalhes externos, painel solar, cabine, interior, elétrico, água e térmico, e mecânico. Servem de referência e para montar outros casos. As peças internas não precisam ser fechadas (estanques).
+- `simulacoes/fluent/`: os três conjuntos prontos para malhar. Cada arquivo vira uma zona com o mesmo nome no Fluent Meshing, então as condições de contorno já chegam nomeadas.
 - Para refazer tudo depois de mudar o modelo, rode na raiz do repositório:
   1. Sirva o site:
      ```bash
@@ -39,7 +39,7 @@ O ar vem da frente, ou seja, escoa no sentido +Y.
 
 **Limitações da geometria (pendências do CAD):**
 
-- **Carroceria:** é a malha usada no site (14,7 mil triângulos), simplificada a partir do `carcaça.stl` do Fusion. Ela é fechada e serve para a aerodinâmica. Quando as pendências do CAD forem feitas no Fusion, exporte o STL com as mesmas coordenadas e substitua `cad/stl/carcaca/carcaca.stl` antes de rodar `gera_cfd.py`.
+- **Carroceria:** é a malha usada no site (14,7 mil triângulos), simplificada a partir do `carcaça.stl` do Fusion. Ela é fechada e serve para a aerodinâmica. Quando as pendências do CAD forem feitas no Fusion, exporte o STL com as mesmas coordenadas e substitua `modelos_3d/stl/carcaca/carcaca.stl` antes de rodar `gera_cfd.py`.
 - **Nariz:** continua fechado (falta o recorte da tomada de ar de 840 × 280 mm). Por isso o ar do radiador fica numa simulação à parte (2), e a simulação 1 dá a pressão disponível na frente da grade.
 - **MaxxFan:** o furo de 356 × 356 mm ainda não foi aberto. O exaustor aparece como volume sobre o teto, o que basta para a aerodinâmica.
 - **Não modelados:** bombas, válvula de 3 vias, reservatório e mangueiras.
@@ -53,7 +53,7 @@ O ar vem da frente, ou seja, escoa no sentido +Y.
 ### 1.1 Malha (Fluent Meshing, fluxo Fault-tolerant Meshing)
 
 1. Abra o Fluent Launcher em **Meshing**, com 4 ou mais processos. Em **Workflow**, escolha **Fault-tolerant Meshing**.
-2. **Import CAD and Part Management.** Importe estes arquivos de `cad/cfd/01_aerodinamica/`, com unidade **m** e um objeto por arquivo:
+2. **Import CAD and Part Management.** Importe estes arquivos de `simulacoes/fluent/01_aerodinamica/`, com unidade **m** e um objeto por arquivo:
    - `veiculo.stl`
    - `rodas_dianteiras.stl`
    - `rodas_traseiras.stl`
@@ -114,7 +114,7 @@ O sentido de giro positivo em torno de +X faz a base do pneu andar junto com o s
 
 **Valores de referência** (Reference Values, compute from `tunel_entrada`):
 
-- Área: **5,314 m²** (carro inteiro) ou **2,657 m²** (meio carro). A área frontal está em `cad/cfd/01_aerodinamica/area_frontal.txt`.
+- Área: **5,314 m²** (carro inteiro) ou **2,657 m²** (meio carro). A área frontal está em `simulacoes/fluent/01_aerodinamica/area_frontal.txt`.
 - Velocidade 27,78 m/s, densidade 1,153 kg/m³, comprimento 7,0 m.
 
 **Solução**
@@ -151,7 +151,7 @@ Rodada em regime permanente na licença Student do Fluent 2026 R1:
 - Malha: carro inteiro, 378 mil células poly-hexcore, qualidade ortogonal mínima de 0,047.
 - Modelo: k-ω SST, 100 km/h, chão móvel e rodas girando, 224 iterações.
 
-Os arquivos estão em `cad/cfd/01_aerodinamica/resultados_fluent/`:
+Os arquivos estão em `simulacoes/fluent/01_aerodinamica/resultados_fluent/`:
 - os dois `.out` do Fluent;
 - os gráficos `cd.png`, `cl.png` e `cd_cl.png`;
 - o `resumo.txt`;
@@ -185,7 +185,7 @@ O módulo real tem estas peças, nesta ordem:
 3. **Núcleo** de 800 × 400 × 66 mm (meio poroso).
 4. **Coifa** até o plano dos 2 ventiladores SPAL VA18.
 
-Os arquivos de `cad/cfd/02_radiador/` formam três regiões fechadas, que se tocam em `rad_nucleo_frente` e `rad_nucleo_tras`.
+Os arquivos de `simulacoes/fluent/02_radiador/` formam três regiões fechadas, que se tocam em `rad_nucleo_frente` e `rad_nucleo_tras`.
 
 ### 2.1 Malha
 
@@ -258,7 +258,7 @@ Como os 120 canais são iguais, simula-se **uma fatia de um canal**: fluido + al
 
 ### 3.1 Malha
 
-1. Fault-tolerant Meshing. Importe os 7 STL de `cad/cfd/03_placa_fria/` (m, um objeto por arquivo, malha **CAD**).
+1. Fault-tolerant Meshing. Importe os 7 STL de `simulacoes/fluent/03_placa_fria/` (m, um objeto por arquivo, malha **CAD**).
 2. **Identify Regions:**
 
    | Região | Ponto (X; Y; Z) | Tipo |
