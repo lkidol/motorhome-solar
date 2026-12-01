@@ -289,6 +289,54 @@ body.vitrine .carregando{color:rgba(255,255,255,.6)}
 .doca button[aria-pressed="true"]{background:#fff;color:#111}
 .doca button.forte{background:#e9a54a;color:#1b1206}
 body.dentro .doca,body.dentro .cenas-vitrine{display:none}
+
+/* ---------- apresentação (?apresentacao): slides por cima do 3D ---------- */
+body.apres{--stage-a:#2b3137;--stage-b:#06080a;background:#06080a}
+body.apres .top, body.apres .painel, body.apres .ficha, body.apres .cams, body.apres #info, body.apres .dica-vp, body.apres #labels, body.apres #tip{display:none!important}
+body.apres .app{display:block}
+body.apres #vp{position:fixed;inset:0;height:auto;min-height:0}
+body.apres #vp::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(4,6,8,.78) 0,rgba(4,6,8,.35) 34%,transparent 58%),linear-gradient(0deg,rgba(4,6,8,.7) 0,transparent 26%)}
+.apr{position:absolute;inset:0;z-index:2;pointer-events:none;color:#eef2f5;font-family:inherit}
+.apr button{pointer-events:auto;font:inherit}
+.apr-card{position:absolute;left:clamp(16px,4vw,64px);bottom:clamp(84px,11vh,128px);width:min(560px,calc(100% - 32px));transition:opacity .22s,transform .22s}
+.apr-card.troca{opacity:0;transform:translateY(10px)}
+body.apres.limpo .apr-card{opacity:0}
+.apr-area{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:650;letter-spacing:.09em;text-transform:uppercase;color:var(--c,#e9dcc6)}
+.apr-area::before{content:"";width:26px;height:2px;border-radius:2px;background:currentColor}
+.apr-card h2{margin:.35em 0 .3em;font-size:clamp(30px,3.6vw,52px);line-height:1.04;font-weight:650;letter-spacing:-.015em;text-wrap:balance}
+.apr-card.capa h2{font-size:clamp(56px,8vw,112px);letter-spacing:-.03em}
+.apr-card p{margin:0 0 22px;max-width:44ch;font-size:clamp(16px,1.35vw,20px);line-height:1.42;color:#c8d0d7;text-wrap:pretty}
+.apr-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.apr-stat{padding:13px 14px 14px;border-radius:12px;background:rgba(12,15,19,.74);border:1px solid rgba(255,255,255,.1);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.apr-stat b{display:block;font-size:clamp(24px,2.3vw,34px);line-height:1.02;font-weight:650;color:#fff;font-variant-numeric:tabular-nums;white-space:nowrap}
+.apr-stat b small{margin-left:4px;font-size:.48em;font-weight:600;color:var(--c,#c8d0d7)}
+.apr-stat span{display:block;margin-top:7px;font-size:13px;line-height:1.3;color:#a9b4be}
+.apr-dica{position:absolute;top:18px;right:22px;font-size:13px;color:rgba(255,255,255,.55);transition:opacity .3s;animation:apr-some .6s 10s forwards}
+@keyframes apr-some{to{opacity:0}}
+body.apres.limpo .apr-dica{opacity:0}
+.apr-nav{position:absolute;left:clamp(16px,4vw,64px);right:clamp(16px,4vw,64px);bottom:22px;display:flex;align-items:center;gap:12px}
+.apr-prog{flex:1;display:flex;gap:5px;align-items:center;min-width:0}
+.apr-prog button{flex:1;height:22px;padding:0;border:0;background:transparent;cursor:pointer;position:relative}
+.apr-prog button::before{content:"";position:absolute;left:0;right:0;top:9px;height:4px;border-radius:4px;background:rgba(255,255,255,.18);transition:background .25s}
+.apr-prog button.feito::before{background:color-mix(in srgb,var(--c) 55%,transparent)}
+.apr-prog button.on::before{background:var(--c);top:8px;height:6px}
+.apr-prog button:hover::before{background:color-mix(in srgb,var(--c) 75%,transparent)}
+.apr-n{min-width:62px;text-align:center;font-size:14px;font-weight:600;color:#c8d0d7;font-variant-numeric:tabular-nums}
+.apr-b{height:40px;min-width:40px;padding:0 14px;border:1px solid rgba(255,255,255,.14);border-radius:999px;background:rgba(12,15,19,.74);color:#e7ecf0;font-size:14px;font-weight:550;cursor:pointer;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.apr-b:hover{background:rgba(255,255,255,.14);color:#fff}
+.apr-b[aria-pressed="true"]{background:#eef2f5;color:#101418}
+.apr-b.seta{width:40px;padding:0;font-size:20px;line-height:1}
+.apr-b:focus-visible,.apr-prog button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+@media (max-width:760px){
+  .apr-card{bottom:76px}
+  .apr-card p{margin-bottom:14px}
+  .apr-stats{gap:6px}
+  .apr-stat{padding:9px 10px}
+  .apr-stat span{font-size:12px}
+  .apr-dica,.apr-b.extra{display:none}
+  .apr-nav{bottom:14px;gap:8px}
+}
+@media (prefers-reduced-motion:reduce){ .apr-card{transition:none} }
 @media (max-width:850px){
   body.vitrine .dica-vp{display:none}
 }
@@ -2469,6 +2517,7 @@ function enquadra(){
 const PARAMS=new URLSearchParams(location.search);
 const SHOT=PARAMS.get('shot'), VITRINE=PARAMS.has('vitrine');
 if(SHOT) document.body.classList.add('shot');
+if(PARAMS.has('apresentacao')) document.body.classList.add('apres');
 if(VITRINE){
   document.body.classList.add('vitrine');
   if(window.parent!==window){
@@ -2759,6 +2808,120 @@ function montaVitrine(){
   preset('p-ext'); marcaCena('p-ext'); sync();
 }
 
+/* =================== ?apresentacao: slides da apresentação por cima do 3D ===================
+   Um slide por fala do roteiro: a câmera voa até a cena, o sistema daquela fala aparece em destaque
+   e o carro continua girável com o mouse. Setas, Page Up/Down (passador de slides) e espaço navegam;
+   H esconde o texto, F põe em tela cheia; ?apresentacao&s=4 abre direto num slide. */
+function montaApresentacao(){
+  luxo(true,2048); realismo('vitrine');
+  const AREA={cap:{n:'Projeto de Sistemas Térmicos e Fluídicos · 2026',c:'#e9dcc6'},mec:{n:'Mecânica',c:'#8fb9e3'},ele:{n:'Elétrica',c:'#ecaa4f'},ter:{n:'Térmica',c:'#6fcab9'}};
+  const cam=(alvo,pos,fov)=>{ flyTo(null,alvo,pos); const f=fovAjuste(fov); if(anim) anim.toF=f; else { camera.fov=f; camera.updateProjectionMatrix(); } };
+  const limpa=()=>{ if(selId) select(null); controls.autoRotate=false;
+    for(const k of Object.keys(ABRE)) ABRE[k].alvo=0;
+    Object.assign(EST,{interna:false,drl:true,posicao:false,farol:'off',toldoLuz:false,freio:false});
+    if(EST.noite) setNoite(false);
+    sun.castShadow=renderer.shadowMap.enabled; renderer.shadowMap.needsUpdate=true; };
+  /* vistas em raio X (carroceria translúcida): sem a sombra do casco, que viraria uma mancha no chão */
+  const raioX=()=>{ sun.castShadow=false; renderer.shadowMap.needsUpdate=true; };
+  const gira=(v=0.45)=>{ controls.autoRotate=true; controls.autoRotateSpeed=v; };
+  const noite=()=>{ setNoite(true); Object.assign(EST,{drl:true,farol:'baixo',posicao:true,interna:true}); };
+  const SL=[
+    {a:'cap', t:'Nômade', p:'Motorhome 100 % elétrico e solar para descer o litoral do Brasil, de Belém ao Chuí.', s:[],
+     cena(){ preset('p-ext'); noite(); cam(V(-0.5,1.2,0.1),V(-7.6,0.8,-5.1),32); gira(0.3); }},
+    {a:'mec', t:'Conceito e requisitos', p:'Um motorhome elétrico para duas pessoas, pensado para 7.000 km pelo litoral, só com tomada e sol.',
+     s:[['7.000','km','de Belém ao Chuí, até 8 h por dia'],['7','m','de comprimento, para 2 pessoas'],['5,2','t','de peso bruto total']],
+     cena(){ preset('p-camp'); }},
+    {a:'mec', t:'Carroceria, chassi e massas', p:'Parede sanduíche que isola como uma caixa térmica e o peso concentrado no piso, onde ajuda a estabilidade.',
+     s:[['30','mm','alumínio, espuma PIR e choupo'],['4.847','kg','carregado, 353 kg abaixo do PBT'],['0,84','m','do centro de gravidade ao solo']],
+     cena(){ preset('p-geral'); setOpacity(18); for(const k of ['interior','cabine','solar','detalhes','vidro']) setLayer(k,false); raioX(); select('bat',false); cam(V(0.2,0.6,0),V(-6.8,4.2,-7.4),30); }},
+    {a:'mec', t:'Aerodinâmica e forças resistivas', p:'Até uns 85 km/h, quem mais segura o carro é o pneu; acima disso, é o ar.',
+     s:[['0,37','','coeficiente de arrasto (Ansys Fluent)'],['5,1','m²','de área frontal'],['42','kW','para vencer ar e rolamento a 100 km/h']],
+     cena(){ preset('p-ext'); cam(V(0.3,1.2,0),V(0.3,1.6,-21),19); }},
+    {a:'mec', t:'Rodas, suspensão, direção e freios', p:'Rodagem dimensionada como a de um veículo de carga, com folga em todos os casos de projeto.',
+     s:[['2.725','kg','por pneu 245/70 R17.5'],['1,3','Hz','suspensão macia, de ônibus de viagem'],['261','°C','no disco, na pior frenagem (Ansys)']],
+     cena(){ preset('p-ext'); cam(V(-2.3,0.5,-0.95),V(-0.4,0.75,-3.9),24); }},
+    {a:'ele', t:'Motor, transmissão e desempenho', p:'Motor de ímãs permanentes com o inversor integrado e redução fixa, sem câmbio.',
+     s:[['400','kW','de pico no Cascadia iM-375'],['13:1','','de redução fixa, com diferencial'],['13,6','s','de 0 a 100 km/h']],
+     cena(){ preset('p-tecnico'); raioX(); select('motor',false); cam(V(1.3,0.45,0),V(7.4,3.9,6.4),30); }},
+    {a:'ele', t:'Bateria de tração', p:'A maior bateria que cabia no piso, protegida pela eletrônica, pelo arrefecimento e pelo uso de 90 % da carga.',
+     s:[['203,6','kWh','NCMA, 764 células LG'],['700','V','de tensão nominal'],['80','kW','de recarga rápida CCS2']],
+     cena(){ preset('p-tecnico'); raioX(); select('bat',false); cam(V(-0.6,0.35,0),V(-7.0,6.0,-7.4),30); }},
+    {a:'ele', t:'Energia solar', p:'Painéis fixos para gerar rodando e duas gavetas que quase dobram a área quando o carro para.',
+     s:[['3,64','kWp','4 × 510 W + 4 × 400 W'],['1,40','m','de curso de cada gaveta'],['15,9','kWh','por dia, no pior dia do ano']],
+     cena(){ preset('p-estac'); }},
+    {a:'ele', t:'Baixa tensão e cargas da casa', p:'A casa tem bateria própria de 48 V; o que falta no inverno sai da bateria de tração.',
+     s:[['14,9','kWh','no banco de 48 V da casa'],['21,9','kWh','de consumo da casa por dia'],['3 × 4','kW','de inversores 48 V → 230 V']],
+     cena(){ preset('p-tecnico'); setLayer('mecanico',false); setLayer('agua',false); raioX(); select('inv230',false); cam(V(1.2,0.6,0.2),V(9.2,5.2,-7.8),30); }},
+    {a:'ele', t:'Autonomia e viagem', p:'O sol sustenta a casa; a tomada sustenta a viagem.',
+     s:[['400','km','com a bateria cheia, a 90 km/h'],['393','km','num dia misto de cidade e estrada'],['12','dias','de Belém ao Chuí, com recarga diária']],
+     cena(){ preset('p-ext'); cam(V(-0.2,1.15,0),V(-9.6,2.2,-7.4),27); gira(0.5); }},
+    {a:'ter', t:'Arrefecimento', p:'Um único circuito de água resfria motor, inversor e bateria, sem compressor.',
+     s:[['10,9','kW','de perdas do motor no pico'],['120','canais','em cada placa fria da bateria'],['141','Pa','de perda de carga na placa']],
+     cena(){ preset('p-tecnico'); raioX(); select('rad',false); cam(V(-2.9,0.7,0),V(-7.8,3.0,-4.6),30); }},
+    {a:'ter', t:'Climatização, interior e custos', p:'Conforto de casa em 7 metros, com películas que tiram 1 kW da carga de frio.',
+     s:[['3,5','kW','de carga de frio, com películas'],['1,86','m','de pé-direito na sala'],['970','mil R$','em materiais, com impostos']],
+     cena(){ preset('p-interior'); EST.interna=true; }},
+    {a:'cap', t:'Obrigado', p:'O Nômade mostra que dá para viajar longe só com eletricidade, com o sol cuidando da casa.', s:[],
+     cena(){ preset('p-ext'); noite(); EST.freio=false; cam(V(0.6,1.15,0),V(10.4,1.5,6.4),28); gira(0.3); }},
+  ];
+  const ui=document.createElement('div'); ui.className='apr';
+  ui.innerHTML=`<div class="apr-card" aria-live="polite"></div>
+    <div class="apr-dica">Arraste para girar · role para aproximar · H esconde o texto</div>
+    <nav class="apr-nav" aria-label="Slides da apresentação">
+      <button class="apr-b seta" data-a="ant" aria-label="Slide anterior">‹</button>
+      <div class="apr-prog"></div>
+      <span class="apr-n"></span>
+      <button class="apr-b seta" data-a="prox" aria-label="Próximo slide">›</button>
+      <button class="apr-b extra" data-a="txt" aria-pressed="true">Texto</button>
+      <button class="apr-b extra" data-a="tela">Tela cheia</button>
+    </nav>`;
+  vp.appendChild(ui);
+  const card=ui.querySelector('.apr-card'), num=ui.querySelector('.apr-n'), prog=ui.querySelector('.apr-prog'), btTxt=ui.querySelector('[data-a=txt]');
+  const segs=SL.map((S,k)=>{ const b=document.createElement('button'); b.style.setProperty('--c',AREA[S.a].c);
+    b.setAttribute('aria-label',`${k+1}. ${S.t}`); b.title=S.t; b.addEventListener('click',()=>vai(k)); prog.appendChild(b); return b; });
+  const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const NF=SL.length-2;   // falas numeradas (sem a capa e o encerramento)
+  let atual=-1, tTroca=0;
+  function vai(i){
+    i=Math.max(0,Math.min(SL.length-1,i)); if(i===atual) return; atual=i;
+    const S=SL[i], A=AREA[S.a];
+    limpa(); S.cena(); syncUI(); sombraSuja=Math.max(sombraSuja,90); acorda(3000);
+    segs.forEach((b,k)=>{ b.classList.toggle('on',k===i); b.classList.toggle('feito',k<i); b.setAttribute('aria-current',k===i?'step':'false'); });
+    num.textContent = S.a==='cap' ? '' : `${String(i).padStart(2,'0')} / ${NF}`;
+    try{ history.replaceState(null,'',`?apresentacao&s=${i}`); }catch{}
+    clearTimeout(tTroca); card.classList.add('troca');
+    tTroca=setTimeout(()=>{
+      card.style.setProperty('--c',A.c); card.classList.toggle('capa',S.a==='cap');
+      const rot = S.a==='cap' ? A.n : `${A.n} · ${String(i).padStart(2,'0')}`;
+      card.innerHTML=`<div class="apr-area">${esc(rot)}</div><h2>${esc(S.t)}</h2><p>${esc(S.p)}</p>`+
+        (S.s.length?`<div class="apr-stats">${S.s.map(([v,u,l])=>`<div class="apr-stat"><b>${esc(v)}${u?`<small>${esc(u)}</small>`:''}</b><span>${esc(l)}</span></div>`).join('')}</div>`:'');
+      card.classList.remove('troca');
+    }, reduz||!card.innerHTML?0:220);
+  }
+  /* com o texto à esquerda, o carro é desenhado deslocado para a direita (só em telas largas) */
+  const desloca=()=>{ const w=vp.clientWidth,h=vp.clientHeight, k=(!document.body.classList.contains('limpo')&&w>760)?Math.round(w*0.14):0;
+    if(k) camera.setViewOffset(w,h,-k,0,w,h); else camera.clearViewOffset(); camera.updateProjectionMatrix(); acorda(600); };
+  new ResizeObserver(desloca).observe(vp); desloca();
+  const texto=v=>{ document.body.classList.toggle('limpo',!v); btTxt.setAttribute('aria-pressed',v); desloca(); };
+  const tela=()=>{ if(document.fullscreenElement) document.exitFullscreen?.(); else document.documentElement.requestFullscreen?.().catch(()=>{}); };
+  ui.querySelector('[data-a=ant]').addEventListener('click',()=>vai(atual-1));
+  ui.querySelector('[data-a=prox]').addEventListener('click',()=>vai(atual+1));
+  btTxt.addEventListener('click',()=>texto(document.body.classList.contains('limpo')));
+  ui.querySelector('[data-a=tela]').addEventListener('click',tela);
+  addEventListener('keydown',e=>{
+    if(FP.on||e.altKey||e.ctrlKey||e.metaKey) return;
+    const emBotao=!!e.target.closest?.('button'), k=e.key;
+    if(k==='ArrowRight'||k==='PageDown'||(k===' '&&!emBotao)){ e.preventDefault(); vai(atual+1); }
+    else if(k==='ArrowLeft'||k==='PageUp'){ e.preventDefault(); vai(atual-1); }
+    else if(k==='Home'){ e.preventDefault(); vai(0); }
+    else if(k==='End'){ e.preventDefault(); vai(SL.length-1); }
+    else if(k==='h'||k==='H') texto(document.body.classList.contains('limpo'));
+    else if(k==='f'||k==='F') tela();
+  });
+  garanteProps();
+  vai(Math.max(0,Math.min(SL.length-1,parseInt(PARAMS.get('s'))||0)));
+}
+
 /* o site pode trocar a cor da vitrine ao vivo */
 addEventListener('message',e=>{
   if(!VITRINE || window.parent===window || e.source!==window.parent || e.origin!==location.origin) return;
@@ -2790,7 +2953,7 @@ window.__MODELOS_PRONTOS = carregaModelos();
 window.__MODELOS_PRONTOS.then(()=>acorda());
 carregaMalha().then(()=>{ vp.classList.add('pronto'); aplicaCfg(false); acorda(2000);
   if(!VITRINE && !SHOT) setTimeout(garanteProps,1500);
-  if(SHOT) fazShot(SHOT); else if(PARAMS.has('filme')) montaFilme(); else if(VITRINE) montaVitrine(); else if(PARAMS.has('tecnico')) setTec(true); else preset('p-ext'); });
+  if(SHOT) fazShot(SHOT); else if(PARAMS.has('filme')) montaFilme(); else if(VITRINE) montaVitrine(); else if(PARAMS.has('apresentacao')) montaApresentacao(); else if(PARAMS.has('tecnico')) setTec(true); else preset('p-ext'); });
 </script>
 </body>
 </html>

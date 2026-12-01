@@ -44,6 +44,8 @@ O primeiro grava os quadros (1280 × 720, 30 fps, cerca de uma hora sem GPU); o 
 
 **Vistas cotadas:** `python3 ferramentas/vistas.py` lê os STL externos de `cad/stl/`, mede as cotas na própria geometria e gera `cad/desenhos/vistas_cotadas.pdf` (folha geral em 1:50 e uma folha por vista em 1:25) e os PNG.
 
+**Apresentação:** `apresentacao.html` (ou `configurador.html?apresentacao`) abre os 13 slides da apresentação final sobre o 3D: capa, as 11 falas do roteiro e o encerramento. Setas, Page Up/Down e espaço passam os slides (funciona com passador), H esconde o texto, F põe em tela cheia e `&s=4` abre direto num slide. O carro continua girável com o mouse em todos os slides.
+
 **STL e Fluent:** `node ferramentas/exporta_stl.js` exporta as peças do configurador para `cad/stl/` e `python3 ferramentas/gera_cfd.py` monta os conjuntos de `cad/cfd/`. O passo a passo do Fluent está em `docs/FLUENT.md`.
 
 **Geometria:** os scripts de `ferramentas/geometria/` leem `site/malha.json` e precisam do `trimesh` (`pip install trimesh`). `mapa.py` gera `lado.npy`, que o `gen_relevos.py` usa para refazer `site/relevos.json`.
