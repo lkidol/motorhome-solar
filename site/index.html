@@ -66,6 +66,9 @@ h2.disp{font-size:clamp(34px,5.2vw,82px)}
 .nav ul a{display:inline-flex;align-items:center;gap:6px;padding:12px 0;color:rgba(245,246,247,.82);white-space:nowrap}
 .nav ul a[aria-current="location"]{color:#fff;background-size:100% 2px}
 .nav::after{content:"";position:absolute;inset:auto 0 -1px;height:2px;background:var(--accent-text);transform:scaleX(var(--progresso,0));transform-origin:left;pointer-events:none}
+.nav .btn.sec{background:transparent;color:#fff;border-color:rgba(255,255,255,.4)}
+.nav .btn.sec:hover{background:#fff;color:#070708;border-color:#fff}
+.nav .so-estreito{display:none}
 .nav .btn{min-height:40px;padding:0 18px;font-size:11px;letter-spacing:.14em;white-space:nowrap;flex-shrink:0}
 .menu{display:none;margin-left:auto;min-height:40px;padding:0 16px;border-radius:var(--r);border:1px solid var(--line-strong);background:transparent;color:var(--ink);font:700 11px var(--font);letter-spacing:.18em;text-transform:uppercase}
 
@@ -246,6 +249,8 @@ footer .cred{grid-column:1/-1;margin-top:32px;padding-top:24px;border-top:1px so
 }
 @media (max-width:1100px){
   .nav ul{gap:18px}
+  .nav .nav-apr{display:none}
+  .nav .so-estreito{display:list-item}
   .marca small{display:none}
   .nums .wrap{grid-template-columns:repeat(2,1fr)}
   .num:nth-child(3){border-left:0;padding-left:0}
@@ -307,7 +312,9 @@ footer .cred{grid-column:1/-1;margin-top:32px;padding-top:24px;border-top:1px so
       <li><a class="lnk" href="#design">Arquitetura</a></li>
       <li><a class="lnk" href="#interior">Interior</a></li>
       <li><a class="lnk" href="#comprar">Atelier</a></li>
+      <li class="so-estreito"><a class="lnk" href="apresentacao.html">Apresentação</a></li>
     </ul>
+    <a class="btn sec nav-apr" href="apresentacao.html">Apresentação</a>
     <a class="btn" href="#comprar">Configurar</a>
     <button class="menu" id="menu-bt" aria-expanded="false" aria-controls="menu-lista">Menu</button>
   </nav>
@@ -592,6 +599,7 @@ footer .cred{grid-column:1/-1;margin-top:32px;padding-top:24px;border-top:1px so
       <ul>
         <li><a class="lnk" href="#comprar">05 / Escolher Pintura</a></li>
         <li><a class="lnk" href="configurador.html">Abrir Configurador 3D</a></li>
+        <li><a class="lnk" href="apresentacao.html">Apresentação do Projeto</a></li>
         <li><a class="lnk" href="configurador.html?tecnico">Modo Técnico (Cotas &amp; Malha)</a></li>
       </ul>
     </div>
@@ -606,7 +614,8 @@ footer .cred{grid-column:1/-1;margin-top:32px;padding-top:24px;border-top:1px so
 (function(){
   const nav=document.getElementById('nav');
   const bt=document.getElementById('menu-bt');
-  const links=[...document.querySelectorAll('#menu-lista a')];
+  const todos=[...document.querySelectorAll('#menu-lista a')];
+  const links=todos.filter(a=>a.hash);
   const secoes=links.map(a=>document.querySelector(a.hash));
   function menu(aberto){
     nav.classList.toggle('aberto',aberto);
@@ -614,7 +623,7 @@ footer .cred{grid-column:1/-1;margin-top:32px;padding-top:24px;border-top:1px so
     bt.textContent=aberto?'Fechar':'Menu';
   }
   bt.addEventListener('click',()=>menu(!nav.classList.contains('aberto')));
-  links.forEach(a=>a.addEventListener('click',()=>menu(false)));
+  todos.forEach(a=>a.addEventListener('click',()=>menu(false)));
   nav.addEventListener('keydown',e=>{
     if(e.key==='Escape' && nav.classList.contains('aberto')){
       menu(false);

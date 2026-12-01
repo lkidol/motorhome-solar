@@ -67,6 +67,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .btn:hover{transform:translateY(-1px);box-shadow:0 6px 18px rgba(18,21,23,.18)}
 .btn:active{transform:translateY(1px) scale(.99);box-shadow:none}
 .btn-2{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-weight:550;font-size:14px;transition:transform .15s,border-color .2s,background .2s}
+a.btn-2{text-decoration:none}
 .btn-2:hover{transform:translateY(-1px);border-color:var(--ink)}
 .btn-2:active{transform:translateY(1px)}
 .btn-2[aria-pressed="true"]{background:var(--ink);color:var(--surface);border-color:var(--ink)}
@@ -428,7 +429,7 @@ body.apres.limpo .apr-dica{opacity:0}
       <li><button data-passo="5" aria-label="Resumo"><span>6</span><b class="rot">Resumo</b></button></li>
     </ol>
   </nav>
-  <div class="top-acoes"><button id="tec-btn" class="btn-2" aria-pressed="false">Modo técnico</button></div>
+  <div class="top-acoes"><a class="btn-2 apr-link" href="apresentacao.html">Apresentação</a><button id="tec-btn" class="btn-2" aria-pressed="false">Modo técnico</button></div>
 </header>
 <main class="app">
   <div id="vp">
