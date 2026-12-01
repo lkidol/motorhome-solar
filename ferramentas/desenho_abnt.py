@@ -381,19 +381,18 @@ def notas(F, x, y, linhas=None):
               '    (NBR 10067).',
               '2. Medidas tiradas do modelo 3D (cad/stl); linhas ocultas',
               '    omitidas.',
-              '3. Pneus 225/75 R16C 121/120R; rodado duplo traseiro.',
+              '3. Pneus 245/70 R17.5 143/141M; rodagem simples.',
               '4. Painel solar fixo no teto; gavetas solares recolhidas.',
-              '5. Bitola dianteira entre centros dos pneus; traseira entre',
-              '    centros dos pares do rodado duplo.']
+              '5. Bitola entre centros dos pneus.']
     for i, s in enumerate(linhas):
         F.texto(x, y - 6 - i * 4.6, s, h=H_COTA)
 
 
 def dados(F, x, y, lin=None, w0=54, w1=24):
     lin = lin or [('Comprimento total', '7094'), ('Comprimento da carroceria', '7000'), ('Largura da carroceria', '2294'),
-           ('Altura total (com painel solar)', '2470'), ('Entre-eixos', '4000'), ('Bitola dianteira / traseira', '1700 / 1550'),
-           ('Vão livre', '190'), ('Massa em ordem de marcha', '4389 kg'),
-           ('Massa com 2 ocupantes e carga', '4798 kg'), ('PBT', '5200 kg')]
+           ('Altura total (com painel solar)', '2470'), ('Entre-eixos', '4000'), ('Bitola', '1700'),
+           ('Vão livre', '190'), ('Massa em ordem de marcha', '4438 kg'),
+           ('Massa com 2 ocupantes e carga', '4847 kg'), ('PBT', '5200 kg')]
     h = 5.0
     F.texto(x, y, 'DADOS GERAIS', h=H_TXT)
     top = y - 2.5
@@ -486,7 +485,7 @@ def gerar():
     F.cota_lin(Fr(V.XR0, V.ZTOP - 0.9), Fr(V.XR1, V.ZTOP - 0.9), Fr(0, V.ZTOP)[1] + 8, f'{round((V.XR1 - V.XR0) * 1000)}')
 
     # ---- cotas da vista traseira ----
-    F.cota_lin(Tr(-0.775, V.CHAO), Tr(0.775, V.CHAO), y_solo - 8, '1550')
+    F.cota_lin(Tr(-0.85, V.CHAO), Tr(0.85, V.CHAO), y_solo - 8, '1700')
 
     # ---- cotas da vista superior ----
     yS = Su(0, -V.XR1)[1] - 8

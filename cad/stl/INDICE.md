@@ -61,10 +61,10 @@ Gerado por `ferramentas/gera_cfd.py` a partir de `ferramentas/exporta_stl.js`. M
 | `detalhes/toldo.stl` | Detalhes externos: Toldo retrátil em cassete (3,1 m) | 1.798 | -1,189 a -1,029 | -0,735 a 2,435 | 0,951 a 1,059 |
 | `detalhes/vinco.stl` | Detalhes externos: Vinco de ombro (na cor do carro) | 1.978 | -1,147 a 1,147 | -2,820 a 3,450 | -0,254 a -0,228 |
 | `eletrico/bat.stl` | Elétrico: Bateria de tração 203,6 kWh NCMA (764 × LG E72B, 191S4P) | 7.056 | -0,700 a 0,700 | -1,700 a 0,300 | -1,070 a -0,810 |
-| `eletrico/bat48.stl` | Elétrico: Banco de 48 V: 56 × LG E72B (14S4P, 14,9 kWh) + BMS JK | 588 | -0,480 a -0,225 | 1,750 a 2,150 | -0,700 a -0,440 |
+| `eletrico/bat48.stl` | Elétrico: Banco de 48 V: 56 × LG E72B (14S4P, 14,9 kWh) + BMS JK | 588 | -0,540 a -0,270 | 1,750 a 2,150 | -0,700 a -0,440 |
 | `eletrico/cabosCC.stl` | Elétrico: Cabos CC de alta tensão (caixa AT → iM-375) | 2.776 | -0,045 a 0,376 | 0,441 a 1,378 | -0,970 a -0,676 |
 | `eletrico/ccs.stl` | Elétrico: Tomada de carga CCS2 (80 kW em CC) | 588 | 0,920 a 0,990 | 2,500 a 2,680 | -0,150 a 0,000 |
-| `eletrico/conv.stl` | Elétrico: Conversores: Epic EPC 3k5, Daygreen 48 → 12 V e 2 MPPT Victron 250/60 | 2.940 | 0,225 a 0,480 | 1,810 a 2,240 | -0,680 a -0,440 |
+| `eletrico/conv.stl` | Elétrico: Conversores: Epic EPC 3k5, Daygreen 48 → 12 V e 2 MPPT Victron 250/60 | 2.940 | 0,280 a 0,540 | 1,810 a 2,240 | -0,680 a -0,440 |
 | `eletrico/hv.stl` | Elétrico: Caixa de alta tensão: contatores, pré-carga e fusível | 588 | 0,350 a 0,750 | 0,305 a 0,595 | -1,050 a -0,850 |
 | `eletrico/inv230.stl` | Elétrico: Inversores 3 × Victron Phoenix 48/5000 (48 V → 230 V) | 1.764 | -0,222 a 0,964 | 1,860 a 2,638 | -0,810 a -0,405 |
 | `interior/acab.stl` | Interior: Fechamentos, forros e soleiras | 14.112 | -1,070 a 1,070 | -2,880 a 1,700 | -1,070 a -0,320 |
@@ -84,10 +84,10 @@ Gerado por `ferramentas/gera_cfd.py` a partir de `ferramentas/exporta_stl.js`. M
 | `interior/piso.stl` | Interior: Piso elevado (sobre bateria e tanques) | 2.352 | -1,040 a 1,040 | -1,950 a 1,300 | -1,060 a -0,784 |
 | `interior/roupa.stl` | Interior: Guarda-roupa sobre a caixa de roda (esq.) | 2.352 | 0,555 a 1,030 | 1,220 a 1,700 | -0,370 a 0,960 |
 | `mecanico/direcao.stl` | Mecânico: Caixa de direção + freios | 588 | -0,550 a 0,550 | -2,550 a -2,400 | -0,950 a -0,800 |
-| `mecanico/estepe.stl` | Mecânico: Estepe Ø0,74 m (ou kit de reparo) | 144 | -0,822 a -0,078 | 2,178 a 2,922 | -0,550 a -0,325 |
+| `mecanico/estepe.stl` | Mecânico: Estepe Ø0,78 m (ou kit de reparo) | 144 | -0,840 a -0,060 | 2,160 a 2,940 | -0,545 a -0,325 |
 | `mecanico/motor.stl` | Mecânico: Cascadia iM-375: motor e inversor integrados | 588 | -0,210 a 0,210 | 1,350 a 1,750 | -0,740 a -0,435 |
-| `mecanico/redutor.stl` | Mecânico: Redutor Cascadia SR-309 + diferencial Ford 9″ (12,7:1) | 588 | -0,250 a 0,250 | 1,500 a 1,820 | -0,900 a -0,740 |
-| `rodas/rodas.stl` | Rodas: 6 rodas: simples na frente e rodado duplo atrás (pneu 225/75 R16C, Ø 0,744 m) | 89.576 | -1,023 a 1,023 | -2,672 a 2,072 | -1,290 a -0,546 |
+| `mecanico/redutor.stl` | Mecânico: Redutor 13:1 + diferencial | 588 | -0,250 a 0,250 | 1,500 a 1,820 | -0,900 a -0,740 |
+| `rodas/rodas.stl` | Rodas: 4 rodas (pneu 245/70 R17.5, Ø 0,79 m) | 60.160 | -0,970 a 0,970 | -2,690 a 2,090 | -1,290 a -0,510 |
 | `solar/gav0.stl` | Painel solar: Gaveta solar esquerda (recolhida) | 12 | -0,270 a 1,030 | -1,300 a 2,100 | 1,109 a 1,121 |
 | `solar/gav1.stl` | Painel solar: Gaveta solar direita (recolhida) | 12 | -1,030 a 0,270 | -1,300 a 2,100 | 1,139 a 1,151 |
 | `solar/sol_fixo.stl` | Painel solar: Painel solar fixo do teto | 352 | -1,000 a 1,000 | -1,600 a 2,800 | 1,078 a 1,180 |

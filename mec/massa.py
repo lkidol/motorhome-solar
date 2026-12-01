@@ -12,10 +12,10 @@ AQUI = pathlib.Path(__file__).resolve().parent
 XLSX = AQUI.parent / 'plan' / 'Inventario_de_Massas_Motorhome_Solar.xlsx'
 
 wb = openpyxl.load_workbook(XLSX, data_only=True)
-proj = {r[0]: r[1] for r in wb['Projeto'].iter_rows(min_row=2, max_row=14, max_col=2, values_only=True) if r[0]}
+proj = {r[0]: r[1] for r in wb['Projeto'].iter_rows(min_row=2, max_row=13, max_col=2, values_only=True) if r[0]}
 VAO = float(proj['Vão livre (fundo ao solo)'])
 S_F, S_T = float(proj['Eixo dianteiro (s)']), float(proj['Eixo traseiro (s)'])
-BITOLA = (float(proj['Bitola dianteira (centro dos pneus)']) + float(proj['Bitola traseira (centro do rodado duplo)'])) / 2   # SSF com a bitola média
+BITOLA = float(proj['Bitola (centro dos pneus)'])
 
 CEN = {'Vazio': 'vazio', 'Ordem de marcha': 'om', 'Carregado': 'proj'}
 itens, var = [], []
