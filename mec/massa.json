@@ -435,6 +435,22 @@
   },
   {
    "sub": "Mecânica",
+   "nome": "Bomba de vácuo elétrica do servofreio",
+   "mat": "Hella UP30 (8TG 009 286-001), 12 V, palhetas rotativas, < 15 A em média; alimenta sozinha o servo a vácuo do Daily. Inclui suporte, válvula de retenção e mangueiras",
+   "m": 1.5,
+   "s": 0.6,
+   "x": 0.4,
+   "px": 0.0,
+   "h": 0.5,
+   "ds": 0.2,
+   "dx": 0.15,
+   "dh": 0.15,
+   "naoSusp": false,
+   "origem": "Estimativa",
+   "cen": "vazio"
+  },
+  {
+   "sub": "Mecânica",
    "nome": "Suspensão dianteira: parte não suspensa",
    "mat": "Iveco Daily 70C: mangas, metade dos braços sobrepostos e amortecedores",
    "m": 44.0,
@@ -446,7 +462,7 @@
    "dx": 0.4,
    "dh": 0.4,
    "naoSusp": true,
-   "origem": "Levantamento",
+   "origem": "Estimativa",
    "cen": "vazio"
   },
   {
@@ -462,7 +478,7 @@
    "dx": 1.4,
    "dh": 0.5,
    "naoSusp": false,
-   "origem": "Levantamento",
+   "origem": "Estimativa",
    "cen": "vazio"
   },
   {
@@ -478,7 +494,7 @@
    "dx": 1.6,
    "dh": 0.35,
    "naoSusp": true,
-   "origem": "Levantamento",
+   "origem": "Estimativa",
    "cen": "vazio"
   },
   {
@@ -494,7 +510,7 @@
    "dx": 1.5,
    "dh": 0.3,
    "naoSusp": false,
-   "origem": "Levantamento",
+   "origem": "Estimativa",
    "cen": "vazio"
   },
   {
@@ -510,7 +526,7 @@
    "dx": 0.1,
    "dh": 0.1,
    "naoSusp": false,
-   "origem": "Levantamento",
+   "origem": "Estimativa",
    "cen": "vazio"
   },
   {
@@ -836,7 +852,7 @@
   {
    "sub": "Térmica",
    "nome": "Bombas Pierburg CWA 150 e Rheinmetall CWP 50 + válvula de 3 vias",
-   "mat": "12 V CC: 200 W (CWA 150), 54 W (CWP 50) e ≈ 5 W (válvula); 1,0 + 0,6 + 0,4 kg",
+   "mat": "12 V CC: 180 W (CWA 150), 54 W (CWP 50) e ≈ 5 W (válvula); 1,0 + 0,6 + 0,4 kg",
    "m": 2.0,
    "s": 0.45,
    "x": 0.0,
@@ -948,8 +964,8 @@
   {
    "sub": "Térmica",
    "nome": "Chuveiro elétrico 5 kW + bomba d'água 12 V",
-   "mat": "Chuveiro elétrico de 5 kW em 230 V CA (Planilha Final – Elétrica, ≈ 0,33 h/dia) + bomba d'água de diafragma 12 V, no banheiro",
-   "m": 3.0,
+   "mat": "Chuveiro elétrico de 5 kW em 230 V CA (Planilha Final – Elétrica, ≈ 0,33 h/dia) + bomba d'água de diafragma Seaflo 21 Series 12 V (1,0 GPM ≈ 3,8 L/min, 40 psi, 4 A máx., pressostato), no banheiro",
+   "m": 1.6,
    "s": 4.23,
    "x": 0.575,
    "px": 0.0,
@@ -1686,52 +1702,52 @@
  ],
  "cen": {
   "vazio": {
-   "m": 4406.45352,
-   "s": 3.5175965187986367,
-   "x": 0.012538058125256248,
-   "h": 0.6379787797965926,
-   "hsolo": 0.8279787797965925,
-   "Rf": 1853.3581854500005,
-   "Rr": 2553.0953345499993,
-   "pf": 0.4206008703003409,
-   "Ixx": 3757.2370866197843,
-   "Iyy": 14572.294909110904,
-   "Izz": 14020.244104063691,
-   "SSF": 1.026596358192679
+   "m": 4406.5535199999995,
+   "s": 3.516377026143552,
+   "x": 0.01249125197508097,
+   "h": 0.6377532525509868,
+   "hsolo": 0.8277532525509869,
+   "Rf": 1854.7436854499997,
+   "Rr": 2551.80983455,
+   "pf": 0.420905743464112,
+   "Ixx": 3756.1490430508957,
+   "Iyy": 14583.476167739784,
+   "Izz": 14031.898751268498,
+   "SSF": 1.0268760616529777
   },
   "om": {
-   "m": 4501.45352,
-   "s": 3.5002195384658776,
-   "x": 0.018993502871934572,
-   "h": 0.6401207581323642,
-   "hsolo": 0.8301207581323642,
-   "Rf": 1912.87068545,
-   "Rr": 2588.58283455,
-   "pf": 0.42494511538353064,
-   "Ixx": 3802.7149832014607,
-   "Iyy": 14722.376864802609,
-   "Izz": 14185.160750645577,
-   "SSF": 1.0239474096664694
+   "m": 4501.5535199999995,
+   "s": 3.499026167792847,
+   "x": 0.01894754110576475,
+   "h": 0.6398999427913057,
+   "hsolo": 0.8298999427913056,
+   "Rf": 1914.2561854499997,
+   "Rr": 2587.2973345499995,
+   "pf": 0.4252434580517883,
+   "Ixx": 3801.6338693456687,
+   "Iyy": 14733.3757991241,
+   "Izz": 14196.631478293595,
+   "SSF": 1.0242198561203526
   },
   "proj": {
-   "m": 4909.95352,
-   "s": 3.5855778451849782,
-   "x": 0.008462069995318407,
-   "h": 0.6378693458426059,
-   "hsolo": 0.8278693458426059,
-   "Rf": 1981.6844354500006,
-   "Rr": 2928.269084549999,
-   "pf": 0.4036055387037555,
-   "Ixx": 4013.08498751598,
-   "Iyy": 15996.076447965883,
-   "Izz": 15511.983319477258,
-   "SSF": 1.0267320613675694
+   "m": 4910.0535199999995,
+   "s": 3.584482020513699,
+   "x": 0.008420146581212826,
+   "h": 0.6376669474511145,
+   "hsolo": 0.8276669474511146,
+   "Rf": 1983.0699354499998,
+   "Rr": 2926.9835845499997,
+   "pf": 0.40387949487157526,
+   "Ixx": 4011.995070734859,
+   "Iyy": 16007.98926194929,
+   "Izz": 15524.368037867644,
+   "SSF": 1.0269831393142643
   }
  },
  "subs": {
-  "Mecânica": 2216.96352,
+  "Mecânica": 2218.46352,
   "Elétrica": 1405.0000000000002,
-  "Térmica": 152.04000000000002,
+  "Térmica": 150.64000000000001,
   "Hidráulica": 26.0,
   "Interiores": 543.95,
   "Acessórios externos": 62.5,

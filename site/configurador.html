@@ -3015,7 +3015,7 @@ const GRAFS={
     {tipo:'barras', rot:'Carga térmica', item:'32', titulo:'Carga de frio', barras:{u:'W',d:0,itens:D.carga32||[['Sol pelos vidros',1553],['Vidros (convecção)',572],['Paredes, teto e piso',517],['Ventilação (latente)',290],['Equipamentos',156],['Ventilação (sensível)',144],['Pessoas (sensível)',140],['Pessoas (latente)',90]],cor:3},
      nota:'3,46 kW com 33 °C fora, 25 °C dentro e 2 pessoas; quase metade vem do sol nos vidros.', fonte:MEM+', item 32'},
     {tipo:'barras', rot:'Custos', item:'24', titulo:'Custo de material por subárea', barras:{u:'mil R$',d:1,itens:D.custos,cor:4},
-     nota:'R$ 967.647 com frete e impostos; 56 % na Elétrica.', fonte:'Inventário de Massas — Nômade, aba Custos — resumo'}].filter(Boolean),
+     nota:'R$ 1.055.710 com frete e impostos; 51 % na Elétrica.', fonte:'Inventário de Massas — Nômade, aba Custos — resumo'}].filter(Boolean),
 };
 
 function montaApresentacao(){
@@ -3065,7 +3065,7 @@ function montaApresentacao(){
      s:[['10,9','kW','rejeitados no radiador'],['15,7','L/min','de vazão da bomba'],['147','°C','no cabo a 400 A (limite 180)']],
      i:[['Circuito','etilenoglicol 50 %, 19,8 L'],['Radiador','800 × 400 mm, 2 ventiladores de 16″'],['Redutor','óleo a 93 °C, limite de 120 °C']], g:'termica', cena(){ preset('p-tecnico'); raioX(); select('rad',false); cam(V(-2.9,0.7,0),V(-7.8,3.0,-4.6),30); }},
     {a:'ter', t:'Climatização, interior e custos', p:'Conforto de casa em 7 metros, com películas que tiram 1 kW da carga de frio.',
-     s:[['52','°C','na cabine fechada ao sol'],['3,5','kW','de carga de frio'],['968','mil R$','de material, com impostos']],
+     s:[['52','°C','na cabine fechada ao sol'],['3,5','kW','de carga de frio'],['1,06','mi R$','de material, com impostos']],
      i:[['Ar-condicionado','2 × Dometic FreshWell 3000'],['Consumo','1,3 kW elétricos no pior caso'],['Sem película','a cabine chegaria a 65,8 °C']], g:'clima', cena(){ preset('p-interior'); EST.interna=true; }},
     {a:'cap', t:'Obrigado', p:'O Nômade mostra que dá para viajar longe só com eletricidade, com o sol cuidando da casa.', s:[],
      cena(){ preset('p-ext'); noite(); EST.freio=false; cam(V(0.6,1.15,0),V(10.4,1.5,6.4),28); gira(0.3); }},
