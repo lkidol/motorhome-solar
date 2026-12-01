@@ -82,7 +82,7 @@ j = le('item33')
 if j:
     S = j['series']
     D['item33'] = {
-        'rot': 'Freio', 'item': '33', 'titulo': 'Disco traseiro: frenagem de 30 para 10 m/s em 5 s e resfriamento',
+        'rot': 'Freio', 'item': '33', 'titulo': 'Temperatura do disco de freio',
         'x': {'t': 'Tempo', 'u': 's', 'min': 0, 'max': 60, 'dt': 0, 'dh': 1},
         'paineis': [{'y': {'t': 'Temperatura', 'u': '°C', 'min': 0, 'max': 300, 'dt': 0, 'd': 1}, 'ser': [
             {'n': 'Face de atrito (máx.)', 'x': S[0]['x'], 'y': S[0]['y']},
@@ -91,7 +91,7 @@ if j:
             {'n': 'Analítico', 'x': S[3]['x'], 'y': S[3]['y'], 'cor': 3, 'tr': 1}],
             'refs': [{'x': 5, 'n': 'fim da frenagem'}],
             'pts': [{'x': j['pico']['x'], 'y': j['pico']['y'], 'n': '261 °C em 4,97 s'}]}],
-        'nota': 'Pico de 261 °C na face ao fim da frenagem (586 kJ no disco); em 60 s o disco já está em 153 °C. A solução analítica confirma o início.',
+        'nota': 'Pico de 261 °C ao fim da frenagem de 30 para 10 m/s; um minuto depois, 153 °C.',
         'fonte': MEM + ', item 33 (diferenças finitas 2D; Ansys na mesma faixa)'}
 
 # ---- item 34: bateria na recarga
@@ -101,20 +101,20 @@ if j:
     nomes = ['25 °C', '33 °C', '40 °C', '40 °C com chiller']
     ad = j['adiabatico']['series']
     D['item34'] = [{
-        'rot': '80 kW com placa fria', 'item': '34', 'titulo': 'Célula mais quente na recarga de 80 kW, por temperatura ambiente',
+        'rot': '80 kW com placa fria', 'item': '34', 'titulo': 'Recarga de 80 kW com placa fria',
         'x': {'t': 'Tempo de recarga', 'u': 'h', 'min': 0, 'max': 2.3, 'dt': 1, 'dh': 2},
         'paineis': [{'y': {'t': 'Temperatura da célula', 'u': '°C', 'min': 20, 'max': 55, 'dt': 0, 'd': 1},
                      'ser': [dict(n=nomes[k], x=s['x'], y=s['y'], **({'tr': 1} if k == 3 else {})) for k, s in enumerate(pf)],
                      'refs': [{'y': 45, 'n': 'limite em carga: 45 °C'}]}],
-        'nota': 'Com o radiador, a célula fica em 43,7 °C a 33 °C de ambiente, abaixo de 45 °C; a 40 °C passaria do limite, por isso o BMS reduz a recarga para 55 kW.',
+        'nota': '43,7 °C com 33 °C de ambiente, abaixo do limite de 45 °C.',
         'fonte': MEM + ', item 34 (modelo 1D conferido no Ansys: 43,69 °C)'}, {
-        'rot': 'Sem resfriamento', 'item': '34', 'titulo': 'Recargas de 20 e 80 kW sem resfriamento (pack adiabático)',
+        'rot': 'Sem resfriamento', 'item': '34', 'titulo': 'Recargas sem resfriamento',
         'x': {'t': 'Tempo de recarga', 'u': 'h', 'min': 0, 'max': 9.2, 'dt': 0, 'dh': 1},
         'paineis': [{'y': {'t': 'Temperatura das células', 'u': '°C', 'min': 20, 'max': 60, 'dt': 0, 'd': 1},
                      'ser': [{'n': '20 kW, 25 °C', 'x': ad[0]['x'], 'y': ad[0]['y']}, {'n': '20 kW, 33 °C', 'x': ad[1]['x'], 'y': ad[1]['y'], 'cor': 2},
                              {'n': '80 kW, 25 °C', 'x': ad[3]['x'], 'y': ad[3]['y'], 'cor': 1}, {'n': '80 kW, 33 °C', 'x': ad[4]['x'], 'y': ad[4]['y'], 'cor': 3}],
                      'refs': [{'y': 45, 'n': 'limite em carga: 45 °C'}]}],
-        'nota': 'No carregador de 20 kW as células sobem só 4,7 °C em 9,2 h e dispensam resfriamento; a 80 kW subiriam 18,8 °C e passariam do limite a 33 °C.',
+        'nota': 'A 20 kW as células sobem menos de 5 °C; a 80 kW, quase 19 °C.',
         'fonte': MEM + ', item 34'}]
 
 # ---- item 35: radiador, bomba e ventiladores
@@ -129,39 +129,39 @@ if j:
     corta = lambda s, lim: ([x for x, y in zip(s['x'], s['y']) if y <= lim], [y for y in s['y'] if y <= lim])
     sx, sy = corta(b[1], 1.6)
     D['item35a'] = {
-        'rot': 'Radiador', 'item': '35', 'titulo': 'Temperaturas do fluido e do ar ao longo do radiador (4 passes)',
+        'rot': 'Radiador', 'item': '35', 'titulo': 'Temperaturas ao longo do radiador',
         'x': {'t': 'Comprimento percorrido pelo fluido', 'u': 'm', 'min': 0, 'max': 3.2, 'dt': 1, 'dh': 2},
         'faixas': [[0, 0.8, 'Passe 1'], [0.8, 1.6, 'Passe 2'], [1.6, 2.4, 'Passe 3'], [2.4, 3.2, 'Passe 4']],
         'paineis': [{'y': {'t': 'Temperatura', 'u': '°C', 'min': 20, 'max': 55, 'dt': 0, 'd': 1}, 'ser': [
             {'n': 'Fluido', 'x': rad[0]['x'], 'y': rad[0]['y']}, {'n': 'Ar na saída', 'x': ax, 'y': ay, 'cor': 1}],
             'refs': [{'y': 25, 'n': 'ar na entrada: 25 °C'}]}],
-        'nota': 'O fluido entra a 50,9 °C e sai a 40,0 °C, rejeitando os 10,9 kW de perdas do motor e do inversor na potência máxima.',
+        'nota': 'O fluido entra a 50,9 °C e sai a 40,0 °C, rejeitando 10,9 kW.',
         'fonte': MEM + ', item 35 (ε-NTU discretizado, UA = 622 W/K)'}
     D['item35b'] = {
-        'rot': 'Bomba', 'item': '35', 'titulo': 'Ponto de operação da bomba Pierburg CWA 150',
+        'rot': 'Bomba', 'item': '35', 'titulo': 'Ponto de operação da bomba',
         'x': {'t': 'Vazão', 'u': 'L/min', 'min': 0, 'max': 25, 'dt': 0, 'dh': 1},
         'paineis': [{'y': {'t': 'Pressão', 'u': 'bar', 'min': 0, 'max': 1.6, 'dt': 1, 'd': 3}, 'ser': [
             {'n': 'Bomba', 'x': b[0]['x'], 'y': b[0]['y']}, {'n': 'Sistema', 'x': sx, 'y': sy, 'cor': 1}],
             'pts': [{'x': j['bomba']['ponto_operacao']['x'], 'y': j['bomba']['ponto_operacao']['y'], 'n': '15,7 L/min a 0,845 bar', 'cor': 2}]}],
-        'nota': 'O cruzamento das curvas dá 15,7 L/min; a maior perda de carga é a do inversor (0,52 bar).',
+        'nota': '15,7 L/min a 0,85 bar, no cruzamento das curvas.',
         'fonte': MEM + ', item 35'}
     vx, vy = corta(v[1], 260)
     D['item35c'] = {
-        'rot': 'Ventiladores', 'item': '35', 'titulo': 'Lado do ar: 2 ventiladores SPAL de 16″ e o núcleo do radiador',
+        'rot': 'Ventiladores', 'item': '35', 'titulo': 'Ventiladores e núcleo do radiador',
         'x': {'t': 'Vazão de ar', 'u': 'm³/h', 'min': 0, 'max': 7000, 'dt': 0, 'dh': 0},
         'paineis': [{'y': {'t': 'Pressão estática', 'u': 'Pa', 'min': 0, 'max': 260, 'dt': 0, 'd': 0}, 'ser': [
             {'n': 'Ventiladores', 'x': v[0]['x'], 'y': v[0]['y']}, {'n': 'Núcleo', 'x': vx, 'y': vy, 'cor': 1}],
             'pts': [{'x': j['ventilador']['ponto_operacao']['x'], 'y': j['ventilador']['ponto_operacao']['y'], 'n': '5.471 m³/h a 81 Pa', 'cor': 2, 'la': 'end', 'ld': -9}]}],
-        'nota': 'Com o carro parado (pior caso), os ventiladores passam 5.471 m³/h pelo núcleo, 4,75 m/s na face.',
+        'nota': '5.471 m³/h de ar com o carro parado, o pior caso.',
         'fonte': MEM + ', item 35'}
 
 # ---- item 30: só os valores de regime (o módulo cabo_item30.py não está no Drive)
 D['item30'] = {
-    'tipo': 'barras', 'rot': 'Cabos', 'item': '30', 'titulo': 'Centro do condutor dos cabos CC de 70 mm² em regime permanente',
+    'tipo': 'barras', 'rot': 'Cabos', 'item': '30', 'titulo': 'Temperatura no centro do cabo',
     'barras': {'u': '°C', 'd': 1, 'semPct': 1, 'cor': 3, 'ref': {'x': 180, 'n': 'limite do cabo: 180 °C'}, 'itens': [
         ['400 A, par encostado, ar a 60 °C', 147.1], ['400 A, mesmo caso no Ansys', 146.8], ['400 A, cabo afastado, ar a 60 °C', 143.3],
         ['400 A, par, ar a 25 °C', 113.4], ['291 A (aclive de 6°), ar a 60 °C', 103.5]]},
-    'nota': 'Na corrente máxima do pack, o condutor fica 33 °C abaixo do limite; o campo 2D em Python e o Ansys diferem 0,35 °C.',
+    'nota': 'A 400 A o condutor fica 33 °C abaixo do limite; o Ansys confirma.',
     'fonte': MEM + ', item 30'}
 
 # ---- item 31: cabine ao longo do dia
@@ -169,7 +169,7 @@ j = le('item31')
 if j:
     S = j['series']
     D['item31'] = {
-        'rot': 'Cabine ao sol', 'item': '31', 'titulo': 'Cabine fechada ao sol em 21 de junho, com 25 °C fora',
+        'rot': 'Cabine ao sol', 'item': '31', 'titulo': 'Cabine fechada ao sol',
         'x': {'t': 'Hora solar', 'u': 'h', 'min': 6.5, 'max': 17.5, 'dt': 0, 'dh': 1},
         'paineis': [{'y': {'t': 'Temperatura do ar interno', 'u': '°C', 'min': 20, 'max': 60, 'dt': 0, 'd': 1}, 'ser': [
             {'n': 'Fechado desde cedo', 'x': S[0]['x'], 'y': S[0]['y']},
@@ -178,7 +178,7 @@ if j:
             {'n': 'Com exaustor ligado', 'x': S[3]['x'], 'y': S[3]['y'], 'cor': 2}],
             'refs': [{'y': 25, 'n': 'ambiente: 25 °C'}],
             'pts': [{'x': 14.273, 'y': 50.0, 'n': 'máx. 50 °C às 14h15', 'cor': 0, 'lu': 12}]}],
-        'nota': 'Ao meio-dia o regime permanente é de 52,4 °C (65,8 °C sem película); o exaustor de 30 W segura a cabine em 32 °C.',
+        'nota': 'Máximo de 50 °C às 14h15; com o exaustor ligado, 32 °C.',
         'fonte': MEM + ', item 31 (frente para o norte, pior orientação)'}
     D['carga32'] = sorted([[{'Paredes': 'Paredes, teto e piso', 'Vidros conv.': 'Vidros (convecção)', 'Ventilação sens.': 'Ventilação (sensível)',
                              'Pessoas sens.': 'Pessoas (sensível)', 'Pessoas lat.': 'Pessoas (latente)', 'Ventilação lat.': 'Ventilação (latente)'}.get(n, n), w]

@@ -297,95 +297,100 @@ body.apres .top, body.apres .painel, body.apres .ficha, body.apres .cams, body.a
 body.apres .app{display:block}
 body.apres #vp{position:fixed;inset:0;height:auto;min-height:0}
 body.apres #vp::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(4,6,8,.78) 0,rgba(4,6,8,.35) 34%,transparent 58%),linear-gradient(0deg,rgba(4,6,8,.7) 0,transparent 26%)}
-.apr{position:absolute;inset:0;z-index:2;pointer-events:none;color:#eef2f5;font-family:inherit}
+.apr{--sans:"Inter",system-ui,sans-serif;--disp:"Archivo",system-ui,sans-serif;--m:clamp(20px,4.4vw,76px);--base:clamp(86px,12vh,110px);--txt:rgba(232,237,241,.8);--mudo:rgba(232,237,241,.52);--fio:rgba(255,255,255,.1);
+  position:absolute;inset:0;z-index:2;pointer-events:none;color:#eef2f5;font-family:var(--sans);font-feature-settings:"tnum" 1;-webkit-font-smoothing:antialiased}
 .apr button{pointer-events:auto;font:inherit}
-.apr-card{position:absolute;left:clamp(16px,4vw,64px);bottom:clamp(84px,11vh,128px);width:min(560px,calc(100% - 32px));transition:opacity .22s,transform .22s}
-.apr-card.troca{opacity:0;transform:translateY(10px)}
+/* cartão de texto: título, frase, três números e uma ficha curta */
+.apr-card{position:absolute;left:var(--m);bottom:var(--base);width:min(520px,calc(100% - 2*var(--m)));transition:opacity .28s,transform .28s}
+body.apres.com-graf .apr-card{width:min(420px,31vw)}
+.apr-card.troca{opacity:0;transform:translateY(8px)}
 body.apres.limpo .apr-card{opacity:0}
-.apr-area{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:650;letter-spacing:.09em;text-transform:uppercase;color:var(--c,#e9dcc6)}
-.apr-area::before{content:"";width:26px;height:2px;border-radius:2px;background:currentColor}
-.apr-card h2{margin:.35em 0 .3em;font-size:clamp(30px,3.6vw,52px);line-height:1.04;font-weight:650;letter-spacing:-.015em;text-wrap:balance}
-.apr-card.capa h2{font-size:clamp(56px,8vw,112px);letter-spacing:-.03em}
-.apr-card p{margin:0 0 22px;max-width:44ch;font-size:clamp(16px,1.35vw,20px);line-height:1.42;color:#c8d0d7;text-wrap:pretty}
-.apr-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-.apr-stat{padding:13px 14px 14px;border-radius:12px;background:rgba(12,15,19,.74);border:1px solid rgba(255,255,255,.1);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
-.apr-stat b{display:block;font-size:clamp(24px,2.3vw,34px);line-height:1.02;font-weight:650;color:#fff;font-variant-numeric:tabular-nums;white-space:nowrap}
-.apr-stat b small{margin-left:4px;font-size:.48em;font-weight:600;color:var(--c,#c8d0d7)}
-.apr-stat span{display:block;margin-top:7px;font-size:13px;line-height:1.3;color:#a9b4be}
-.apr-dica{position:absolute;top:18px;right:22px;font-size:13px;color:rgba(255,255,255,.55);transition:opacity .3s;animation:apr-some .6s 10s forwards}
+.apr-area{display:flex;align-items:center;gap:12px;font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--c,#e9dcc6)}
+.apr-area::before{content:"";width:28px;height:1.5px;background:currentColor}
+.apr-area em{font-style:normal;color:var(--mudo);letter-spacing:.08em}
+.apr-card h2{margin:16px 0 14px;font:600 clamp(32px,3.3vw,50px)/1.04 var(--disp);font-stretch:110%;letter-spacing:-.022em;text-wrap:balance}
+.apr-card.capa h2{font-size:clamp(64px,8.6vw,128px);font-stretch:125%;letter-spacing:-.035em;margin-bottom:18px}
+.apr-card p{margin:0;max-width:40ch;font-size:clamp(16px,1.22vw,19px);line-height:1.5;color:var(--txt);text-wrap:pretty}
+.apr-card.capa p{max-width:34ch;font-size:clamp(18px,1.5vw,22px)}
+.apr-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:28px;border-top:1px solid rgba(255,255,255,.16)}
+.apr-stat{padding:16px 12px 0 0;min-width:0}
+.apr-stat+.apr-stat{padding-left:16px;border-left:1px solid var(--fio)}
+.apr-stat b{display:block;font:600 clamp(26px,2.25vw,36px)/1 var(--disp);font-stretch:104%;letter-spacing:-.015em;color:#fff;white-space:nowrap}
+.apr-stat b small{margin-left:5px;font:500 .42em var(--sans);letter-spacing:0;color:var(--c,#c8d0d7)}
+.apr-stat span{display:block;margin-top:9px;font-size:12.5px;line-height:1.38;color:var(--mudo)}
+.apr-ficha{display:grid;grid-template-columns:max-content 1fr;margin:26px 0 0;font-size:13.5px;line-height:1.4}
+.apr-ficha dt,.apr-ficha dd{margin:0;padding:9px 0;border-top:1px solid var(--fio)}
+.apr-ficha dt{padding-right:20px;color:var(--mudo)}
+.apr-ficha dd{color:#e6ebef}
+.apr-dica{position:absolute;top:20px;right:var(--m);font-size:12.5px;color:rgba(255,255,255,.5);transition:opacity .3s;animation:apr-some .6s 10s forwards}
 @keyframes apr-some{to{opacity:0}}
 body.apres.limpo .apr-dica{opacity:0}
-.apr-nav{position:absolute;left:clamp(16px,4vw,64px);right:clamp(16px,4vw,64px);bottom:22px;display:flex;align-items:center;gap:12px}
-.apr-prog{flex:1;display:flex;gap:5px;align-items:center;min-width:0}
+/* navegação */
+.apr-nav{position:absolute;left:var(--m);right:var(--m);bottom:26px;display:flex;align-items:center;gap:10px}
+.apr-prog{flex:1;display:flex;gap:4px;align-items:center;min-width:0}
 .apr-prog button{flex:1;height:22px;padding:0;border:0;background:transparent;cursor:pointer;position:relative}
-.apr-prog button::before{content:"";position:absolute;left:0;right:0;top:9px;height:4px;border-radius:4px;background:rgba(255,255,255,.18);transition:background .25s}
-.apr-prog button.feito::before{background:color-mix(in srgb,var(--c) 55%,transparent)}
-.apr-prog button.on::before{background:var(--c);top:8px;height:6px}
+.apr-prog button::before{content:"";position:absolute;left:0;right:0;top:10px;height:2px;border-radius:2px;background:rgba(255,255,255,.16);transition:background .25s,height .25s,top .25s}
+.apr-prog button.feito::before{background:color-mix(in srgb,var(--c) 50%,transparent)}
+.apr-prog button.on::before{background:var(--c);top:9px;height:4px}
 .apr-prog button:hover::before{background:color-mix(in srgb,var(--c) 75%,transparent)}
-.apr-n{min-width:62px;text-align:center;font-size:14px;font-weight:600;color:#c8d0d7;font-variant-numeric:tabular-nums}
-.apr-b{height:40px;min-width:40px;padding:0 14px;border:1px solid rgba(255,255,255,.14);border-radius:999px;background:rgba(12,15,19,.74);color:#e7ecf0;font-size:14px;font-weight:550;cursor:pointer;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
-.apr-b:hover{background:rgba(255,255,255,.14);color:#fff}
-.apr-b[aria-pressed="true"]{background:#eef2f5;color:#101418}
-.apr-b.seta{width:40px;padding:0;font-size:20px;line-height:1}
-.apr-b:focus-visible,.apr-prog button:focus-visible{outline:2px solid #fff;outline-offset:2px}
-/* mais informações no cartão e painel de gráficos interativos (resultados das simulações) */
-.apr-pts{margin:14px 0 0;padding:0;list-style:none;display:grid;gap:6px;max-width:52ch}
-.apr-pts li{position:relative;padding-left:16px;font-size:clamp(13px,1.02vw,15px);line-height:1.38;color:#c8d0d7}
-.apr-pts li::before{content:"";position:absolute;left:2px;top:.58em;width:6px;height:6px;border-radius:50%;background:var(--c,#c8d0d7)}
-.apr-pts li b{color:#fff;font-weight:600}
-.apr-graf{--sf:#0e1216;position:absolute;right:clamp(16px,4vw,64px);top:clamp(16px,6vh,56px);bottom:clamp(84px,11vh,112px);width:min(660px,46vw);display:flex;flex-direction:column;padding:16px 18px 14px;border-radius:16px;background:rgba(14,18,22,.9);border:1px solid rgba(255,255,255,.1);box-shadow:0 24px 60px rgba(0,0,0,.35);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);pointer-events:auto;transition:opacity .22s,transform .22s}
+.apr-n{min-width:58px;text-align:center;font-size:13px;font-weight:500;color:var(--mudo)}
+.apr-b{height:36px;min-width:36px;padding:0 14px;border:1px solid rgba(255,255,255,.12);border-radius:999px;background:rgba(10,13,16,.6);color:#dfe5ea;font-size:13px;font-weight:500;cursor:pointer;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);transition:background .2s,color .2s}
+.apr-b:hover{background:rgba(255,255,255,.12);color:#fff}
+.apr-b[aria-pressed="true"]{background:rgba(255,255,255,.9);color:#101418;border-color:transparent}
+.apr-b.seta{width:36px;padding:0;font-size:18px;line-height:1}
+.apr-b:focus-visible,.apr-prog button:focus-visible,.apr-g-abas button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+/* painel de gráficos */
+.apr-graf{position:absolute;right:var(--m);top:clamp(24px,7vh,64px);bottom:var(--base);width:min(760px,53vw);display:flex;flex-direction:column;padding:22px 24px 16px;border-radius:14px;background:linear-gradient(180deg,rgba(14,17,21,.84),rgba(9,11,14,.9));border:1px solid rgba(255,255,255,.07);box-shadow:0 30px 80px rgba(0,0,0,.4);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);pointer-events:auto;transition:opacity .28s,transform .28s}
 .apr-graf[hidden]{display:none}
-.apr-graf.troca{opacity:0;transform:translateY(10px)}
 body.apres.limpo .apr-graf{opacity:0;pointer-events:none}
-.apr-g-topo{display:flex;align-items:center;gap:10px;flex-wrap:wrap;min-height:30px}
-.apr-g-item{font-size:12px;font-weight:650;letter-spacing:.09em;text-transform:uppercase;color:var(--c,#c8d0d7);margin-right:auto}
-.apr-g-abas{display:flex;gap:4px;flex-wrap:wrap}
-.apr-g-abas button{height:30px;padding:0 12px;border:1px solid rgba(255,255,255,.14);border-radius:999px;background:transparent;color:#c8d0d7;font-size:13px;font-weight:550;cursor:pointer}
-.apr-g-abas button:hover{background:rgba(255,255,255,.1);color:#fff}
-.apr-g-abas button[aria-selected="true"]{background:#eef2f5;border-color:#eef2f5;color:#101418}
-.apr-graf h3{margin:10px 0 2px;font-size:clamp(17px,1.4vw,21px);font-weight:620;line-height:1.2;color:#fff;text-wrap:balance}
-.apr-g-leg{display:flex;flex-wrap:wrap;gap:4px 14px;margin:6px 0 2px;font-size:12.5px;color:#c8d0d7}
-.apr-g-leg span{display:inline-flex;align-items:center;gap:6px}
-.apr-g-leg i{width:14px;height:3px;border-radius:2px;background:var(--k)}
+.apr-g-topo{display:flex;align-items:center;gap:16px;min-height:26px;border-bottom:1px solid var(--fio)}
+.apr-g-abas{display:flex;gap:18px;flex-wrap:wrap;margin-right:auto}
+.apr-g-abas button{position:relative;height:30px;padding:0;border:0;background:none;color:var(--mudo);font-size:13px;font-weight:500;cursor:pointer;transition:color .2s}
+.apr-g-abas button::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--c,#fff);transform:scaleX(0);transition:transform .25s}
+.apr-g-abas button:hover{color:#fff}
+.apr-g-abas button[aria-selected="true"]{color:#fff}
+.apr-g-abas button[aria-selected="true"]::after{transform:none}
+.apr-g-item{font-size:11.5px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--mudo);white-space:nowrap}
+.apr-graf h3{margin:16px 0 4px;font:600 clamp(17px,1.35vw,21px)/1.25 var(--sans);letter-spacing:-.01em;color:#fff;text-wrap:balance}
+.apr-g-nota{margin:0;font-size:14px;line-height:1.45;color:var(--txt);text-wrap:pretty}
+.apr-g-leg{display:flex;flex-wrap:wrap;gap:4px 16px;margin:12px 0 0;font-size:12.5px;color:var(--txt)}
+.apr-graf.rotulado .apr-g-leg{display:none}
+.apr-g-leg span{display:inline-flex;align-items:center;gap:7px}
+.apr-g-leg i{width:16px;height:2.5px;border-radius:2px;background:var(--k)}
 .apr-g-leg i.tr{background:repeating-linear-gradient(90deg,var(--k) 0 4px,transparent 4px 7px)}
-.apr-g-leg i.bl{width:10px;height:10px;border-radius:3px}
-.apr-g-area{position:relative;flex:1;min-height:150px;margin-top:4px}
-.apr-g-area svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;font-family:inherit}
-.apr-g-area .eixo text{fill:#9aa5af;font-size:11.5px;font-variant-numeric:tabular-nums}
-.apr-g-area .eixo line{stroke:rgba(255,255,255,.08)}
-.apr-g-area .eixo .base{stroke:rgba(255,255,255,.28)}
-.apr-g-area .tit-eixo{fill:#9aa5af;font-size:11.5px}
-.apr-g-area .ref line{stroke:#9c9c9c;stroke-width:1.4;stroke-dasharray:5 4}
-.apr-g-area .ref text{fill:#c8d0d7;font-size:11.5px}
+.apr-g-area{position:relative;flex:1;min-height:150px;margin-top:14px}
+.apr-g-area svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;font-family:var(--sans)}
+.apr-g-area .eixo text{fill:rgba(232,237,241,.5);font-size:11.5px}
+.apr-g-area .eixo line{stroke:rgba(255,255,255,.06)}
+.apr-g-area .eixo .base{stroke:rgba(255,255,255,.24)}
+.apr-g-area .tit-eixo{fill:rgba(232,237,241,.5);font-size:11.5px}
+.apr-g-area .ref line{stroke:rgba(232,237,241,.45);stroke-width:1.2;stroke-dasharray:4 4}
+.apr-g-area .ref text{fill:rgba(232,237,241,.7);font-size:11.5px}
 .apr-g-area .rot-fim{font-size:12px;font-weight:600}
-.apr-g-area .cruz{stroke:rgba(255,255,255,.45);stroke-width:1}
-.apr-g-dica{position:absolute;z-index:2;pointer-events:none;min-width:150px;max-width:260px;padding:9px 11px;border-radius:10px;background:#f3f5f7;color:#14191e;font-size:12.5px;line-height:1.4;box-shadow:0 10px 28px rgba(0,0,0,.35);font-variant-numeric:tabular-nums}
-.apr-g-dica b{display:block;margin-bottom:3px;font-weight:650}
-.apr-g-dica div{display:flex;align-items:center;gap:6px;justify-content:space-between}
-.apr-g-dica div span{display:inline-flex;align-items:center;gap:6px;color:#3c4650}
-.apr-g-dica div i{width:10px;height:3px;border-radius:2px;background:var(--k)}
-.apr-g-dica em{font-style:normal;font-weight:650}
-.apr-g-nota{margin:8px 0 0;font-size:13.5px;line-height:1.4;color:#dfe5ea;text-wrap:pretty}
-.apr-g-nota::before{content:"→ ";color:var(--c,#c8d0d7)}
-.apr-g-fonte{margin:4px 0 0;font-size:11.5px;color:#7f8b96}
+.apr-g-area .cruz{stroke:rgba(255,255,255,.4);stroke-width:1;visibility:hidden}
+.apr-g-area .cruz.on{visibility:visible}
+body.apres.com-graf #vp::after{background:linear-gradient(90deg,rgba(4,6,8,.82) 0,rgba(4,6,8,.55) 40%,rgba(4,6,8,.45) 100%),linear-gradient(0deg,rgba(4,6,8,.7) 0,transparent 26%)}
+.apr-g-dica{position:absolute;z-index:2;pointer-events:none;min-width:150px;max-width:260px;padding:10px 12px;border-radius:10px;background:#f4f6f8;color:#14191e;font-size:12.5px;line-height:1.45;box-shadow:0 12px 30px rgba(0,0,0,.35)}
+.apr-g-dica b{display:block;margin-bottom:4px;font-weight:600}
+.apr-g-dica div{display:flex;align-items:center;gap:8px;justify-content:space-between}
+.apr-g-dica div span{display:inline-flex;align-items:center;gap:6px;color:#4a545e}
+.apr-g-dica div i{width:10px;height:2.5px;border-radius:2px;background:var(--k)}
+.apr-g-dica em{font-style:normal;font-weight:600}
 @media (max-width:1180px){
-  .apr-graf{left:clamp(16px,4vw,64px);width:auto;top:16px;bottom:84px}
+  .apr-graf{left:var(--m);width:auto;top:16px}
   body.apres.com-graf .apr-card{opacity:0;pointer-events:none}
 }
 @media (max-width:760px){
-  .apr-graf{left:10px;right:10px;top:10px;bottom:70px;padding:12px}
-  .apr-pts{display:none}
-}
-@media (max-width:760px){
-  .apr-card{bottom:76px}
-  .apr-card p{margin-bottom:14px}
-  .apr-stats{gap:6px}
-  .apr-stat{padding:9px 10px}
-  .apr-stat span{font-size:12px}
+  .apr{--m:14px;--base:72px}
+  .apr-graf{top:10px;padding:14px}
+  .apr-ficha{display:none}
+  .apr-stats{margin-top:18px}
+  .apr-stat+.apr-stat{padding-left:10px}
+  .apr-stat span{font-size:11.5px}
   .apr-dica,.apr-b.extra{display:none}
   .apr-nav{bottom:14px;gap:8px}
 }
-@media (prefers-reduced-motion:reduce){ .apr-card{transition:none} }
+@media (prefers-reduced-motion:reduce){ .apr-card,.apr-graf{transition:none} }
 @media (max-width:850px){
   body.vitrine .dica-vp{display:none}
 }
@@ -2566,7 +2571,8 @@ function enquadra(){
 const PARAMS=new URLSearchParams(location.search);
 const SHOT=PARAMS.get('shot'), VITRINE=PARAMS.has('vitrine');
 if(SHOT) document.body.classList.add('shot');
-if(PARAMS.has('apresentacao')) document.body.classList.add('apres');
+if(PARAMS.has('apresentacao')){ document.body.classList.add('apres');
+  const f=document.createElement('link'); f.rel='stylesheet'; f.href='https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap'; document.head.appendChild(f); }
 if(VITRINE){
   document.body.classList.add('vitrine');
   if(window.parent!==window){
@@ -2883,7 +2889,7 @@ function grafico(host,G){
   function desenha(){
     W=area.clientWidth; H=area.clientHeight; if(W<50||H<50) return; svg.innerHTML=''; svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
     if(G.tipo==='barras') return barras();
-    const P=G.paineis, rotFim=P.some(p=>p.ser.length>1&&p.ser.length<=4&&!p.semRot&&p.ser.every(x=>x.n.length<=14)), mL=58, mR=rotFim?100:18, mT=22, mB=40, gap=40;
+    let faltaRot=false; const P=G.paineis, rotFim=P.some(p=>p.ser.length>1&&p.ser.length<=4&&!p.semRot&&p.ser.every(x=>x.n.length<=14)), mL=58, mR=rotFim?100:18, mT=22, mB=40, gap=40;
     const iw=W-mL-mR, hp=(H-mT-mB-gap*(P.length-1))/P.length;
     const X=G.x, sx=X.log? v=>mL+(Math.log10(v)-Math.log10(X.min))/(Math.log10(X.max)-Math.log10(X.min))*iw : v=>mL+(v-X.min)/(X.max-X.min)*iw;
     const gx=el('g',{class:'eixo'},svg);
@@ -2902,6 +2908,7 @@ function grafico(host,G){
         for(let j=0;j<s.x.length;j++){ if(s.y[j]==null||s.x[j]<X.min||s.x[j]>X.max) continue; if(ly&&s.y[j]<=0) continue; const yy=Math.max(y0-2,Math.min(y0+hp+2,sy(s.y[j]))); d+=(d?'L':'M')+sx(s.x[j]).toFixed(1)+' '+yy.toFixed(1); }
         el('path',{d,fill:'none',stroke:cor,'stroke-width':s.w||2.2,'stroke-linejoin':'round','stroke-linecap':'round','stroke-dasharray':s.tr?'6 5':'none'},gs);
         if(rotFim&&!p.semRot&&p.ser.length>1&&p.ser.every(x=>x.n.length<=14)){ let j=s.x.length-1; while(j>0&&(s.y[j]==null||s.x[j]>X.max)) j--; if(sx(s.x[j])>=mL+iw*0.9) rots.push({y:sy(s.y[j]),n:s.n,cor}); } });
+      if(p.ser.length>1&&!p.semRot&&rots.length<p.ser.length) faltaRot=true;
       rots.sort((a,b)=>a.y-b.y); for(let k=1;k<rots.length;k++) if(rots[k].y-rots[k-1].y<15) rots[k].y=rots[k-1].y+15;
       rots.forEach(r=>{ const t=el('text',{class:'rot-fim',x:mL+iw+8,y:Math.min(y0+hp,r.y)+4,fill:r.cor},svg); t.textContent=r.n; });
       (p.pts||[]).forEach(q=>{ const x=sx(q.x), y=sy(q.y); el('circle',{cx:x,cy:y,r:5.5,fill:GCOR[q.cor??0],stroke:'#0e1216','stroke-width':2},gs);
@@ -2911,7 +2918,7 @@ function grafico(host,G){
     gTicks(X.min,X.max,Math.max(3,Math.round(iw/80)),X.log).forEach(t=>{ const x=sx(t), y=mT+(hp+gap)*P.length-gap; const tx=el('text',{x,y:y+17,'text-anchor':'middle'},gx); tx.textContent=nf(t,X.dt??2); });
     const tx=el('text',{class:'tit-eixo',x:mL+iw,y:H-4,'text-anchor':'end'},svg); tx.textContent=`${X.t}${X.u?` [${X.u}]`:''}`;
     const cruz=el('line',{class:'cruz',y1:mT,y2:H-mB,x1:-9,x2:-9},svg), pontos=el('g',{},svg);
-    estado={sx,iw,mL,cruz,pontos,paineis,X};
+    estado={sx,iw,mL,cruz,pontos,paineis,X}; host.classList.toggle('rotulado',!faltaRot);
   }
   function barras(){
     const B=G.barras, its=B.itens, n=its.length, mL=Math.min(190,W*0.36), mR=74, mT=4, mB=6, bh=Math.min(30,(H-mT-mB)/n*0.72), pas=(H-mT-mB)/n;
@@ -2931,14 +2938,14 @@ function grafico(host,G){
     if(!estado) return; const r=svg.getBoundingClientRect(), px=ev.clientX-r.left; const {sx,iw,mL,cruz,pontos,paineis,X}=estado;
     if(px<mL||px>mL+iw){ sai(); return; }
     const f=(px-mL)/iw, x= X.log? 10**(Math.log10(X.min)+f*(Math.log10(X.max)-Math.log10(X.min))) : X.min+f*(X.max-X.min);
-    cruz.setAttribute('x1',px); cruz.setAttribute('x2',px); pontos.innerHTML='';
+    cruz.setAttribute('x1',px); cruz.setAttribute('x2',px); cruz.classList.add('on'); pontos.innerHTML='';
     let html=`<b>${X.t}: ${nf(x,X.dh??X.dt??1)} ${X.u||''}</b>`;
     if(G.faixas){ const fx=G.faixas.find(([a,b])=>x>=a&&x<b); if(fx) html+=`<div><span>${fx[2]}</span></div>`; }
     paineis.forEach(({p,sy})=>p.ser.forEach((s,k)=>{ const y=gInterp(s.x,s.y,x); if(y==null) return; const cor=GCOR[s.cor??k];
       el('circle',{cx:px,cy:sy(y),r:4.5,fill:cor,stroke:'#0e1216','stroke-width':2},pontos);
       html+=`<div><span><i style="--k:${cor}"></i>${s.n}</span><em>${nf(y,s.d??p.y.d??1)} ${p.y.u||''}</em></div>`; }));
     dica.innerHTML=html; dica.hidden=false; const dw=dica.offsetWidth; dica.style.left=(px+16+dw>W? px-16-dw : px+16)+'px'; dica.style.top='8px'; }
-  function sai(){ dica.hidden=true; if(estado){ estado.cruz.setAttribute('x1',-9); estado.cruz.setAttribute('x2',-9); estado.pontos.innerHTML=''; } }
+  function sai(){ dica.hidden=true; if(estado){ estado.cruz.classList.remove('on'); estado.pontos.innerHTML=''; } }
   svg.addEventListener('pointermove',move); svg.addEventListener('pointerdown',move); svg.addEventListener('pointerleave',sai);
   const ro=new ResizeObserver(()=>desenha()); ro.observe(area); desenha();
   return ()=>ro.disconnect();
@@ -2947,57 +2954,57 @@ function grafico(host,G){
 /* gráficos de cada slide, montados a partir de apr/graficos.json (planilhas da Elétrica e scripts da Térmica) */
 const PL='Planilha Final – Elétrica', MEM='Memorial de cálculo – Térmica e Fluidos';
 const GRAFS={
-  massa:D=>[{tipo:'barras', rot:'Massas', item:'18', titulo:'Massa carregada por subárea: 4.847 kg', barras:{u:'kg',d:0,itens:D.massa},
-    nota:'353 kg abaixo do PBT de 5.200 kg, que é a massa usada em todas as simulações de dinâmica e energia.', fonte:'Inventário de Massas — Nômade'}],
+  massa:D=>[{tipo:'barras', rot:'Massas', item:'18', titulo:'Massa por subárea', barras:{u:'kg',d:0,itens:D.massa},
+    nota:'4.847 kg carregado, 353 kg abaixo do peso bruto de 5.200 kg usado nas simulações.', fonte:'Inventário de Massas — Nômade'}],
   aero:D=>{ const F=D.forcas; return [
-    {rot:'Forças', item:'21', titulo:'Forças resistivas em função da velocidade', x:{t:'Velocidade',u:'km/h',min:0,max:F.v[F.v.length-1],dt:0},
+    {rot:'Forças', item:'21', titulo:'Forças resistivas', x:{t:'Velocidade',u:'km/h',min:0,max:F.v[F.v.length-1],dt:0},
      paineis:[{y:{t:'Força',u:'N',min:0,max:Math.ceil(Math.max(...F.fres)/500)*500,dt:0,d:0},ser:[{n:'Rolamento',x:F.v,y:F.frol},{n:'Arrasto',x:F.v,y:F.farr},{n:'Total',x:F.v,y:F.fres,cor:2}]}],
-     nota:'O rolamento domina até cerca de 100 km/h; acima disso, o arrasto, que cresce com o quadrado da velocidade.', fonte:PL+', aba Aerodinâmica (Cd = 0,369, A = 5,1 m², Cr linear com a velocidade)'},
-    {rot:'Potências', item:'22', titulo:'Potência resistiva e potência de tração disponível', x:{t:'Velocidade',u:'km/h',min:0,max:140,dt:0},
+     nota:'O pneu domina até 100 km/h; acima disso, o ar.', fonte:PL+', aba Aerodinâmica (Cd = 0,369, A = 5,1 m², Cr linear com a velocidade)'},
+    {rot:'Potências', item:'22', titulo:'Potência resistiva e de tração', x:{t:'Velocidade',u:'km/h',min:0,max:140,dt:0},
      paineis:[{y:{t:'Potência nas rodas',u:'kW',min:0,max:250,dt:0,d:1},ser:[{n:'Resistiva',x:F.v,y:F.pres},{n:'Tração (pico)',x:F.v28,y:F.ptrac,cor:1}].concat(F.ptrac_cont?[{n:'Tração (contínua)',x:F.v28,y:F.ptrac_cont,cor:3,tr:1}]:[]),
        refs:[{y:209.8,n:'limite da bateria: 210 kW'}]}],
-     nota:'A 100 km/h bastam 46 kW contra 210 kW disponíveis (limite dos 400 A da bateria); a sobra vai para aceleração e subidas.', fonte:PL+', abas Aerodinâmica e 28'}]; },
+     nota:'A 100 km/h bastam 46 kW; o pack entrega até 210 kW.', fonte:PL+', abas Aerodinâmica e 28'}]; },
   motor:D=>{ const M=D.motor, A=D.acel, out=[
-    {rot:'Curvas do motor', item:'4', titulo:'Cascadia iM-375: torque e potência por rotação', x:{t:'Rotação',u:'rpm',min:0,max:12000,dt:0,dh:0},
+    {rot:'Curvas do motor', item:'4', titulo:'Torque e potência do iM-375', x:{t:'Rotação',u:'rpm',min:0,max:12000,dt:0,dh:0},
      paineis:[{y:{t:'Torque',u:'N·m',min:0,max:650,dt:0,d:0},ser:[{n:'Pico',x:M.rpm,y:M.tq_pico},{n:'Contínuo',x:M.rpm,y:M.tq_cont,cor:1,tr:1}]},
               {y:{t:'Potência',u:'kW',min:0,max:450,dt:0,d:0},ser:[{n:'Pico',x:M.rpm,y:M.p_pico},{n:'Contínuo',x:M.rpm,y:M.p_cont,cor:1,tr:1}],semRot:1}],
-     nota:'Torque constante até cerca de 6.800 rpm e potência constante acima; a 100 km/h o motor gira a 8.842 rpm.', fonte:'Cascadia Motion (iM-375SiC a 700 V), em '+PL+', aba 28'}];
+     nota:'590 N·m até 6.800 rpm; a 100 km/h o motor gira a 8.842 rpm.', fonte:'Cascadia Motion (iM-375SiC a 700 V), em '+PL+', aba 28'}];
     if(M.eficiencia&&M.eficiencia.x) out.push({rot:'Eficiência', item:'4', titulo:'Eficiência do conjunto motor e inversor', x:{t:M.eficiencia.x_label||'Rotação',u:'',min:Math.min(...M.eficiencia.x),max:Math.max(...M.eficiencia.x),dt:0},
       paineis:[{y:{t:'Eficiência',u:'%',min:Math.floor(Math.min(...M.eficiencia.y)/5)*5,max:100,dt:0,d:1},ser:[{n:'Eficiência',x:M.eficiencia.x,y:M.eficiencia.y}]}], fonte:PL});
     out.push({rot:'0 a 100 km/h', item:'28', titulo:'Arrancada no plano, sem vento', x:{t:'Tempo',u:'s',min:0,max:30,dt:0,dh:1},
       paineis:[{y:{t:'Velocidade',u:'km/h',min:0,max:140,dt:0,d:0},ser:[{n:'Regime de pico',x:A.t,y:A.v}].concat(A.t_cont?[{n:'Regime contínuo',x:A.t_cont,y:A.v_cont,cor:1,tr:1}]:[]),
         refs:[{y:100,n:'100 km/h'},{y:130,n:'limite do pneu: 130 km/h'}], pts:[{x:13.61,y:100,n:'13,6 s',ld:8,lu:12}]}],
-      nota:'13,6 s de 0 a 100 km/h no regime de pico; a máxima é de 136 km/h pela rotação do motor, cortada em 130 km/h.', fonte:PL+', aba 28'});
+      nota:'0 a 100 km/h em 13,6 s; a máxima fica em 130 km/h, pelo pneu.', fonte:PL+', aba 28'});
     return out; },
   casa:D=>{ const S=D.autonomia_solar; return [
-    {tipo:'barras', rot:'Consumo da casa', item:'9 e 13', titulo:'Consumo diário com ar-condicionado: 21,9 kWh', barras:{u:'kWh',d:2,itens:D.consumo,cor:1},
-     nota:'O ar-condicionado responde por 37 % do consumo; sem ele, a casa gasta 13,7 kWh por dia.', fonte:PL+', aba Bateria de Baixa Tensão'},
-    {rot:'Autonomia solar', item:'25', titulo:'Distância por dia só com a energia solar', x:{t:'Velocidade',u:'km/h',min:0,max:Math.min(130,S.v[S.v.length-1]),dt:0,dh:0},
+    {tipo:'barras', rot:'Consumo da casa', item:'9 e 13', titulo:'Consumo diário da casa', barras:{u:'kWh',d:2,itens:D.consumo,cor:1},
+     nota:'21,9 kWh por dia, 37 % no ar-condicionado.', fonte:PL+', aba Bateria de Baixa Tensão'},
+    {rot:'Autonomia solar', item:'25', titulo:'Distância por dia só com o sol', x:{t:'Velocidade',u:'km/h',min:0,max:Math.min(130,S.v[S.v.length-1]),dt:0,dh:0},
      paineis:[{y:{t:'Autonomia',u:'km',min:0,max:12,dt:0,d:1},ser:[{n:'Autonomia solar',x:S.v,y:S.km}],pts:[{x:40,y:8.69,n:'8,7 km a 40 km/h'},{x:80,y:5.67,n:'5,7 km a 80 km/h'}]}],
-     nota:'Descontada a casa, sobram 2 kWh por dia para tração; quanto mais rápido, menor o alcance.', fonte:PL+', aba Simulações Energéticas'}]; },
+     nota:'Descontada a casa, sobram 2 kWh: 8,7 km a 40 km/h e 5,7 km a 80 km/h.', fonte:PL+', aba Simulações Energéticas'}]; },
   viagem:D=>{ const C=D.ciclo27, S=D.autonomia_solar, V=D.viagem29;
     const kmkwh=S.v.map((v,k)=>S.p_kw[k]>0.05? v/S.p_kw[k] : null);
     const out=[
-    {rot:'Ciclo do dia', item:'27', titulo:'Ciclo de 1 hora repetido até a bateria chegar a 30 %', x:{t:'Tempo',u:'min',min:0,max:C.t[C.t.length-1],dt:0,dh:1}, faixas:C.sit,
+    {rot:'Ciclo do dia', item:'27', titulo:'Ciclo de 1 hora: velocidade e potência', x:{t:'Tempo',u:'min',min:0,max:C.t[C.t.length-1],dt:0,dh:1}, faixas:C.sit,
      paineis:[{y:{t:'Velocidade',u:'km/h',min:0,max:100,dt:0,d:0},ser:[{n:'Velocidade',x:C.t,y:C.v}]},
               {y:{t:'Potência elétrica',u:'kW',min:Math.min(0,Math.floor(Math.min(...C.p)/25)*25),max:Math.ceil(Math.max(...C.p)/25)*25,dt:0,d:1},ser:[{n:'Potência',x:C.t,y:C.p,cor:1,w:1.6}]}],
-     nota:'69,5 km e 25,4 kWh por ciclo: 390 km em 5,6 h por dia, com 25 kW de média e picos de 125 kW nas arrancadas.', fonte:PL+', aba 27'},
+     nota:'Repetido até 30 % da bateria: 390 km em 5,6 h, com picos de 125 kW.', fonte:PL+', aba 27'},
     {rot:'Consumo', item:'26', titulo:'Distância por energia da bateria', x:{t:'Velocidade',u:'km/h',min:10,max:130,dt:0,dh:0},
      paineis:[{y:{t:'Distância por consumo',u:'km/kWh',min:0,max:8,dt:0,d:2},ser:[{n:'Consumo',x:S.v,y:kmkwh}],pts:[{x:40,y:4.27,n:'4,27 km/kWh'},{x:80,y:2.79,n:'2,79 km/kWh'}]}],
-     nota:'Velocidade constante, no plano, com eficiências de transmissão, motor e inversor.', fonte:PL+', aba Simulações Energéticas'}];
+     nota:'4,27 km/kWh a 40 km/h e 2,79 km/kWh a 80 km/h, no plano.', fonte:PL+', aba Simulações Energéticas'}];
     if(V){ const ser=[]; if(V.s2) ser.push({n:'Recarga diária',x:V.s2.v,y:V.s2.dias,d:1,cor:1}); if(V.s3) ser.push({n:'Ciclos 90 → 10 %',x:V.s3.v,y:V.s3.dias,d:0,cor:2}); if(V.s1) ser.push({n:'Carga inicial + sol',x:V.s1.v,y:V.s1.dias,d:0,cor:0,w:4});
-      out.push({rot:'Belém–Chuí', item:'29', titulo:'Duração da viagem de 7.000 km por estratégia', x:{t:'Velocidade',u:'km/h',min:0.5,max:100,log:1,dt:1,dh:1},
+      out.push({rot:'Belém–Chuí', item:'29', titulo:'Duração da viagem de 7.000 km', x:{t:'Velocidade',u:'km/h',min:0.5,max:100,log:1,dt:1,dh:1},
         paineis:[{y:{t:'Duração da viagem (escala log)',u:'dias',min:5,max:20000,log:1,dt:0,d:1},ser,pts:[{x:1.5,y:583.3,n:'1,5 km/h: 583 dias',cor:0},{x:71.3,y:12.27,n:'71 km/h: 12,3 dias',cor:1,la:'end',ld:-9}]}],
-        nota:'Abaixo de 1,5 km/h as estratégias coincidem (limite de 8 h por dia). Só com o sol a viagem leva 583 dias; com uma recarga rápida por dia, 12,3 dias a 71 km/h.', fonte:PL+', aba 29'}); }
+        nota:'Só com o sol, 583 dias; com uma recarga rápida por dia, 12,3 dias a 71 km/h.', fonte:PL+', aba 29'}); }
     return out; },
   freio:D=>D.item33?[D.item33]:[],
   bateria:D=>D.item34||[],
   termica:D=>[D.item35a,D.item35b,D.item35c,D.item30].filter(Boolean),
   clima:D=>[D.item31,
-    {tipo:'barras', rot:'Carga térmica', item:'32', titulo:'Carga de frio com 33 °C fora e 25 °C dentro: 3,46 kW', barras:{u:'W',d:0,itens:D.carga32||[['Sol pelos vidros',1553],['Vidros (convecção)',572],['Paredes, teto e piso',517],['Ventilação (latente)',290],['Equipamentos',156],['Ventilação (sensível)',144],['Pessoas (sensível)',140],['Pessoas (latente)',90]],cor:3},
-     nota:'Com fator de segurança de 1,2: 4,16 kW, atendidos pelos 5,4 kW dos dois FreshWell; 1,3 kW elétricos na condição de projeto.', fonte:MEM+', item 32'},
-    {tipo:'barras', rot:'Custos', item:'24', titulo:'Custo de material por subárea: R$ 967.647', barras:{u:'mil R$',d:1,itens:D.custos,cor:4},
-     nota:'Com frete e impostos de importação; a Elétrica (bateria, motor e solar) é 56 % do total.', fonte:'Inventário de Massas — Nômade, aba Custos — resumo'}].filter(Boolean),
+    {tipo:'barras', rot:'Carga térmica', item:'32', titulo:'Carga de frio', barras:{u:'W',d:0,itens:D.carga32||[['Sol pelos vidros',1553],['Vidros (convecção)',572],['Paredes, teto e piso',517],['Ventilação (latente)',290],['Equipamentos',156],['Ventilação (sensível)',144],['Pessoas (sensível)',140],['Pessoas (latente)',90]],cor:3},
+     nota:'3,46 kW com 33 °C fora, 25 °C dentro e 2 pessoas; quase metade vem do sol nos vidros.', fonte:MEM+', item 32'},
+    {tipo:'barras', rot:'Custos', item:'24', titulo:'Custo de material por subárea', barras:{u:'mil R$',d:1,itens:D.custos,cor:4},
+     nota:'R$ 967.647 com frete e impostos; 56 % na Elétrica.', fonte:'Inventário de Massas — Nômade, aba Custos — resumo'}].filter(Boolean),
 };
 
 function montaApresentacao(){
@@ -3017,46 +3024,46 @@ function montaApresentacao(){
     {a:'cap', t:'Nômade', p:'Motorhome 100 % elétrico e solar para descer o litoral do Brasil, de Belém ao Chuí.', s:[],
      cena(){ preset('p-ext'); noite(); cam(V(-0.5,1.2,0.1),V(-7.6,0.8,-5.1),32); gira(0.3); }},
     {a:'mec', t:'Conceito e requisitos', p:'Um motorhome elétrico para duas pessoas, pensado para 7.000 km pelo litoral, só com tomada e sol.',
-     s:[['7.000','km','de Belém ao Chuí, até 8 h por dia'],['7','m','de comprimento, para 2 pessoas'],['5,2','t','de peso bruto total']],
-     i:['Requisitos do enunciado: 2 pessoas, sol de <b>21 de junho</b> em São Carlos (22° S, 856 m), 25 °C, 50 % de umidade e vento zero.','Missão: <b>7.000 km</b> de Belém ao Chuí, com no máximo 8 h de estrada por dia.','Referências: Arrow One e Vegini Evolve (Brasil) e Stella Vita (Eindhoven).','35 itens divididos em Mecânica, Elétrica e Térmica.'], cena(){ preset('p-camp'); }},
+     s:[['7.000','km','de Belém ao Chuí'],['7','m','de comprimento, para 2 pessoas'],['5,2','t','de peso bruto total']],
+     i:[['Condição de projeto','21 de junho em São Carlos, 25 °C, sem vento'],['Rotina','até 8 h de estrada por dia'],['Equipe','Mecânica, Elétrica e Térmica']], cena(){ preset('p-camp'); }},
     {a:'mec', t:'Carroceria, chassi e massas', p:'Parede sanduíche que isola como uma caixa térmica e o peso concentrado no piso, onde ajuda a estabilidade.',
      s:[['30','mm','alumínio, espuma PIR e choupo'],['4.847','kg','carregado, 353 kg abaixo do PBT'],['0,84','m','do centro de gravidade ao solo']],
-     i:['Carroceria de <b>7,00 × 2,29 × 2,20 m</b>, entre-eixos de 4,00 m e vão livre de 0,19 m.','Parede: alumínio 5754 de 3 mm, PIR de 23 mm e choupo; <b>U = 0,90 W/m²·K</b>.','Longarinas de alumínio 6061-T6 de 250 × 80 × 6 mm, com a bateria entre elas.','40,6 % da massa no eixo dianteiro; eixo traseiro com 3,2 t no PBT (limite de 6 t).'], g:'massa', cena(){ preset('p-geral'); setOpacity(18); for(const k of ['interior','cabine','solar','detalhes','vidro']) setLayer(k,false); raioX(); select('bat',false); cam(V(0.2,0.6,0),V(-6.8,4.2,-7.4),30); }},
+     i:[['Dimensões','7,00 × 2,29 × 2,20 m, entre-eixos de 4,00 m'],['Parede','alumínio, PIR e choupo · U = 0,90 W/m²K'],['Chassi','longarinas de alumínio 6061-T6']], g:'massa', cena(){ preset('p-geral'); setOpacity(18); for(const k of ['interior','cabine','solar','detalhes','vidro']) setLayer(k,false); raioX(); select('bat',false); cam(V(0.2,0.6,0),V(-6.8,4.2,-7.4),30); }},
     {a:'mec', t:'Aerodinâmica e forças resistivas', p:'Até uns 100 km/h, quem mais segura o carro é o pneu; acima disso, é o ar.',
-     s:[['0,369','','de Cd no CFD do Ansys Fluent'],['5,1','m²','de área frontal'],['46','kW','para vencer ar e rolamento a 100 km/h']],
-     i:['CFD no Ansys Fluent: <b>Cd = 0,369</b> e Cl = −0,208 (leve força para baixo).','Área frontal de <b>5,1 m²</b>; ar a 1,138 kg/m³ em São Carlos.','Cr de <b>0,011</b> a 20 km/h até <b>0,016</b> a 100 km/h (pneu de carga).','A 100 km/h: 827 N de rolamento + 826 N de arrasto = <b>1,65 kN e 46 kW</b>.'], g:'aero', cena(){ preset('p-ext'); cam(V(0.3,1.2,0),V(0.3,1.6,-21),19); }},
+     s:[['0,369','','coeficiente de arrasto (CFD)'],['5,1','m²','de área frontal'],['46','kW','nas rodas a 100 km/h']],
+     i:[['Sustentação','Cl = −0,208, força para baixo'],['Rolamento','Cr de 0,011 a 0,016 entre 20 e 100 km/h'],['A 100 km/h','827 N de rolamento e 826 N de arrasto']], g:'aero', cena(){ preset('p-ext'); cam(V(0.3,1.2,0),V(0.3,1.6,-21),19); }},
     {a:'mec', t:'Rodas, suspensão, direção e freios', p:'Rodagem dimensionada como a de um veículo de carga, com folga em todos os casos de projeto.',
-     s:[['2.725','kg','por pneu 245/70 R17.5'],['5 / 8','bar','de pressão a frio, frente / trás'],['261','°C','no disco, de 30 a 10 m/s em 5 s']],
-     i:['Falken RI151 245/70 R17.5 143/141M, <b>5,0 bar</b> na frente e <b>8,0 bar</b> atrás, a frio.','Suspensão independente: 1,3 Hz na frente e 1,45 Hz atrás, ζ = 0,25 e rolagem de 3,5°/g.','Direção 18:1 com assistência elétrica; diâmetro de giro de 14,2 m.','Frenagem de 30 para 10 m/s em 5 s: <b>586 kJ</b> no disco traseiro e pico de <b>261 °C</b>.'], g:'freio', cena(){ preset('p-ext'); cam(V(-2.3,0.5,-0.95),V(-0.4,0.75,-3.9),24); }},
+     s:[['2.725','kg','de carga por pneu'],['5 / 8','bar','pressão a frio, frente / trás'],['261','°C','no disco, de 30 a 10 m/s']],
+     i:[['Pneu','Falken RI151 245/70 R17.5'],['Suspensão','independente, 1,3 e 1,45 Hz'],['Freios','Iveco Daily, discos de 301 e 306 mm']], g:'freio', cena(){ preset('p-ext'); cam(V(-2.3,0.5,-0.95),V(-0.4,0.75,-3.9),24); }},
     {a:'ele', t:'Motor, transmissão e desempenho', p:'Motor de ímãs permanentes com o inversor integrado e redução fixa, sem câmbio.',
-     s:[['590','N·m','de torque de pico no iM-375'],['13,6','s','de 0 a 100 km/h'],['136','km/h','de máxima pela rotação; limitada a 130']],
-     i:['Cascadia iM-375: ímãs permanentes, inversor integrado, 73 kg e até 12.000 rpm.','Pico de <b>590 N·m e 418 kW</b>; contínuo de 352 N·m e 184 kW.','Potência limitada a <b>210 kW</b> pelos 400 A do pack; redução 13:1 com η = 0,93.','0 a 100 km/h em <b>13,6 s</b> no pico e 18,5 s no regime contínuo.'], g:'motor', cena(){ preset('p-tecnico'); raioX(); select('motor',false); cam(V(1.3,0.45,0),V(7.4,3.9,6.4),30); }},
+     s:[['590','N·m','de torque de pico'],['13,6','s','de 0 a 100 km/h'],['130','km/h','de máxima, pelo pneu']],
+     i:[['Motor','Cascadia iM-375, ímãs permanentes'],['Potência','418 kW de pico, 210 kW pelo pack'],['Transmissão','redução fixa 13:1, sem câmbio']], g:'motor', cena(){ preset('p-tecnico'); raioX(); select('motor',false); cam(V(1.3,0.45,0),V(7.4,3.9,6.4),30); }},
     {a:'ele', t:'Bateria de tração', p:'A maior bateria que cabia no piso, protegida pela eletrônica, pelo arrefecimento e pelo uso de 90 % da carga.',
-     s:[['203,6','kWh','NCMA, 764 células LG, 700 V'],['80','kW','de recarga rápida CCS2'],['43,7','°C','nas células, na recarga de 80 kW a 33 °C']],
-     i:['764 células LG E72B (72,6 Ah) em 191S4P: <b>203,6 kWh</b>, de 573 a 796 V.','Uso de 90 % (183 kWh), numa caixa de 1,40 × 2,00 × 0,26 m no piso duplo.','Recarga CCS2 de <b>80 kW</b> em CC; acima de 35 °C, o BMS limita a 55 kW.','Recarga de 80 kW a 33 °C: <b>43,7 °C</b> com placa fria (limite de 45 °C); Ansys: 43,7 °C.'], g:'bateria', cena(){ preset('p-tecnico'); raioX(); select('bat',false); cam(V(-0.6,0.35,0),V(-7.0,6.0,-7.4),30); }},
+     s:[['203,6','kWh','a 700 V, no piso'],['80','kW','de recarga CCS2'],['43,7','°C','na recarga de 80 kW (limite 45)']],
+     i:[['Células','764 × LG E72B, NCMA, 191S4P'],['Energia útil','90 %, ou 183 kWh'],['Recarga a 20 kW','dispensa resfriamento']], g:'bateria', cena(){ preset('p-tecnico'); raioX(); select('bat',false); cam(V(-0.6,0.35,0),V(-7.0,6.0,-7.4),30); }},
     {a:'ele', t:'Energia solar', p:'Painéis fixos para gerar rodando e duas gavetas que quase dobram a área quando o carro para.',
-     s:[['3,64','kWp','4 × 510 W + 4 × 400 W'],['1,40','m','de curso de cada gaveta'],['15,9','kWh','por dia, no pior dia do ano']],
-     i:['Teto: 4 × Trina Vertex S+ de <b>510 Wp</b> (8,8 m²), que geram também com o carro rodando.','Gavetas: 4 × Sungi de <b>400 W</b> em duas abas de 3,40 × 1,30 m que correm 1,40 m.','21 de junho em São Carlos: <b>4,59 kWh/m²</b> no dia e pico de 715 W/m² (NASA POWER).','MPPT Victron SmartSolar 250/60 separados para teto e gavetas, com 99 % de eficiência.'], cena(){ preset('p-estac'); }},
+     s:[['3,64','kWp','de potência solar'],['1,40','m','de curso de cada gaveta'],['15,9','kWh','em 21 de junho']],
+     i:[['Teto','4 × Trina 510 Wp, geram rodando'],['Gavetas','4 × Sungi 400 W, abertas no acampamento'],['Controle','2 MPPT Victron, 99 % de eficiência']], cena(){ preset('p-estac'); }},
     {a:'ele', t:'Baixa tensão e cargas da casa', p:'A casa tem bateria própria de 48 V; o que falta no inverno sai da bateria de tração.',
-     s:[['21,9','kWh','de consumo da casa por dia'],['14,9','kWh','no banco de 48 V da casa'],['8,7','km','só com o sol, a 40 km/h (5,7 a 80)']],
-     i:['Banco de <b>48 V e 14,9 kWh</b> com células LG E72B, só para a casa.','Inversor Victron Phoenix 48/5000 (230 V) e DC/DC Epic Power de 3,5 kW a partir do pack.','Consumo de <b>13,7 kWh/dia</b> sem ar-condicionado e <b>21,9 kWh/dia</b> com ar.','Só com o sol: <b>8,7 km</b> a 40 km/h e <b>5,7 km</b> a 80 km/h por dia.'], g:'casa', cena(){ preset('p-tecnico'); setLayer('mecanico',false); setLayer('agua',false); raioX(); select('inv230',false); cam(V(1.2,0.6,0.2),V(9.2,5.2,-7.8),30); }},
+     s:[['21,9','kWh','de consumo diário'],['14,9','kWh','no banco de 48 V'],['8,7','km','por dia só com o sol']],
+     i:[['Banco da casa','48 V, células LG E72B'],['Conversão','inversor 48/230 V e DC/DC de 3,5 kW'],['Sem ar-condicionado','13,7 kWh por dia']], g:'casa', cena(){ preset('p-tecnico'); setLayer('mecanico',false); setLayer('agua',false); raioX(); select('inv230',false); cam(V(1.2,0.6,0.2),V(9.2,5.2,-7.8),30); }},
     {a:'ele', t:'Autonomia e viagem', p:'O sol sustenta a casa; a tomada sustenta a viagem.',
-     s:[['2,8','km/kWh','a 80 km/h (4,3 a 40 km/h)'],['390','km','por dia, até 30 % da bateria'],['12','dias','de Belém ao Chuí, a 71 km/h']],
-     i:['Consumo de <b>4,3 km/kWh</b> a 40 km/h e <b>2,8 km/kWh</b> a 80 km/h.','Ciclo real de 1 h (cidade, avenida e estrada a 85 km/h): 69,5 km e 25,4 kWh.','Dia máximo, até 30 % da bateria: <b>390 km em 5,6 h</b>, com pico de 125 kW.','Belém–Chuí: 583 dias a 1,5 km/h só com sol; <b>12,3 dias a 71 km/h</b> com recarga diária.'], g:'viagem', cena(){ preset('p-ext'); cam(V(-0.2,1.15,0),V(-9.6,2.2,-7.4),27); gira(0.5); }},
+     s:[['2,8','km/kWh','na estrada, a 80 km/h'],['390','km','por dia, até 30 % de carga'],['12','dias','até o Chuí, a 71 km/h']],
+     i:[['A 40 km/h','4,3 km/kWh'],['Ciclo de 1 hora','69,5 km com 25,4 kWh'],['Só com o sol','583 dias até o Chuí']], g:'viagem', cena(){ preset('p-ext'); cam(V(-0.2,1.15,0),V(-9.6,2.2,-7.4),27); gira(0.5); }},
     {a:'ter', t:'Arrefecimento', p:'Um único circuito de água resfria motor, inversor e bateria, sem compressor.',
-     s:[['10,9','kW','rejeitados pelo radiador no pico'],['15,7','L/min','da bomba, a 0,85 bar'],['147','°C','no cabo de 400 A (limite de 180)']],
-     i:['Um circuito de etilenoglicol 50 % (19,8 L) para motor, inversor, conversor e bateria.','Radiador de 800 × 400 mm, 2 ventiladores SPAL de 16″ (5.470 m³/h) e bomba Pierburg CWA 150.','Redutor com Mobilube 75W-90 e trocador próprio: <b>93 °C</b> numa subida a 33 °C (limite de 120 °C).','Cabos Coroplast de 70 mm²: <b>147 °C</b> a 400 A com ar a 60 °C (limite de 180 °C).'], g:'termica', cena(){ preset('p-tecnico'); raioX(); select('rad',false); cam(V(-2.9,0.7,0),V(-7.8,3.0,-4.6),30); }},
+     s:[['10,9','kW','rejeitados no radiador'],['15,7','L/min','de vazão da bomba'],['147','°C','no cabo a 400 A (limite 180)']],
+     i:[['Circuito','etilenoglicol 50 %, 19,8 L'],['Radiador','800 × 400 mm, 2 ventiladores de 16″'],['Redutor','óleo a 93 °C, limite de 120 °C']], g:'termica', cena(){ preset('p-tecnico'); raioX(); select('rad',false); cam(V(-2.9,0.7,0),V(-7.8,3.0,-4.6),30); }},
     {a:'ter', t:'Climatização, interior e custos', p:'Conforto de casa em 7 metros, com películas que tiram 1 kW da carga de frio.',
-     s:[['52','°C','na cabine fechada ao meio-dia'],['3,5','kW','de carga de frio a 33 °C'],['970','mil R$','em materiais, com impostos']],
-     i:['Cabine fechada ao meio-dia: <b>52,4 °C</b> com película; cerca de 65 °C sem película.','Carga de frio a 33 °C com 2 pessoas: <b>3,46 kW</b>, ou 1,3 kW elétricos (COP 2,73).','2 × Dometic FreshWell 3000 (2,7 kW de frio cada) e exaustor MaxxFan Deluxe.','Material com frete e impostos: <b>R$ 967.647</b>, sendo 56 % na Elétrica.'], g:'clima', cena(){ preset('p-interior'); EST.interna=true; }},
+     s:[['52','°C','na cabine fechada ao sol'],['3,5','kW','de carga de frio'],['968','mil R$','de material, com impostos']],
+     i:[['Ar-condicionado','2 × Dometic FreshWell 3000'],['Consumo','1,3 kW elétricos no pior caso'],['Sem película','a cabine chegaria a 65,8 °C']], g:'clima', cena(){ preset('p-interior'); EST.interna=true; }},
     {a:'cap', t:'Obrigado', p:'O Nômade mostra que dá para viajar longe só com eletricidade, com o sol cuidando da casa.', s:[],
      cena(){ preset('p-ext'); noite(); EST.freio=false; cam(V(0.6,1.15,0),V(10.4,1.5,6.4),28); gira(0.3); }},
   ];
   const ui=document.createElement('div'); ui.className='apr';
   ui.innerHTML=`<div class="apr-card" aria-live="polite"></div>
     <section class="apr-graf" hidden aria-label="Resultados das simulações">
-      <div class="apr-g-topo"><span class="apr-g-item"></span><div class="apr-g-abas" role="tablist"></div></div>
-      <h3></h3><div class="apr-g-leg"></div><div class="apr-g-area"></div><p class="apr-g-nota"></p><p class="apr-g-fonte"></p>
+      <div class="apr-g-topo"><div class="apr-g-abas" role="tablist"></div><span class="apr-g-item"></span></div>
+      <h3></h3><p class="apr-g-nota"></p><div class="apr-g-leg"></div><div class="apr-g-area"></div>
     </section>
     <div class="apr-dica">Arraste para girar · G mostra os gráficos · ↑ ↓ trocam o gráfico · H esconde o texto</div>
     <nav class="apr-nav" aria-label="Slides da apresentação">
@@ -3085,10 +3092,10 @@ function montaApresentacao(){
     clearTimeout(tTroca); card.classList.add('troca');
     tTroca=setTimeout(()=>{
       card.style.setProperty('--c',A.c); card.classList.toggle('capa',S.a==='cap');
-      const rot = S.a==='cap' ? A.n : `${A.n} · ${String(i).padStart(2,'0')}`;
-      card.innerHTML=`<div class="apr-area">${esc(rot)}</div><h2>${esc(S.t)}</h2><p>${esc(S.p)}</p>`+
+      const rot = S.a==='cap' ? esc(A.n) : `${esc(A.n)} <em>${String(i).padStart(2,'0')}</em>`;
+      card.innerHTML=`<div class="apr-area">${rot}</div><h2>${esc(S.t)}</h2><p>${esc(S.p)}</p>`+
         (S.s.length?`<div class="apr-stats">${S.s.map(([v,u,l])=>`<div class="apr-stat"><b>${esc(v)}${u?`<small>${esc(u)}</small>`:''}</b><span>${esc(l)}</span></div>`).join('')}</div>`:'')+
-        (S.i&&S.i.length?`<ul class="apr-pts">${S.i.map(x=>`<li>${x}</li>`).join('')}</ul>`:'');   // textos fixos do próprio código (com <b>)
+        (S.i&&S.i.length?`<dl class="apr-ficha">${S.i.map(([r,v])=>`<dt>${esc(r)}</dt><dd>${esc(v)}</dd>`).join('')}</dl>`:'');
       mostraGraf(S,A);
       card.classList.remove('troca');
     }, reduz||!card.innerHTML?0:220);
@@ -3105,13 +3112,13 @@ function montaApresentacao(){
     const ss=[], vistos=new Set();
     if(G.tipo!=='barras') G.paineis.forEach(p=>p.ser.forEach((x,k)=>{ const cor=GCOR[x.cor??k], ch=x.n+cor; if(!vistos.has(ch)){ vistos.add(ch); ss.push({n:x.n,cor,tr:x.tr}); } }));
     gp.querySelector('.apr-g-leg').innerHTML= ss.length>1? ss.map(x=>`<span><i class="${x.tr?'tr':''}" style="--k:${x.cor}"></i>${esc(x.n)}</span>`).join('') : '';
-    gp.querySelector('.apr-g-nota').textContent=G.nota||''; gp.querySelector('.apr-g-fonte').textContent=G.fonte?`Fonte: ${G.fonte}`:'';
+    gp.querySelector('.apr-g-nota').textContent=G.nota||'';
     if(gFim) gFim(); gFim=grafico(gp,G);
   }
   function mostraGraf(S,A){
     gSlide=[S,A]; const f=S.g&&GRAFS[S.g]; gLista=[]; if(f&&D) try{ gLista=f(D).filter(Boolean); }catch(e){ console.warn('gráfico',S.g,e); }
     btGraf.hidden=!gLista.length; gp.style.setProperty('--c',A.c);
-    gAbas.innerHTML= gLista.length>1? gLista.map((G,k)=>`<button role="tab" aria-selected="false">${esc(G.rot)}</button>`).join('') : '';
+    gAbas.innerHTML= gLista.map((G,k)=>`<button role="tab" aria-selected="false">${esc(G.rot)}</button>`).join('');
     [...gAbas.children].forEach((b,k)=>b.addEventListener('click',()=>abreGraf(k)));
     const ver=gLista.length&&gOn; gp.hidden=!ver; document.body.classList.toggle('com-graf',!!ver); btGraf.setAttribute('aria-pressed',!!ver);
     if(ver) abreGraf(0); else if(gFim){ gFim(); gFim=null; }
