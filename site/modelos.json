@@ -1,0 +1,1 @@
+{"nota": "Os modelos do interior ficam em site/modelos/*.glb. Este arquivo existe só porque o comando de build antigo do Cloudflare ainda o copia."}
