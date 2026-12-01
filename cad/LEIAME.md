@@ -10,7 +10,7 @@ Exportado do modelo 3D do site (`site/configurador.html`), que já tem as mudan�
 - Vistas cotadas do carro em `desenhos/` (gerar com `python3 ferramentas/vistas.py`).
 - Desenho técnico NMD-002 em `desenhos/NMD-002_gavetas_abertas.pdf`: carro estacionado com as gavetas solares abertas (curso de 1400 mm, largura de 4860 mm); as peças que mudam nesse estado ficam em `stl_estacionado/`.
 - Desenho técnico NMD-001 em `desenhos/NMD-001_conjunto_externo.pdf` (A3, 1:50, quatro vistas e perspectiva isométrica, normas ABNT: NBR 10068, 10582, 8403, 10067, 8196, 10126 e 8402; gerar com `python3 ferramentas/desenho_abnt.py`). Arestas tiradas dos STL com remoção de linhas ocultas, em vetor.
-- Cascadia iM-375 sobre o redutor 13:1 com diferencial, banco de 48 V, 3 inversores Victron e rack de conversores debaixo da cama (Planilha Final – Elétrica).
+- Cascadia iM-375 com o redutor SR-309 e o eixo traseiro rígido do Daily 70C (13,07:1), banco de 48 V, 3 inversores Victron e rack de conversores debaixo da cama (Planilha Final – Elétrica).
 
 Todos os arquivos estão em metros, nas coordenadas da equipe no Fusion:
 

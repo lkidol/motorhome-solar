@@ -392,7 +392,7 @@ def dados(F, x, y, lin=None, w0=54, w1=24):
     lin = lin or [('Comprimento total', '7094'), ('Comprimento da carroceria', '7000'), ('Largura da carroceria', '2294'),
            ('Altura total (com painel solar)', '2470'), ('Entre-eixos', '4000'), ('Bitola', '1700'),
            ('Vão livre', '190'), ('Massa em ordem de marcha', '4438 kg'),
-           ('Massa com 2 ocupantes e carga', '4847 kg'), ('PBT', '5200 kg')]
+           ('Massa com 2 ocupantes e carga', '4910 kg'), ('PBT', '5200 kg')]
     h = 5.0
     F.texto(x, y, 'DADOS GERAIS', h=H_TXT)
     top = y - 2.5

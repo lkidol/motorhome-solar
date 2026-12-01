@@ -67,7 +67,7 @@ for c in ('ciclo27',):
         D[c].pop('dist', None); D[c].pop('e', None)
 
 # massa por subárea (Inventário de Massas — Nômade, aba Resumo, carregado de projeto)
-D['massa'] = [['Mecânica', 2120.0], ['Elétrica', 1439.0], ['Interiores', 544.0], ['Carga útil', 503.5],
+D['massa'] = [['Mecânica', 2217.0], ['Elétrica', 1405.0], ['Interiores', 544.0], ['Carga útil', 503.5],
               ['Térmica', 152.0], ['Acessórios externos', 62.5], ['Hidráulica', 26.0]]
 # custo por subárea, mil R$ (aba Custos — resumo)
 D['custos'] = [['Elétrica', 537.3], ['Mecânica', 168.9], ['Térmica', 155.0], ['Interiores', 76.5],
