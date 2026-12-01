@@ -432,7 +432,7 @@ body.dentro .doca,body.dentro .cenas-vitrine{display:none}
       <section class="passo" data-p="0" aria-labelledby="h-p0">
         <p class="passo-n">Etapa 1 de 6</p>
         <h2 id="h-p0" tabindex="-1">Exterior</h2>
-        <p class="lead">Pintura com verniz, saia em preto texturizado e rodas aro 20″ com disco ventilado.</p>
+        <p class="lead">Pintura com verniz, saia em preto texturizado e rodas aro 17,5″ com disco ventilado.</p>
         <fieldset class="grupo">
           <legend>Pintura <small id="pint-preco"></small></legend>
           <div class="paints" id="paints" role="group" aria-label="Cor da carroceria"></div>
@@ -446,7 +446,7 @@ body.dentro .doca,body.dentro .cenas-vitrine{display:none}
           </div>
         </fieldset>
         <fieldset class="grupo">
-          <legend>Rodas aro 20″</legend>
+          <legend>Rodas aro 17,5″</legend>
           <div class="opcoes tres">
             <button class="op" data-opt="roda:grafite"><span class="roda-ic" style="--aro:#3a4146"></span><b>Aero grafite</b><em data-preco="roda:grafite"></em></button>
             <button class="op" data-opt="roda:prata"><span class="roda-ic" style="--aro:#c3cace"></span><b>Aero prata</b><em data-preco="roda:prata"></em></button>
@@ -959,10 +959,10 @@ async function carregaMalha(){
 }
 
 /* ---------- rodas ----------
-   Pneu 245/45 R20 (Ø0,78 m), roda aro 20″ com tampa aerodinâmica de 5 aberturas, disco ventilado e pinça. */
+   Pneu 245/70 R17.5 143/141M (Ø0,78 m, r = 0,39 m), roda de aço 17,5 × 6,75 com tampa aerodinâmica de 5 aberturas, disco ventilado Ø 301/306 mm e pinça. */
 const pincaMats=[]; let aroMat;
 {
-  const R=RODAS.r, L=RODAS.larg, rAro=0.254;
+  const R=RODAS.r, L=RODAS.larg, rAro=0.2223;   // aro 17,5″
   // pneu: perfil girado em torno do eixo (ombro arredondado, flanco abaulado)
   const n=14;
   const perfil=[new THREE.Vector2(rAro,-L/2+0.012), new THREE.Vector2(rAro+0.04,-L/2-0.004), new THREE.Vector2(R-0.06,-L/2-0.006)];
@@ -973,7 +973,7 @@ const pincaMats=[]; let aroMat;
   // face da roda: disco com 5 aberturas
   const face=new THREE.Shape(); face.absarc(0,0,rAro+0.004,0,Math.PI*2);
   for(let k=0;k<5;k++){
-    const a0=k*2*Math.PI/5+0.18, a1=a0+2*Math.PI/5-0.36, r0=0.105, r1=0.215;
+    const a0=k*2*Math.PI/5+0.18, a1=a0+2*Math.PI/5-0.36, r0=0.092, r1=0.188;
     const hole=new THREE.Path(); hole.absarc(0,0,r1,a0,a1,false); hole.absarc(0,0,r0,a1,a0,true); face.holes.push(hole);
   }
   const faceG=new THREE.ExtrudeGeometry(face,{depth:0.018,bevelEnabled:true,bevelThickness:0.006,bevelSize:0.004,bevelSegments:2,curveSegments:40});
@@ -990,8 +990,8 @@ const pincaMats=[]; let aroMat;
     const lip=new THREE.Mesh(new THREE.TorusGeometry(rAro+0.004,0.007,8,64),anel); lip.position.z=sx*(L/2-0.008); g.add(lip);
     const cubo=new THREE.Mesh(new THREE.CylinderGeometry(0.05,0.055,0.03,32),anel); cubo.rotation.x=Math.PI/2; cubo.position.z=sx*(L/2-0.002); g.add(cubo);
     // disco de freio e pinça visíveis pelas aberturas
-    const dg=new THREE.Mesh(new THREE.CylinderGeometry(0.19,0.19,0.03,48),disco); dg.rotation.x=Math.PI/2; dg.position.z=sx*0.02; g.add(dg);
-    const pc=new THREE.Mesh(new THREE.BoxGeometry(0.11,0.06,0.05),pinca); pc.position.set(s<3?-0.12:0.12,0.12,sx*0.04); pc.rotation.z= s<3?0.8:-0.8; g.add(pc);
+    const dg=new THREE.Mesh(new THREE.CylinderGeometry(0.152,0.152,0.03,48),disco); dg.rotation.x=Math.PI/2; dg.position.z=sx*0.02; g.add(dg);
+    const pc=new THREE.Mesh(new THREE.BoxGeometry(0.10,0.055,0.05),pinca); pc.position.set(s<3?-0.10:0.10,0.10,sx*0.04); pc.rotation.z= s<3?0.8:-0.8; g.add(pc);
     g.position.copy(W(s,sx*RODAS.x,RODAS.hc));
     layers.rodas.add(g);
   }
@@ -2364,7 +2364,7 @@ function linhasResumo(){
     ['Nômade · 7,00 m · 203,6 kWh', PRECO_BASE],
     [`Pintura ${p.nome} (${p.tipo})`, PRECO_PINT[p.tipo]],
     [OPC.teto[CFG.teto].nome, precoDe('teto',CFG.teto)],
-    [OPC.roda[CFG.roda].nome+' aro 20″', precoDe('roda',CFG.roda)],
+    [OPC.roda[CFG.roda].nome+' aro 17,5″', precoDe('roda',CFG.roda)],
     [OPC.solar[CFG.solar].nome+` (${fmt(KWP_FIXO+(CFG.solar==='gavetas'?KWP_GAV:0),1)} kWp)`, precoDe('solar',CFG.solar)],
     ['Interior '+OPC.amb[CFG.amb].nome, precoDe('amb',CFG.amb)],
     [OPC.toldo[CFG.toldo].nome, precoDe('toldo',CFG.toldo)],
