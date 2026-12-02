@@ -1072,7 +1072,7 @@ async function carregaMalha(){
 }
 
 /* ---------- rodas ----------
-   Pneu 245/70 R17.5 143/141M (Ø0,78 m, r = 0,39 m), roda de aço 17,5 × 6,75 com tampa aerodinâmica de 5 aberturas, disco ventilado Ø 301/306 mm e pinça. */
+   Pneu Michelin X Multi Z 245/70 R17.5 136/134M (Ø0,78 m, r = 0,39 m), roda de aço 17,5 × 6,75 com tampa aerodinâmica de 5 aberturas, disco ventilado Ø 301/306 mm e pinça. */
 const pincaMats=[]; let aroMat;
 {
   const R=RODAS.r, L=RODAS.larg, rAro=0.2223;   // aro 17,5″
@@ -2971,43 +2971,42 @@ const GRAFS={
   aero:D=>{ const F=D.forcas; return [
     {rot:'Forças', item:'21', titulo:'Forças resistivas', x:{t:'Velocidade',u:'km/h',min:0,max:F.v[F.v.length-1],dt:0},
      paineis:[{y:{t:'Força',u:'N',min:0,max:Math.ceil(Math.max(...F.fres)/500)*500,dt:0,d:0},ser:[{n:'Rolamento',x:F.v,y:F.frol},{n:'Arrasto',x:F.v,y:F.farr},{n:'Total',x:F.v,y:F.fres,cor:2}]}],
-     nota:'Rolamento predominante até 100 km/h; arrasto predominante acima disso.', fonte:PL+', aba Aerodinâmica (Cd = 0,369, A = 5,1 m², Cr linear com a velocidade)'},
+     nota:'Abaixo de 93 km/h predomina o rolamento; acima, o arrasto.', fonte:MEM+', Tabela 55 (Cd de referência = 0,372; Cr = 0,012 + 0,23·10⁻⁶·V², com V em km/h)'},
     {rot:'Potências', item:'22', titulo:'Potência resistiva e de tração', x:{t:'Velocidade',u:'km/h',min:0,max:140,dt:0},
-     paineis:[{y:{t:'Potência nas rodas',u:'kW',min:0,max:250,dt:0,d:1},ser:[{n:'Resistiva',x:F.v,y:F.pres},{n:'Tração (pico)',x:F.v28,y:F.ptrac,cor:1}].concat(F.ptrac_cont?[{n:'Tração (contínua)',x:F.v28,y:F.ptrac_cont,cor:3,tr:1}]:[]),
-       refs:[{y:209.8,n:'limite da bateria: 210 kW'}]}],
-     nota:'A 100 km/h bastam 46 kW; o pack entrega até 210 kW.', fonte:PL+', abas Aerodinâmica e 28'}]; },
+     paineis:[{y:{t:'Potência nas rodas',u:'kW',min:0,max:200,dt:0,d:1},ser:[{n:'Resistiva',x:F.v,y:F.pres},{n:'Tração (pico)',x:F.v,y:F.ptrac,cor:1},{n:'Tração (contínua)',x:F.v,y:F.ptrac_cont,cor:3,tr:1}]}],
+     nota:'A 100 km/h bastam 43 kW nas rodas (47 kW no eixo do motor).', fonte:MEM+', Tabela 55 (resistiva); Relatório da Elétrica, item 28 (tração)'}]; },
   motor:D=>{ const M=D.motor, A=D.acel, out=[
     {rot:'Curvas do motor', item:'4', titulo:'Torque e potência do iM-375', x:{t:'Rotação',u:'rpm',min:0,max:12000,dt:0,dh:0},
      paineis:[{y:{t:'Torque',u:'N·m',min:0,max:650,dt:0,d:0},ser:[{n:'Pico',x:M.rpm,y:M.tq_pico},{n:'Contínuo',x:M.rpm,y:M.tq_cont,cor:1,tr:1}]},
               {y:{t:'Potência',u:'kW',min:0,max:450,dt:0,d:0},ser:[{n:'Pico',x:M.rpm,y:M.p_pico},{n:'Contínuo',x:M.rpm,y:M.p_cont,cor:1,tr:1}],semRot:1}],
-     nota:'590 N·m até 6.800 rpm; a 100 km/h o motor gira a 8.842 rpm.', fonte:'Cascadia Motion (iM-375SiC a 700 V), em '+PL+', aba 28'}];
+     nota:'590 N·m até cerca de 6.600 rpm; a 100 km/h o motor gira a 8.890 rpm.', fonte:'Cascadia Motion (iM-375SiC a 700 V), em '+PL+', aba 28'}];
     if(M.eficiencia&&M.eficiencia.x) out.push({rot:'Eficiência', item:'4', titulo:'Eficiência do conjunto motor e inversor', x:{t:M.eficiencia.x_label||'Rotação',u:'',min:Math.min(...M.eficiencia.x),max:Math.max(...M.eficiencia.x),dt:0},
       paineis:[{y:{t:'Eficiência',u:'%',min:Math.floor(Math.min(...M.eficiencia.y)/5)*5,max:100,dt:0,d:1},ser:[{n:'Eficiência',x:M.eficiencia.x,y:M.eficiencia.y}]}], fonte:PL});
     out.push({rot:'0 a 100 km/h', item:'28', titulo:'Arrancada no plano, sem vento', x:{t:'Tempo',u:'s',min:0,max:30,dt:0,dh:1},
       paineis:[{y:{t:'Velocidade',u:'km/h',min:0,max:140,dt:0,d:0},ser:[{n:'Regime de pico',x:A.t,y:A.v}].concat(A.t_cont?[{n:'Regime contínuo',x:A.t_cont,y:A.v_cont,cor:1,tr:1}]:[]),
-        refs:[{y:100,n:'100 km/h'},{y:130,n:'limite do pneu: 130 km/h'}], pts:[{x:13.61,y:100,n:'13,6 s',ld:8,lu:12}]}],
-      nota:'0 a 100 km/h em 13,6 s; a máxima fica em 130 km/h, pelo pneu.', fonte:PL+', aba 28'});
+        refs:[{y:100,n:'100 km/h'},{y:130,n:'limite do pneu: 130 km/h'}], pts:[{x:A.t[100],y:100,n:'13,7 s',ld:8,lu:12}]}],
+      nota:'0 a 100 km/h em 13,7 s; a máxima fica em 130 km/h, pelo pneu.', fonte:'Relatório da Elétrica, item 28'});
     return out; },
   casa:D=>{ const S=D.autonomia_solar; return [
     {tipo:'barras', rot:'Consumo da casa', item:'9 e 13', titulo:'Consumo diário da casa', barras:{u:'kWh',d:2,itens:D.consumo,cor:1},
-     nota:'21,9 kWh por dia, 37 % no ar-condicionado.', fonte:PL+', aba Bateria de Baixa Tensão'},
+     nota:'22,3 kWh por dia, 37 % no ar-condicionado.', fonte:'Relatório da Elétrica, Tabela 3'},
     {rot:'Autonomia solar', item:'25', titulo:'Distância por dia só com o sol', x:{t:'Velocidade',u:'km/h',min:0,max:Math.min(130,S.v[S.v.length-1]),dt:0,dh:0},
-     paineis:[{y:{t:'Autonomia',u:'km',min:0,max:12,dt:0,d:1},ser:[{n:'Autonomia solar',x:S.v,y:S.km}],pts:[{x:40,y:8.69,n:'8,7 km a 40 km/h'},{x:80,y:5.67,n:'5,7 km a 80 km/h'}]}],
-     nota:'Descontada a casa, sobram 2 kWh: 8,7 km a 40 km/h e 5,7 km a 80 km/h.', fonte:PL+', aba Simulações Energéticas'}]; },
+     paineis:[{y:{t:'Autonomia',u:'km',min:0,max:10,dt:0,d:1},ser:[{n:'Autonomia solar',x:S.v,y:S.km}],pts:[{x:40,y:6.85,n:'6,9 km a 40 km/h'},{x:80,y:4.31,n:'4,3 km a 80 km/h'}]}],
+     nota:'Com as abas abertas e sem ar-condicionado, sobram 1,64 kWh/dia: 6,9 km a 40 km/h ou 4,3 km a 80 km/h.', fonte:'Relatório da Elétrica, item 25'}]; },
   viagem:D=>{ const C=D.ciclo27, S=D.autonomia_solar, V=D.viagem29;
-    const kmkwh=S.v.map((v,k)=>S.p_kw[k]>0.05? v/S.p_kw[k] : null);
     const out=[
     {rot:'Ciclo do dia', item:'27', titulo:'Ciclo de 1 hora: velocidade e potência', x:{t:'Tempo',u:'min',min:0,max:C.t[C.t.length-1],dt:0,dh:1}, faixas:C.sit,
      paineis:[{y:{t:'Velocidade',u:'km/h',min:0,max:100,dt:0,d:0},ser:[{n:'Velocidade',x:C.t,y:C.v}]},
               {y:{t:'Potência elétrica',u:'kW',min:Math.min(0,Math.floor(Math.min(...C.p)/25)*25),max:Math.ceil(Math.max(...C.p)/25)*25,dt:0,d:1},ser:[{n:'Potência',x:C.t,y:C.p,cor:1,w:1.6}]}],
-     nota:'Repetido até 30 % da bateria: 390 km em 5,6 h, com picos de 125 kW.', fonte:PL+', aba 27'},
-    {rot:'Consumo', item:'26', titulo:'Distância por energia da bateria', x:{t:'Velocidade',u:'km/h',min:10,max:130,dt:0,dh:0},
-     paineis:[{y:{t:'Distância por consumo',u:'km/kWh',min:0,max:8,dt:0,d:2},ser:[{n:'Consumo',x:S.v,y:kmkwh}],pts:[{x:40,y:4.27,n:'4,27 km/kWh'},{x:80,y:2.79,n:'2,79 km/kWh'}]}],
-     nota:'4,27 km/kWh a 40 km/h e 2,79 km/kWh a 80 km/h, no plano.', fonte:PL+', aba Simulações Energéticas'}];
+     nota:'Repetido até 30 % da bateria: 367 km em 5,3 h, com pico de 129 kW.', fonte:'Relatório da Elétrica, item 27'},
+    {rot:'Consumo', item:'26', titulo:'Distância por energia da bateria', x:{t:'Velocidade',u:'km/h',min:0,max:S.v[S.v.length-1],dt:0,dh:0},
+     paineis:[{y:{t:'Distância por consumo',u:'km/kWh',min:0,max:6,dt:0,d:2},ser:[{n:'Consumo',x:S.v,y:S.kmkwh}],pts:[{x:40,y:4.12,n:'4,12 km/kWh'},{x:80,y:2.62,n:'2,62 km/kWh'}]}],
+     nota:'4,12 km/kWh a 40 km/h e 2,62 km/kWh a 80 km/h, no plano, com a casa ligada e geração solar.', fonte:'Relatório da Elétrica, item 26'}];
     if(V&&V.s1){ const ser=[{n:'Bateria cheia na partida + sol',x:V.s1.v,y:V.s1.dias,d:0,cor:0,w:4}];
-      out.push({rot:'Belém–Chuí', item:'29', titulo:'Duração da viagem de 7.000 km', x:{t:'Velocidade média',u:'km/h',min:0,max:1.6,dt:1,dh:1},
-        paineis:[{y:{t:'Duração da viagem (escala log)',u:'dias',min:100,max:10000,log:1,dt:0,d:1},ser,pts:[{x:1.5,y:583.3,n:'1,5 km/h: 583 dias',cor:0,la:'end',ld:-9,lu:24}]}],
-        nota:'Só com energia solar, o menor prazo é de 583 dias, a 1,5 km/h.', fonte:PL+', aba 29'}); }
+      const k=V.s1.v.length-1;
+      out.push({rot:'Belém–Chuí', item:'29', titulo:'Duração da viagem de 7.000 km', x:{t:'Velocidade média',u:'km/h',min:0,max:1.3,dt:1,dh:1},
+        paineis:[{y:{t:'Duração da viagem (escala log)',u:'dias',min:500,max:10000,log:1,dt:0,d:1},ser,pts:[{x:V.s1.v[k],y:V.s1.dias[k],n:'1,2 km/h: 729 dias',cor:0,la:'end',ld:-9,lu:24}]}],
+        nota:'Com a carga inicial e recarga só pelo sol, o menor prazo é de 729 dias, a 1,2 km/h (8 h/dia).', fonte:'Relatório da Elétrica, item 29'}); }
     return out; },
   freio:D=>D.item33?[D.item33]:[],
   bateria:D=>D.item34||[],
@@ -3041,16 +3040,16 @@ function montaApresentacao(){
      s:[['7.000','km','de Belém ao Chuí'],['7','m','de comprimento, para 2 pessoas'],['5,2','t','de peso bruto total']],
      i:[['Condição de projeto','21 de junho em São Carlos, 25 °C, sem vento'],['Rotina','até 8 h de estrada por dia'],['Equipe','Mecânica, Elétrica e Térmica']], cena(){ preset('p-camp'); }},
     {a:'mec', t:'Carroceria, chassi e massas', p:'Parede sanduíche isolante e massa concentrada no piso para reduzir a altura do centro de gravidade.',
-     s:[['30','mm','alumínio, espuma PIR e choupo'],['4.910','kg','carregado, 290 kg abaixo do PBT'],['0,83','m','do centro de gravidade ao solo']],
-     i:[['Dimensões','7,00 × 2,29 × 2,20 m, entre-eixos de 4,00 m'],['Parede','alumínio, PIR e choupo · U = 0,90 W/m²K'],['Chassi','longarinas de alumínio 6061-T6']], g:'massa', cena(){ preset('p-geral'); setOpacity(18); for(const k of ['interior','cabine','solar','detalhes','vidro']) setLayer(k,false); raioX(); select('bat',false); cam(V(0.2,0.6,0),V(-6.8,4.2,-7.4),30); }},
-    {a:'mec', t:'Aerodinâmica e forças resistivas', p:'Abaixo de 100 km/h predomina a resistência ao rolamento; acima, o arrasto aerodinâmico.',
-     s:[['0,369','','coeficiente de arrasto (CFD)'],['5,1','m²','de área frontal'],['46','kW','nas rodas a 100 km/h']],
-     i:[['Sustentação','Cl = −0,208, força para baixo'],['Rolamento','Cr de 0,011 a 0,016 entre 20 e 100 km/h'],['A 100 km/h','827 N de rolamento e 826 N de arrasto']], g:'aero', cena(){ preset('p-ext'); cam(V(0.3,1.2,0),V(0.3,1.6,-21),19); }},
+     s:[['30','mm','alumínio, espuma PIR e choupo'],['4.910','kg','carregado, 290 kg abaixo do PBT'],['0,81','m','do centro de gravidade ao solo']],
+     i:[['Dimensões','7,00 × 2,29 × 2,20 m, entre-eixos de 4,00 m'],['Parede','alumínio, PIR e choupo · U = 0,81 W/m²K'],['Chassi','longarinas de alumínio 6061-T6']], g:'massa', cena(){ preset('p-geral'); setOpacity(18); for(const k of ['interior','cabine','solar','detalhes','vidro']) setLayer(k,false); raioX(); select('bat',false); cam(V(0.2,0.6,0),V(-6.8,4.2,-7.4),30); }},
+    {a:'mec', t:'Aerodinâmica e forças resistivas', p:'Abaixo de 93 km/h predomina o rolamento; acima, o arrasto aerodinâmico.',
+     s:[['0,372','','coeficiente de arrasto (CFD)'],['5,1','m²','de área frontal'],['43','kW','nas rodas a 100 km/h']],
+     i:[['Sustentação','Cl = −0,260, força para baixo'],['Rolamento','Cr de 0,0121 a 0,0143 entre 20 e 100 km/h'],['A 100 km/h','729 N de rolamento e 833 N de arrasto']], g:'aero', cena(){ preset('p-ext'); cam(V(0.3,1.2,0),V(0.3,1.6,-21),19); }},
     {a:'mec', t:'Rodas, suspensão, direção e freios', p:'Pneus, suspensão, direção e freios dimensionados com critérios de veículo de carga, com margem em todos os casos de projeto.',
-     s:[['2.725','kg','de carga por pneu'],['5 / 8','bar','pressão a frio, frente / trás'],['261','°C','no disco, de 30 a 10 m/s']],
-     i:[['Pneu','Falken RI151 245/70 R17.5'],['Suspensão','Daily 70C: torção na frente, ar atrás'],['Direção e freios','EPS e discos do Iveco Daily']], g:'freio', cena(){ preset('p-ext'); cam(V(-2.3,0.5,-0.95),V(-0.4,0.75,-3.9),24); }},
+     s:[['1.619','kg','por pneu traseiro (capacidade: 2.240 kg)'],['5 / 6','bar','pressão a frio, frente / trás'],['261','°C','no disco, de 30 a 10 m/s']],
+     i:[['Pneu','Michelin X Multi Z 245/70 R17.5 136/134M'],['Suspensão','Daily 70C: torção na frente, ar atrás'],['Direção e freios','EPS e discos do Iveco Daily']], g:'freio', cena(){ preset('p-ext'); cam(V(-2.3,0.5,-0.95),V(-0.4,0.75,-3.9),24); }},
     {a:'ele', t:'Motor, transmissão e desempenho', p:'Motor de ímãs permanentes com o inversor integrado e redução fixa, sem câmbio.',
-     s:[['590','N·m','de torque de pico'],['13,6','s','de 0 a 100 km/h'],['130','km/h','de máxima, pelo pneu']],
+     s:[['590','N·m','de torque de pico'],['13,7','s','de 0 a 100 km/h'],['130','km/h','de máxima, pelo pneu']],
      i:[['Motor','Cascadia iM-375, ímãs permanentes'],['Potência','418 kW de pico, 210 kW pelo pack'],['Transmissão','13:1: SR-309 + eixo Daily']], g:'motor', cena(){ preset('p-tecnico'); raioX(); select('motor',false); cam(V(1.3,0.45,0),V(7.4,3.9,6.4),30); }},
     {a:'ele', t:'Bateria de tração', p:'Pack de alta tensão instalado no piso, com proteção elétrica, arrefecimento líquido e janela de uso de 90 % da carga.',
      s:[['203,6','kWh','a 700 V, no piso'],['183','kWh','de energia útil (90 %)'],['210','kW','de potência máxima de descarga']],
@@ -3059,17 +3058,17 @@ function montaApresentacao(){
      s:[['3,64','kWp','de potência solar'],['1,40','m','de curso de cada gaveta'],['15,9','kWh','em 21 de junho']],
      i:[['Teto','4 × Trina 510 Wp, geram rodando'],['Gavetas','4 × Sungi 400 W, abertas no acampamento'],['Controle','2 MPPT Victron, 99 % de eficiência']], cena(){ preset('p-estac'); }},
     {a:'ele', t:'Baixa tensão e cargas da casa', p:'As cargas da casa têm um banco próprio de 48 V; no inverno, o déficit é suprido pela bateria de tração.',
-     s:[['21,9','kWh','de consumo diário'],['14,9','kWh','no banco de 48 V'],['8,7','km','por dia só com o sol']],
-     i:[['Banco da casa','48 V, células LG E72B'],['Conversão','inversor 48/230 V e DC/DC de 3,5 kW'],['Sem ar-condicionado','13,7 kWh por dia']], g:'casa', cena(){ preset('p-tecnico'); setLayer('mecanico',false); setLayer('agua',false); raioX(); select('inv230',false); cam(V(1.2,0.6,0.2),V(9.2,5.2,-7.8),30); }},
+     s:[['22,3','kWh','de consumo diário com ar-condicionado'],['14,9','kWh','no banco de 48 V'],['6,9','km','por dia só com o sol, a 40 km/h']],
+     i:[['Banco da casa','48 V, células LG E72B'],['Conversão','inversor 48/230 V e DC/DC de 3,5 kW'],['Sem ar-condicionado','14,1 kWh por dia']], g:'casa', cena(){ preset('p-tecnico'); setLayer('mecanico',false); setLayer('agua',false); raioX(); select('inv230',false); cam(V(1.2,0.6,0.2),V(9.2,5.2,-7.8),30); }},
     {a:'ele', t:'Autonomia e viagem', p:'Consumo de tração, autonomia com a bateria cheia e duração da viagem com recarga apenas pelos painéis solares.',
-     s:[['2,8','km/kWh','na estrada, a 80 km/h'],['390','km','com a bateria cheia, até 30 % de carga'],['583','dias','até o Chuí, só com energia solar']],
-     i:[['A 40 km/h','4,3 km/kWh'],['Ciclo de 1 hora','69,5 km com 25,4 kWh'],['Energia solar para tração','2 kWh por dia, ou 8,7 km a 40 km/h']], g:'viagem', cena(){ preset('p-ext'); cam(V(-0.2,1.15,0),V(-9.6,2.2,-7.4),27); gira(0.5); }},
-    {a:'ter', t:'Arrefecimento', p:'Um único circuito de água resfria motor, inversor e bateria, sem compressor.',
+     s:[['2,6','km/kWh','na estrada, a 80 km/h'],['367','km','com a bateria cheia, até 30 % de carga'],['729','dias','até o Chuí: carga inicial e recarga solar']],
+     i:[['A 40 km/h','4,1 km/kWh'],['Ciclo de 1 hora','69,5 km com 26,8 kWh de tração'],['Energia solar para tração','1,64 kWh por dia sem ar-condicionado, ou 6,9 km a 40 km/h']], g:'viagem', cena(){ preset('p-ext'); cam(V(-0.2,1.15,0),V(-9.6,2.2,-7.4),27); gira(0.5); }},
+    {a:'ter', t:'Arrefecimento', p:'O circuito líquido resfria motor, inversor e bateria sem compressor; em potência alta, a bateria passa a um circuito próprio.',
      s:[['10,9','kW','rejeitados no radiador'],['15,7','L/min','de vazão da bomba'],['147','°C','no cabo a 400 A (limite 180)']],
      i:[['Circuito','etilenoglicol 50 %, 19,8 L'],['Radiador','800 × 400 mm, 2 ventiladores de 16″'],['Redutor','óleo a 93 °C, limite de 120 °C']], g:'termica', cena(){ preset('p-tecnico'); raioX(); select('rad',false); cam(V(-2.9,0.7,0),V(-7.8,3.0,-4.6),30); }},
     {a:'ter', t:'Climatização, interior e custos', p:'Dois condicionadores de ar e películas nos vidros, que reduzem a carga de frio em 1 kW.',
      s:[['52','°C','na cabine fechada ao sol'],['3,5','kW','de carga de frio'],['1,06','mi R$','de material, com impostos']],
-     i:[['Ar-condicionado','2 × Dometic FreshWell 3000'],['Consumo','1,3 kW elétricos no pior caso'],['Sem película','a cabine chegaria a 65,8 °C']], g:'clima', cena(){ preset('p-interior'); EST.interna=true; }},
+     i:[['Ar-condicionado','2 × Dometic FreshWell 3000'],['Consumo','1,3 kW elétricos no pior caso'],['Sem película','a cabine chegaria a 64,6 °C, com a frente para o norte']], g:'clima', cena(){ preset('p-interior'); EST.interna=true; }},
     {a:'cap', t:'Obrigado', p:'Equipes de Mecânica, Elétrica e Térmica.', s:[],
      cena(){ preset('p-ext'); noite(); EST.freio=false; cam(V(0.6,1.15,0),V(10.4,1.5,6.4),28); gira(0.3); }},
   ];

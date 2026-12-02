@@ -1,13 +1,17 @@
 """Monta site/apr/graficos.json, os dados dos gráficos interativos da apresentação (configurador.html?apresentacao).
 
 Entradas (pasta passada como argumento):
-  - forcas, acel, motor, autonomia_solar, ciclo27, viagem29 (.json): séries da Planilha Final – Elétrica;
+  - motor, ciclo27 (.json): curva de torque e perfil de velocidade da Elétrica;
   - item31, item33, item34, item35 (.json): séries capturadas dos scripts da Térmica (Drive, pastas Item NN).
+As demais séries são calculadas com o relatório final da Elétrica e a Tabela 55 do memorial.
 Os gráficos das planilhas são montados no próprio configurador (GRAFS); os da Térmica saem prontos daqui.
 
 Uso: python3 ferramentas/apresentacao_graficos.py <pasta_dos_json>
+       python3 ferramentas/apresentacao_graficos.py site/apr/graficos.json  # recalcula sem reexportar a Térmica
 """
 import json, os, sys
+from bisect import bisect_right
+from math import pi
 
 ENT = sys.argv[1]
 SAI = os.path.join(os.path.dirname(__file__), '..', 'site', 'apr', 'graficos.json')
@@ -23,48 +27,111 @@ def r(v, d=1):
     return [None if x is None else round(x, d) for x in v]
 
 
-D = {}
-for n in ('forcas', 'acel', 'motor', 'autonomia_solar', 'ciclo27', 'viagem29'):
-    j = le(n)
-    if j is not None:
-        D[n] = j
+MASSA, G, RHO, AREA, CD = 5200, 9.81, 1.1383, 5.1, 0.365
+ETA_TRANS, ETA_MOTOR = 0.93, 0.95
+RAIO, REDUCAO = 0.39, 13.07
+MASSA_EQ = MASSA + (4 * 4 + 0.085 * REDUCAO**2 * ETA_TRANS) / RAIO**2
+P_CORTE = 209.83  # kW no eixo
+VMAX = 130  # km/h, índice M dos pneus
 
-# a aba 28 segue acelerando além do limite de rotação (135,7 km/h): corta as curvas nesse limite
-VMAX = 135.7
-if 'acel' in D:
-    A = D['acel']
-    for t, v in (('t', 'v'), ('t_cont', 'v_cont')):
-        if t in A:
-            k = [i for i, x in enumerate(A[v]) if x <= VMAX]
-            A[t] = [A[t][i] for i in k]; A[v] = [A[v][i] for i in k]
-if 'forcas' in D:
-    F = D['forcas']
-    # curvas contínuas com as mesmas fórmulas da aba Aerodinâmica (confere com os pontos de 20 a 120 km/h)
-    m, g, rho, cd, af = 5200, 9.81, 1.1383, 0.369, 5.1
-    crr0, dcrr = 0.01, 6.214e-5   # Crr = 0,01 + 6,214e-5·v[km/h]: 0,0112428 a 20 km/h e 0,016214 a 100 km/h na aba
-    for v0, fr, fa in zip(F['v'], F['frol'], F['farr']):
-        assert abs(m * g * (crr0 + dcrr * v0) - fr) < 1 and abs(0.5 * rho * cd * af * (v0 / 3.6) ** 2 - fa) < 1, (v0, fr, fa)
-    vv = list(range(0, 131, 2))
-    F['v'] = vv
-    F['frol'] = [round(m * g * (crr0 + dcrr * v), 1) for v in vv]
-    F['farr'] = [round(0.5 * rho * cd * af * (v / 3.6) ** 2, 1) for v in vv]
-    F['fres'] = [round(a + b, 1) for a, b in zip(F['frol'], F['farr'])]
-    F['pres'] = [round(f * v / 3.6 / 1000, 2) for f, v in zip(F['fres'], vv)]
-    F['crr'] = [round(crr0 + dcrr * v, 5) for v in vv]
-    k = [i for i, x in enumerate(F['v28']) if x <= VMAX]
-    for c in ('v28', 'ftrac', 'ptrac', 'fres28', 'ftrac_cont', 'ptrac_cont'):
-        if c in F:
-            F[c] = [F[c][i] for i in k]
-# item 29: só as velocidades viáveis de cada estratégia (bateria nunca abaixo do mínimo)
-if 'viagem29' in D:
-    for s in ('s1', 's2', 's3'):
-        S = D['viagem29'].get(s)
-        if S:
-            k = [i for i, ok in enumerate(S['viavel']) if ok]
-            D['viagem29'][s] = {'v': [S['v'][i] for i in k], 'dias': [S['dias'][i] for i in k]}
-for c in ('ciclo27',):
-    if c in D:
-        D[c].pop('dist', None); D[c].pop('e', None)
+
+def interp(xs, ys, x):
+    i = bisect_right(xs, x)
+    if not i or i == len(xs):
+        return ys[0 if not i else -1]
+    return ys[i - 1] + (ys[i] - ys[i - 1]) * (x - xs[i - 1]) / (xs[i] - xs[i - 1])
+
+
+def rolamento(v):
+    return MASSA * G * (0.012 + 0.23e-6 * v**2)
+
+
+def arrasto(v):
+    return 0.5 * RHO * CD * AREA * (v / 3.6)**2
+
+
+def potencia_tracao(v):
+    return (rolamento(v) + arrasto(v)) * v / (3600 * ETA_TRANS * ETA_MOTOR)
+
+
+def forcas():
+    # Tabela 55: interpola F_aero/V² entre pontos; fora deles, mantém Cd.
+    tabela = [(40, 135, 631, 766, 8.5), (60, 300, 654, 954, 15.9),
+              (80, 531, 687, 1218, 27.1), (90, 674, 707, 1381, 34.5),
+              (100, 833, 729, 1563, 43.4), (120, 1200, 781, 1982, 66.1)]
+    velocidades = [linha[0] for linha in tabela]
+    coef = [fa / v**2 for v, fa, *_ in tabela]
+    pontos = {linha[0]: linha[1:] for linha in tabela}
+    vs = list(range(0, VMAX + 1, 2))
+    dados = []
+    for v in vs:
+        a = interp(velocidades, coef, v) * v**2
+        f = rolamento(v)
+        dados.append(pontos.get(v, (a, f, a + f, (a + f) * v / 3600)))
+    a, f, total, potencia = zip(*dados)
+    return dict(v=vs, farr=r(a), frol=r(f), fres=r(total), pres=r(potencia, 2))
+
+
+def desempenho(motor, resistivas):
+    vs = list(range(VMAX + 1))
+    rpm = motor['rpm'][1:]
+    acel = {}
+    aderencia = 0.8 * MASSA * G * (2.29 / 4) / (1 - 0.8 * (MASSA / MASSA_EQ) * (0.81 / 4))
+    for modo, sufixo in (('pico', ''), ('cont', '_cont')):
+        torque = motor['tq_' + modo][1:]
+        fs = []
+        for v in vs:
+            omega = v / 3.6 * REDUCAO / RAIO
+            # O item 28 parte com o torque do primeiro ponto em movimento.
+            f = interp(rpm, torque, omega * 30 / pi) * REDUCAO * ETA_TRANS / RAIO
+            fs.append(min(f, aderencia, P_CORTE * 3600 * ETA_TRANS / v) if v else min(f, aderencia))
+        aceleracao = [(f - rolamento(v) - arrasto(v)) / MASSA_EQ for v, f in zip(vs, fs)]
+        ts = [0]
+        for a, b in zip(aceleracao, aceleracao[1:]):
+            ts.append(ts[-1] + (1 / 3.6) / ((a + b) / 2))
+        acel['t' + sufixo], acel['v' + sufixo] = r(ts, 2), vs
+        resistivas['ptrac' + sufixo] = r([fs[v] * v / 3600 for v in resistivas['v']], 2)
+    return acel
+
+
+def energia(dados):
+    # Itens 25–29: excedente parado sem A/C e déficit auxiliar rodando com sol.
+    e_solar = (15.93778 * 0.99 - (22.314 - 8.21053)) * 0.98
+    p_aux = (22.314 / 24 - 8.94 * 0.99 / 11) / 0.98
+    vs = [0.2] + list(range(2, 121, 2))
+    ps = [potencia_tracao(v) for v in vs]
+    dados['autonomia_solar'] = dict(v=vs, km=r([e_solar * v / p for v, p in zip(vs, ps)], 3),
+                                  kmkwh=r([v / (p + p_aux) for v, p in zip(vs, ps)], 3))
+
+    ciclo = dados.get('ciclo27')
+    if ciclo:
+        ps = [0]
+        for a, b in zip(ciclo['v'], ciclo['v'][1:]):
+            media = (a + b) / 2
+            # O cálculo da Tabela 9 usa as resistências no fim do passo e a velocidade média na potência.
+            f = rolamento(b) + arrasto(b) + MASSA_EQ * (b - a) / (3.6 * 5)
+            ps.append(max(0, f * media / (3600 * ETA_TRANS * ETA_MOTOR)))
+        dados['ciclo27'] = {k: ciclo[k] for k in ('t', 'v', 'sit')} | {'p': r(ps, 2)}
+
+    vs, dias = [], []
+    for i in range(1, 901):
+        v = i / 10
+        horas = 7000 / v
+        if 203.56 + e_solar * horas / 8 - potencia_tracao(v) * horas >= 0.10 * 203.56:
+            vs.append(v)
+            dias.append(horas / 8)
+    dados['viagem29'] = {'s1': {'v': vs, 'dias': r(dias, 2)}}
+
+
+if os.path.isfile(ENT):
+    with open(ENT, encoding='utf-8') as arquivo:
+        D = json.load(arquivo)
+else:
+    D = {n: j for n in ('motor', 'ciclo27') if (j := le(n)) is not None}
+D['forcas'] = forcas()
+if 'motor' in D:
+    D['acel'] = desempenho(D['motor'], D['forcas'])
+energia(D)
 
 # massa por subárea (Inventário de Massas — Nômade, aba Resumo, carregado de projeto)
 D['massa'] = [['Mecânica', 2218.5], ['Elétrica', 1405.0], ['Interiores', 544.0], ['Carga útil', 503.5],
@@ -73,9 +140,10 @@ D['massa'] = [['Mecânica', 2218.5], ['Elétrica', 1405.0], ['Interiores', 544.0
 D['custos'] = [['Elétrica', 537.3], ['Mecânica', 256.9], ['Térmica', 155.1], ['Interiores', 76.5],
                ['Acessórios', 23.6], ['Hidráulica', 5.3], ['Carga útil', 1.0]]
 # consumo diário da casa com ar-condicionado, kWh (aba Bateria De Baixa Tensão, energia real da bateria)
-D['consumo'] = [['Ar-condicionado (2×)', 8.21], ['Ventiladores e bombas', 6.28], ['Fogão de indução', 2.42],
+D['consumo'] = [['Ar-condicionado (2×)', 8.21], ['Ventiladores e bombas', 6.32], ['Fogão de indução', 2.42],
                 ['Chuveiro elétrico', 1.74], ['Geladeira 90 L', 1.41], ['Eletrônicos e LED', 0.67],
-                ['Direção elétrica', 0.42], ['Exaustor MaxxFan', 0.38], ['Contatores, BMS e controle', 0.37]]
+                ['Direção elétrica', 0.42], ['Contatores, BMS, controle e válvula', 0.40],
+                ['Exaustor MaxxFan', 0.38], ['Faróis', 0.34]]
 
 # ---- item 33: freio
 j = le('item33')

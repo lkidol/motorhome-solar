@@ -775,7 +775,7 @@ A velocidade máxima do veículo e o tempo de aceleração de 0 a 100 km/h foram
 
 **8.1. Memorial de cálculo da velocidade máxima**
 
-A velocidade máxima do veículo é limitada por dois fatores. O primeiro é a rotação máxima do motor (nmáx), que, por meio da relação de transmissão (N) e do raio dinâmico da roda (rroda), impõe um limite cinemático à velocidade:
+A velocidade máxima do veículo é limitada por três fatores. O primeiro é a rotação máxima do motor (nmáx), que, por meio da relação de transmissão (N) e do raio dinâmico da roda (rroda), impõe um limite cinemático à velocidade:
 
 vlim,rpm \= (nmáx · 2π · rroda) / (60 · N) \= (12.000 · 2π · 0,39) / (60 · 13\) \= 37,70 m/s \= 135,72 km/h
 
@@ -783,9 +783,9 @@ O segundo fator é a potência disponível nas rodas, sendo a velocidade limite 
 
 (Pmáx · ηtrans · nmotor) / v \= frr · mveículo · g \+ (1/2) · ρar · Cd · Afrontal · v²
 
-Considerando a potência máxima no eixo limitada pela corrente da bateria (Pcorte \= 209,83 kW, Seção 1.2), obtém-se vlim,pot \= 193,5 km/h. A velocidade máxima real do veículo corresponde ao menor dos dois limites:
+Considerando a potência máxima no eixo limitada pela corrente da bateria (Pcorte \= 209,83 kW, Seção 1.2), obtém-se vlim,pot \= 193,5 km/h. O terceiro limite é o índice de velocidade M do pneu adotado no memorial de Térmica e Fluidos, **Michelin X Multi Z 245/70 R17.5 136/134M**, de 130 km/h. A velocidade máxima real do veículo corresponde ao menor dos três limites:
 
-vmáx \= mín(vlim,rpm ; vlim,pot) \= mín(135,72 ; 193,5) \= 135,72 km/h
+vmáx \= mín(vlim,rpm ; vlim,pot ; vlim,pneu) \= mín(135,72 ; 193,5 ; 130) \= 130 km/h
 
 **8.2. Memorial de cálculo da aceleração de 0 a 100 km/h**
 
@@ -809,7 +809,7 @@ t0-100 \= Σ Δti (de 0 a 100 km/h)
 
 **8.3. Resultados obtidos**
 
-* **Velocidade máxima:** O limite por rotação do motor (135,72 km/h) é inferior ao limite por potência (193,5 km/h), de modo que a velocidade máxima do veículo é de vmáx \= 135,72 km/h, limitada pela rotação máxima do motor (12.000 rpm) associada à relação de transmissão. Nessa condição, a força resistiva total é de 2.097,3 N e a potência demandada de 79,1 kW.
+* **Velocidade máxima:** 130 km/h, limitada pelo índice M dos pneus, abaixo dos limites por rotação (135,72 km/h) e por potência (193,5 km/h).
 
 * **Aceleração em regime de pico:** Na arrancada, a força de tração máxima é de 18.290 N, limitada pelo torque de pico do motor (590 N·m) e bem abaixo do limite de aderência (27.688,48 N), resultando em aceleração máxima de 3,28 m/s². A partir de cerca de 39 km/h, a tração passa a ser limitada pelos 209,83 kW da bateria. O veículo atinge 100 km/h em t0-100 \= 13,60 s, com aceleração média de 2,04 m/s².
 
@@ -821,8 +821,8 @@ Tabela 10: Resumo do desempenho de velocidade máxima e aceleração.
 
 | Grandeza | Regime de pico | Regime contínuo |
 | :---: | :---: | :---: |
-| Velocidade máxima \[km/h\] | 135,72 | 135,72 |
-| Fator limitante | Rotação máxima | Rotação máxima |
+| Velocidade máxima \[km/h\] | 130 | 130 |
+| Fator limitante | Pneu (índice M) | Pneu (índice M) |
 | Tempo de 0 a 100 km/h \[s\] | 13,60 | 18,44 |
 | Tração máxima na arrancada \[N\] | 18.290 | 11.036 |
 | Aceleração máxima \[m/s²\] | 3,28 | 1,93 |
