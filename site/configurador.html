@@ -2971,7 +2971,7 @@ const GRAFS={
   aero:D=>{ const F=D.forcas; return [
     {rot:'Forças', item:'21', titulo:'Forças resistivas', x:{t:'Velocidade',u:'km/h',min:0,max:F.v[F.v.length-1],dt:0},
      paineis:[{y:{t:'Força',u:'N',min:0,max:Math.ceil(Math.max(...F.fres)/500)*500,dt:0,d:0},ser:[{n:'Rolamento',x:F.v,y:F.frol},{n:'Arrasto',x:F.v,y:F.farr},{n:'Total',x:F.v,y:F.fres,cor:2}]}],
-     nota:'O pneu domina até 100 km/h; acima disso, o ar.', fonte:PL+', aba Aerodinâmica (Cd = 0,369, A = 5,1 m², Cr linear com a velocidade)'},
+     nota:'Rolamento predominante até 100 km/h; arrasto predominante acima disso.', fonte:PL+', aba Aerodinâmica (Cd = 0,369, A = 5,1 m², Cr linear com a velocidade)'},
     {rot:'Potências', item:'22', titulo:'Potência resistiva e de tração', x:{t:'Velocidade',u:'km/h',min:0,max:140,dt:0},
      paineis:[{y:{t:'Potência nas rodas',u:'kW',min:0,max:250,dt:0,d:1},ser:[{n:'Resistiva',x:F.v,y:F.pres},{n:'Tração (pico)',x:F.v28,y:F.ptrac,cor:1}].concat(F.ptrac_cont?[{n:'Tração (contínua)',x:F.v28,y:F.ptrac_cont,cor:3,tr:1}]:[]),
        refs:[{y:209.8,n:'limite da bateria: 210 kW'}]}],
@@ -3004,10 +3004,10 @@ const GRAFS={
     {rot:'Consumo', item:'26', titulo:'Distância por energia da bateria', x:{t:'Velocidade',u:'km/h',min:10,max:130,dt:0,dh:0},
      paineis:[{y:{t:'Distância por consumo',u:'km/kWh',min:0,max:8,dt:0,d:2},ser:[{n:'Consumo',x:S.v,y:kmkwh}],pts:[{x:40,y:4.27,n:'4,27 km/kWh'},{x:80,y:2.79,n:'2,79 km/kWh'}]}],
      nota:'4,27 km/kWh a 40 km/h e 2,79 km/kWh a 80 km/h, no plano.', fonte:PL+', aba Simulações Energéticas'}];
-    if(V){ const ser=[]; if(V.s2) ser.push({n:'Recarga diária',x:V.s2.v,y:V.s2.dias,d:1,cor:1}); if(V.s3) ser.push({n:'Ciclos 90 → 10 %',x:V.s3.v,y:V.s3.dias,d:0,cor:2}); if(V.s1) ser.push({n:'Carga inicial + sol',x:V.s1.v,y:V.s1.dias,d:0,cor:0,w:4});
-      out.push({rot:'Belém–Chuí', item:'29', titulo:'Duração da viagem de 7.000 km', x:{t:'Velocidade',u:'km/h',min:0.5,max:100,log:1,dt:1,dh:1},
-        paineis:[{y:{t:'Duração da viagem (escala log)',u:'dias',min:5,max:20000,log:1,dt:0,d:1},ser,pts:[{x:1.5,y:583.3,n:'1,5 km/h: 583 dias',cor:0},{x:71.3,y:12.27,n:'71 km/h: 12,3 dias',cor:1,la:'end',ld:-9}]}],
-        nota:'Só com o sol, 583 dias; com uma recarga rápida por dia, 12,3 dias a 71 km/h.', fonte:PL+', aba 29'}); }
+    if(V&&V.s1){ const ser=[{n:'Bateria cheia na partida + sol',x:V.s1.v,y:V.s1.dias,d:0,cor:0,w:4}];
+      out.push({rot:'Belém–Chuí', item:'29', titulo:'Duração da viagem de 7.000 km', x:{t:'Velocidade média',u:'km/h',min:0,max:1.6,dt:1,dh:1},
+        paineis:[{y:{t:'Duração da viagem (escala log)',u:'dias',min:100,max:10000,log:1,dt:0,d:1},ser,pts:[{x:1.5,y:583.3,n:'1,5 km/h: 583 dias',cor:0,la:'end',ld:-9,lu:24}]}],
+        nota:'Só com energia solar, o menor prazo é de 583 dias, a 1,5 km/h.', fonte:PL+', aba 29'}); }
     return out; },
   freio:D=>D.item33?[D.item33]:[],
   bateria:D=>D.item34||[],
@@ -3021,6 +3021,8 @@ const GRAFS={
 
 function montaApresentacao(){
   luxo(true,2048); realismo('vitrine');
+  /* o conceito apresentado é 100 % solar: a tomada CCS2 e a tampa dela não aparecem nos slides */
+  for(const id of ['ccs','tampaCCS']) if(compObj[id]) compObj[id].g.visible=false;
   const AREA={cap:{n:'Projeto de Sistemas Térmicos e Fluídicos · 2026',c:'#e9dcc6'},mec:{n:'Mecânica',c:'#8fb9e3'},ele:{n:'Elétrica',c:'#ecaa4f'},ter:{n:'Térmica',c:'#6fcab9'}};
   const cam=(alvo,pos,fov)=>{ flyTo(null,alvo,pos); const f=fovAjuste(fov); if(anim) anim.toF=f; else { camera.fov=f; camera.updateProjectionMatrix(); } };
   const limpa=()=>{ if(selId) select(null); controls.autoRotate=false;
@@ -3033,42 +3035,42 @@ function montaApresentacao(){
   const gira=(v=0.45)=>{ controls.autoRotate=true; controls.autoRotateSpeed=v; };
   const noite=()=>{ setNoite(true); Object.assign(EST,{drl:true,farol:'baixo',posicao:true,interna:true}); };
   const SL=[
-    {a:'cap', t:'Nômade', p:'Motorhome 100 % elétrico e solar para descer o litoral do Brasil, de Belém ao Chuí.', s:[],
+    {a:'cap', t:'Nômade', p:'Motorhome elétrico abastecido 100 % por energia solar, projetado para o trajeto Belém–Chuí.', s:[],
      cena(){ preset('p-ext'); noite(); cam(V(-0.5,1.2,0.1),V(-7.6,0.8,-5.1),32); gira(0.3); }},
-    {a:'mec', t:'Conceito e requisitos', p:'Um motorhome elétrico para duas pessoas, pensado para 7.000 km pelo litoral, só com tomada e sol.',
+    {a:'mec', t:'Conceito e requisitos', p:'Motorhome elétrico para duas pessoas, projetado para percorrer 7.000 km pelo litoral brasileiro com energia solar.',
      s:[['7.000','km','de Belém ao Chuí'],['7','m','de comprimento, para 2 pessoas'],['5,2','t','de peso bruto total']],
      i:[['Condição de projeto','21 de junho em São Carlos, 25 °C, sem vento'],['Rotina','até 8 h de estrada por dia'],['Equipe','Mecânica, Elétrica e Térmica']], cena(){ preset('p-camp'); }},
-    {a:'mec', t:'Carroceria, chassi e massas', p:'Parede sanduíche que isola como uma caixa térmica e o peso concentrado no piso, onde ajuda a estabilidade.',
+    {a:'mec', t:'Carroceria, chassi e massas', p:'Parede sanduíche isolante e massa concentrada no piso para reduzir a altura do centro de gravidade.',
      s:[['30','mm','alumínio, espuma PIR e choupo'],['4.910','kg','carregado, 290 kg abaixo do PBT'],['0,83','m','do centro de gravidade ao solo']],
      i:[['Dimensões','7,00 × 2,29 × 2,20 m, entre-eixos de 4,00 m'],['Parede','alumínio, PIR e choupo · U = 0,90 W/m²K'],['Chassi','longarinas de alumínio 6061-T6']], g:'massa', cena(){ preset('p-geral'); setOpacity(18); for(const k of ['interior','cabine','solar','detalhes','vidro']) setLayer(k,false); raioX(); select('bat',false); cam(V(0.2,0.6,0),V(-6.8,4.2,-7.4),30); }},
-    {a:'mec', t:'Aerodinâmica e forças resistivas', p:'Até uns 100 km/h, quem mais segura o carro é o pneu; acima disso, é o ar.',
+    {a:'mec', t:'Aerodinâmica e forças resistivas', p:'Abaixo de 100 km/h predomina a resistência ao rolamento; acima, o arrasto aerodinâmico.',
      s:[['0,369','','coeficiente de arrasto (CFD)'],['5,1','m²','de área frontal'],['46','kW','nas rodas a 100 km/h']],
      i:[['Sustentação','Cl = −0,208, força para baixo'],['Rolamento','Cr de 0,011 a 0,016 entre 20 e 100 km/h'],['A 100 km/h','827 N de rolamento e 826 N de arrasto']], g:'aero', cena(){ preset('p-ext'); cam(V(0.3,1.2,0),V(0.3,1.6,-21),19); }},
-    {a:'mec', t:'Rodas, suspensão, direção e freios', p:'Rodagem dimensionada como a de um veículo de carga, com folga em todos os casos de projeto.',
+    {a:'mec', t:'Rodas, suspensão, direção e freios', p:'Pneus, suspensão, direção e freios dimensionados com critérios de veículo de carga, com margem em todos os casos de projeto.',
      s:[['2.725','kg','de carga por pneu'],['5 / 8','bar','pressão a frio, frente / trás'],['261','°C','no disco, de 30 a 10 m/s']],
      i:[['Pneu','Falken RI151 245/70 R17.5'],['Suspensão','Daily 70C: torção na frente, ar atrás'],['Direção e freios','EPS e discos do Iveco Daily']], g:'freio', cena(){ preset('p-ext'); cam(V(-2.3,0.5,-0.95),V(-0.4,0.75,-3.9),24); }},
     {a:'ele', t:'Motor, transmissão e desempenho', p:'Motor de ímãs permanentes com o inversor integrado e redução fixa, sem câmbio.',
      s:[['590','N·m','de torque de pico'],['13,6','s','de 0 a 100 km/h'],['130','km/h','de máxima, pelo pneu']],
      i:[['Motor','Cascadia iM-375, ímãs permanentes'],['Potência','418 kW de pico, 210 kW pelo pack'],['Transmissão','13:1: SR-309 + eixo Daily']], g:'motor', cena(){ preset('p-tecnico'); raioX(); select('motor',false); cam(V(1.3,0.45,0),V(7.4,3.9,6.4),30); }},
-    {a:'ele', t:'Bateria de tração', p:'A maior bateria que cabia no piso, protegida pela eletrônica, pelo arrefecimento e pelo uso de 90 % da carga.',
-     s:[['203,6','kWh','a 700 V, no piso'],['80','kW','de recarga CCS2'],['43,7','°C','na recarga de 80 kW (limite 45)']],
-     i:[['Células','764 × LG E72B, NCMA, 191S4P'],['Energia útil','90 %, ou 183 kWh'],['Recarga a 20 kW','dispensa resfriamento']], g:'bateria', cena(){ preset('p-tecnico'); raioX(); select('bat',false); cam(V(-0.6,0.35,0),V(-7.0,6.0,-7.4),30); }},
-    {a:'ele', t:'Energia solar', p:'Painéis fixos para gerar rodando e duas gavetas que quase dobram a área quando o carro para.',
+    {a:'ele', t:'Bateria de tração', p:'Pack de alta tensão instalado no piso, com proteção elétrica, arrefecimento líquido e janela de uso de 90 % da carga.',
+     s:[['203,6','kWh','a 700 V, no piso'],['183','kWh','de energia útil (90 %)'],['210','kW','de potência máxima de descarga']],
+     i:[['Células','764 × LG E72B, NCMA, 191S4P'],['Limite de corrente','400 A, pela temperatura dos cabos'],['Proteção','contatores, pré-carga e fusível na caixa de alta tensão']], cena(){ preset('p-tecnico'); raioX(); select('bat',false); cam(V(-0.6,0.35,0),V(-7.0,6.0,-7.4),30); }},
+    {a:'ele', t:'Energia solar', p:'Painéis fixos no teto, que geram com o veículo em movimento, e duas gavetas que ampliam a área de captação com o veículo parado.',
      s:[['3,64','kWp','de potência solar'],['1,40','m','de curso de cada gaveta'],['15,9','kWh','em 21 de junho']],
      i:[['Teto','4 × Trina 510 Wp, geram rodando'],['Gavetas','4 × Sungi 400 W, abertas no acampamento'],['Controle','2 MPPT Victron, 99 % de eficiência']], cena(){ preset('p-estac'); }},
-    {a:'ele', t:'Baixa tensão e cargas da casa', p:'A casa tem bateria própria de 48 V; o que falta no inverno sai da bateria de tração.',
+    {a:'ele', t:'Baixa tensão e cargas da casa', p:'As cargas da casa têm um banco próprio de 48 V; no inverno, o déficit é suprido pela bateria de tração.',
      s:[['21,9','kWh','de consumo diário'],['14,9','kWh','no banco de 48 V'],['8,7','km','por dia só com o sol']],
      i:[['Banco da casa','48 V, células LG E72B'],['Conversão','inversor 48/230 V e DC/DC de 3,5 kW'],['Sem ar-condicionado','13,7 kWh por dia']], g:'casa', cena(){ preset('p-tecnico'); setLayer('mecanico',false); setLayer('agua',false); raioX(); select('inv230',false); cam(V(1.2,0.6,0.2),V(9.2,5.2,-7.8),30); }},
-    {a:'ele', t:'Autonomia e viagem', p:'O sol sustenta a casa; a tomada sustenta a viagem.',
-     s:[['2,8','km/kWh','na estrada, a 80 km/h'],['390','km','por dia, até 30 % de carga'],['12','dias','até o Chuí, a 71 km/h']],
-     i:[['A 40 km/h','4,3 km/kWh'],['Ciclo de 1 hora','69,5 km com 25,4 kWh'],['Só com o sol','583 dias até o Chuí']], g:'viagem', cena(){ preset('p-ext'); cam(V(-0.2,1.15,0),V(-9.6,2.2,-7.4),27); gira(0.5); }},
+    {a:'ele', t:'Autonomia e viagem', p:'Consumo de tração, autonomia com a bateria cheia e duração da viagem com recarga apenas pelos painéis solares.',
+     s:[['2,8','km/kWh','na estrada, a 80 km/h'],['390','km','com a bateria cheia, até 30 % de carga'],['583','dias','até o Chuí, só com energia solar']],
+     i:[['A 40 km/h','4,3 km/kWh'],['Ciclo de 1 hora','69,5 km com 25,4 kWh'],['Energia solar para tração','2 kWh por dia, ou 8,7 km a 40 km/h']], g:'viagem', cena(){ preset('p-ext'); cam(V(-0.2,1.15,0),V(-9.6,2.2,-7.4),27); gira(0.5); }},
     {a:'ter', t:'Arrefecimento', p:'Um único circuito de água resfria motor, inversor e bateria, sem compressor.',
      s:[['10,9','kW','rejeitados no radiador'],['15,7','L/min','de vazão da bomba'],['147','°C','no cabo a 400 A (limite 180)']],
      i:[['Circuito','etilenoglicol 50 %, 19,8 L'],['Radiador','800 × 400 mm, 2 ventiladores de 16″'],['Redutor','óleo a 93 °C, limite de 120 °C']], g:'termica', cena(){ preset('p-tecnico'); raioX(); select('rad',false); cam(V(-2.9,0.7,0),V(-7.8,3.0,-4.6),30); }},
-    {a:'ter', t:'Climatização, interior e custos', p:'Conforto de casa em 7 metros, com películas que tiram 1 kW da carga de frio.',
+    {a:'ter', t:'Climatização, interior e custos', p:'Dois condicionadores de ar e películas nos vidros, que reduzem a carga de frio em 1 kW.',
      s:[['52','°C','na cabine fechada ao sol'],['3,5','kW','de carga de frio'],['1,06','mi R$','de material, com impostos']],
      i:[['Ar-condicionado','2 × Dometic FreshWell 3000'],['Consumo','1,3 kW elétricos no pior caso'],['Sem película','a cabine chegaria a 65,8 °C']], g:'clima', cena(){ preset('p-interior'); EST.interna=true; }},
-    {a:'cap', t:'Obrigado', p:'O Nômade mostra que dá para viajar longe só com eletricidade, com o sol cuidando da casa.', s:[],
+    {a:'cap', t:'Obrigado', p:'Equipes de Mecânica, Elétrica e Térmica.', s:[],
      cena(){ preset('p-ext'); noite(); EST.freio=false; cam(V(0.6,1.15,0),V(10.4,1.5,6.4),28); gira(0.3); }},
   ];
   const ui=document.createElement('div'); ui.className='apr';
