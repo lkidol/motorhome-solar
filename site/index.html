@@ -69,8 +69,8 @@ h2.disp{font-size:clamp(36px,4.6vw,72px)}
 
 /* Abertura */
 .heroi{min-height:100svh;display:flex;flex-direction:column;overflow:hidden;background:#090e11}
-.heroi>img{position:absolute;width:100%;height:100%;object-fit:cover;object-position:right center}
-.heroi::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,#060e16df,transparent 56%),linear-gradient(#080f1880,transparent 30%,transparent 68%,#060b10ed)}
+.heroi>video{position:absolute;width:100%;height:100%;object-fit:cover;object-position:right center}
+.heroi::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,#060e16df,#060e168c 30%,transparent 56%),linear-gradient(#080f1880,transparent 30%,transparent 68%,#060b10ed)}
 .heroi-corpo{position:relative;z-index:2;width:100%;margin:auto;padding:110px 0 66px}
 .heroi h1{font-size:clamp(64px,7.65vw,6rem);letter-spacing:-.04em;line-height:1;font-stretch:100%;text-transform:none}
 .heroi p.sub{margin:21px 0 32px;max-width:min(32vw,385px);font-size:clamp(16px,1.36vw,21px);line-height:1.53;color:#e1e5e7}
@@ -243,7 +243,7 @@ footer .cred{grid-column:1/-1;margin-top:32px;padding-top:24px;border-top:1px so
   .nav.aberto ul a{display:flex;padding:18px 0;border-bottom:1px solid var(--line)}
   h2.disp{font-size:clamp(30px,8.4vw,48px)}
   .heroi{padding-top:clamp(325px,80vw,540px)}
-  .heroi>img{top:0;height:clamp(370px,92vw,610px);object-position:95% center}
+  .heroi>video{top:0;height:clamp(370px,92vw,610px);object-position:91% center}
   .heroi::before{height:clamp(370px,92vw,610px);background:linear-gradient(#060e16ad,transparent 35%,transparent 69%,#090e11)}
   .heroi-corpo{padding:0 0 32px}
   .heroi h1{font-size:clamp(56px,16vw,92px)}
@@ -285,8 +285,8 @@ h2.disp,.bloco h3.disp{font-stretch:100%;text-transform:none;font-weight:650;let
 }
 @media(min-width:821px) and (max-aspect-ratio:16/9){
  .heroi{min-height:min(100svh,72vw)}
- .heroi>img{height:auto;top:48%;translate:0 -50%}
- .heroi::before{background:linear-gradient(90deg,#060e16cf,transparent 54%),linear-gradient(#090e11 12%,transparent 32%,transparent 66%,#090e11 88%)}
+ .heroi>video{height:auto;top:48%;translate:0 -50%}
+ .heroi::before{background:linear-gradient(90deg,#060e16df,#060e168c 30%,transparent 54%),linear-gradient(#090e11 12%,transparent 32%,transparent 66%,#090e11 88%)}
 }
 @media(max-width:820px){
  .nav .wrap{height:70px}
@@ -296,20 +296,15 @@ h2.disp,.bloco h3.disp{font-stretch:100%;text-transform:none;font-weight:650;let
  .acoes .btn{font-size:14px}
 }
 .preco{flex-wrap:wrap}.chave-led i{flex-shrink:0}.compra .wrap>*{min-width:0}
-@media(max-width:365px){.acoes .btn{font-size:13px;padding:0 8px}.heroi>img{object-position:95% center;height:94vw}.heroi::before{height:94vw}}
-/* Galeria de abertura */
+@media(max-width:365px){.acoes .btn{font-size:13px;padding:0 8px}.heroi>video{object-position:91% center;height:94vw}.heroi::before{height:94vw}}
+/* Filme de abertura */
 .nav.aberto{background:var(--asfalto)}
 body:has(.nav.aberto){overflow:hidden}
 .nav .btn,.menu,.visor-acao,.galeria-acao{min-height:44px}
 .nav ul a{font-weight:650}
 .heroi{isolation:isolate}
-.heroi .capa{opacity:0;transition:opacity .64s cubic-bezier(.36,0,.24,1)}
-.heroi .ativa{opacity:1}
 .heroi h1{font-weight:700;line-height:1.1}
 .heroi p.sub{text-wrap:balance;font-weight:500;color:#f3f5f5}
-.heroi:has(.capa:not(:first-child).ativa)::before{
- background:linear-gradient(90deg,#071016ed,transparent 73%),linear-gradient(#061017aa,transparent 30%,transparent 60%,#060f15db)
-}
 .heroi .btn.sec{background:#09131899}
 .heroi .btn.sec:hover{background:var(--ink);color:var(--asfalto)}
 .rota,.rota div,.rota a,.rota button{display:flex;align-items:center;gap:12px}
@@ -319,8 +314,12 @@ body:has(.nav.aberto){overflow:hidden}
 .rota svg{stroke:currentColor;stroke-width:1.7;fill:none;width:22px;height:22px}
 .rota button{width:46px;height:46px;border-radius:50%;border:1px solid #ffffff90;background:#08131777;justify-content:center;cursor:pointer;color:white}
 .rota button:hover{background:var(--linho);color:var(--asfalto)}
-.trilha{width:105px;margin:0 12px;height:2px;background:#ffffff50}
-.trilha:before{content:"";display:block;width:33.333%;height:100%;background:var(--solar);transform:translateX(calc(var(--passo,0)*100%));transition:transform .35s ease-out}
+.rota [hidden]{display:none}
+.rota time{font-size:13px;font-variant-numeric:tabular-nums;letter-spacing:.06em}
+.trilha{width:clamp(100px,12vw,210px);height:2px;background:#ffffff50}
+.trilha:before{content:"";display:block;height:100%;background:var(--accent);transform-origin:left;transform:scaleX(var(--tempo,0))}
+#reproducao svg{stroke:none;fill:currentColor;width:18px;height:18px}
+#reproducao.tocando .play,#reproducao:not(.tocando) .pause{display:none}
 @media(min-width:821px){
  .heroi:after{content:"";position:absolute;inset:auto 0 0;height:23%;background:linear-gradient(transparent,#081115dc)}
  .heroi-corpo .acoes{gap:10px}
@@ -328,8 +327,7 @@ body:has(.nav.aberto){overflow:hidden}
 }
 @media(max-width:820px){
  .heroi{min-height:0;padding-top:clamp(300px,78vw,508px)}
- .heroi .capa:not(:first-child){object-position:center}
- .heroi:has(.capa.ativa)::before{background:linear-gradient(#071117bf,transparent 36%,transparent 66%,#090e11)}
+ .heroi::before{background:linear-gradient(#071117bf,transparent 36%,transparent 66%,#090e11)}
  .heroi h1{font-weight:720}
  .heroi-corpo{padding:12px 0 26px}
  .heroi p.sub{font-size:17px;max-width:38ch}
@@ -427,13 +425,8 @@ body:has(.nav.aberto){overflow:hidden}
 
 
 @media(prefers-reduced-motion:no-preference){
- .heroi .capa{scale:1.035;transition:opacity .64s cubic-bezier(.36,0,.24,1),scale 1.35s cubic-bezier(.18,.74,.18,1)}
- .heroi .ativa{scale:1}
  .rota button{transition:background-color .22s,color .22s,transform .25s ease-out}
  .rota button:active{transform:scale(.92)}
- .rota button svg{transition:transform .32s cubic-bezier(.2,.8,.2,1)}
- .rota button:hover svg{transform:translateX(2px)}
- .rota button:first-of-type:hover svg{transform:translateX(-2px)}
  .galeria[open],#cinema[open],.nav.aberto ul{animation:aparecer .35s cubic-bezier(.18,.74,.18,1)}
  @keyframes aparecer{from{opacity:0;translate:0 10px}to{opacity:1;translate:0}}
 }
@@ -459,9 +452,10 @@ body:has(.nav.aberto){overflow:hidden}
 
 <main id="conteudo">
   <section class="heroi" id="topo" aria-label="Nômade em imagens">
-    <img class="capa ativa" src="img/estrada.webp" fetchpriority="high" alt="Ilustração do Nômade azul petróleo em um mirante ao pôr do sol">
-    <img class="capa" src="img/lago.webp" fetchpriority="low" aria-hidden="true" alt="Motorhome com o toldo aberto junto ao lago">
-    <img class="capa" src="img/casa.webp" fetchpriority="low" aria-hidden="true" alt="Interior de madeira com cozinha e cama de casal">
+    <video id="fundo" width="1600" height="900" muted loop playsinline preload="none" poster="img/estrada.webp" aria-hidden="true" disablepictureinpicture>
+      <source media="(max-width:820px)" src="video/nomade-m.mp4" type="video/mp4">
+      <source src="video/nomade.mp4" type="video/mp4">
+    </video>
     <div class="heroi-corpo">
       <div class="wrap">
         <div>
@@ -476,11 +470,13 @@ body:has(.nav.aberto){overflow:hidden}
     </div>
     <div class="wrap rota">
       <a href="#projeto"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v17M5 13l7 7 7-7"/></svg>Conheça o projeto</a>
-      <div role="group" aria-label="Fotos do Nômade">
-        <span id="cena-nome" aria-live="polite" aria-atomic="true">Na estrada</span>
+      <div role="group" aria-label="Filme de fundo" id="controle-fundo" hidden>
+        <time id="decorrido" aria-hidden="true">00:00</time>
         <span class="trilha" aria-hidden="true"></span>
-        <button aria-label="Foto anterior" data-passo="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H3m7-7-7 7 7 7"/></svg></button>
-        <button aria-label="Próxima foto" data-passo="1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></button>
+        <time aria-hidden="true">00:12</time>
+        <button id="reproducao" aria-label="Reproduzir filme de fundo" aria-controls="fundo">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path class="play" d="M5 2v16l13-8z"/><path class="pause" d="M4 3h4v14H4zm8 0h4v14h-4z"/></svg>
+        </button>
       </div>
     </div>
   </section>
@@ -702,12 +698,7 @@ body:has(.nav.aberto){overflow:hidden}
 
 <dialog id="cinema" aria-label="Filme do Nômade">
   <form method="dialog"><button class="galeria-acao">Fechar ×</button></form>
-    <video id="heroi-video" controls muted playsinline preload="none" poster="video/heroi.jpg" aria-label="Filme: o Nômade rodando à noite por uma estrada molhada, com faróis e LEDs internos acesos e o teto solar à mostra">
-      <source src="video/heroi.webm" type="video/webm" media="(min-width:821px)">
-      <source src="video/heroi.mp4" type="video/mp4" media="(min-width:821px)">
-      <source src="video/heroi-m.webm" type="video/webm">
-      <source src="video/heroi-m.mp4" type="video/mp4">
-    </video>
+    <video id="heroi-video" controls muted playsinline preload="none" poster="img/estrada.webp" src="video/nomade.mp4" aria-label="O Nômade ao pôr do sol e na estrada à noite, com detalhes dos faróis, da lateral e do teto solar."></video>
 </dialog>
 <footer>
   <div class="wrap">
@@ -742,34 +733,6 @@ body:has(.nav.aberto){overflow:hidden}
 
 <script>
 (function(){
-  const capas=[...document.querySelectorAll('.capa')];
-  const nomes=['Na estrada','Acampamento','Interior'];
-  let cena=0;
-  function mudaCena(passo){
-    cena=(cena+passo+capas.length)%capas.length;
-    capas.forEach((img,i)=>{
-      img.classList.toggle('ativa',i===cena);
-      img.setAttribute('aria-hidden',i!==cena);
-    });
-    document.getElementById('cena-nome').textContent=nomes[cena];
-    document.querySelector('.trilha').style.setProperty('--passo',cena);
-  }
-  document.querySelectorAll('[data-passo]').forEach(btn=>{
-    btn.onclick=()=>mudaCena(Number(btn.dataset.passo));
-  });
-  const topo=document.getElementById('topo');
-  topo.addEventListener('keydown',e=>{
-    if(e.key==='ArrowLeft'||e.key==='ArrowRight') mudaCena(e.key==='ArrowRight'?1:-1);
-  });
-  let inicio;
-  topo.addEventListener('touchstart',e=>{inicio=e.touches.length===1?e.touches[0]:null},{passive:true});
-  topo.addEventListener('touchend',e=>{
-    if(!inicio) return;
-    const dx=e.changedTouches[0].clientX-inicio.clientX;
-    const dy=e.changedTouches[0].clientY-inicio.clientY;
-    if(Math.abs(dx)>55 && Math.abs(dx)>Math.abs(dy)*2) mudaCena(dx<0?1:-1);
-    inicio=null;
-  });
   const nav=document.getElementById('nav');
   const bt=document.getElementById('menu-bt');
   const todos=[...document.querySelectorAll('#menu-lista a')];
@@ -862,11 +825,50 @@ body:has(.nav.aberto){overflow:hidden}
 
 
   const cinema=document.getElementById('cinema'), filme=document.getElementById('heroi-video');
+  const fundo=document.getElementById('fundo'), botao=document.getElementById('reproducao');
+  const controle=document.getElementById('controle-fundo');
+  const decorrido=document.getElementById('decorrido');
+  const trilha=controle.querySelector('.trilha');
+  const reduzir=matchMedia('(prefers-reduced-motion:reduce)');
+  let solicitado=!reduzir.matches && !navigator.connection?.saveData;
+  let visivel=false, quadroFilme;
+  controle.hidden=false;
+  function atualizarTempo(){
+    const t=fundo.currentTime;
+    const relogio='00:'+String(Math.floor(t)).padStart(2,'0');
+    if(decorrido.textContent!==relogio) decorrido.textContent=relogio;
+    trilha.style.setProperty('--tempo',t/fundo.duration || 0);
+    if(!fundo.paused) quadroFilme=requestAnimationFrame(atualizarTempo);
+  }
+  function atualizarBotao(){
+    botao.classList.toggle('tocando',!fundo.paused);
+    botao.setAttribute('aria-label',fundo.paused?'Reproduzir filme de fundo':'Pausar filme de fundo');
+    cancelAnimationFrame(quadroFilme);
+    atualizarTempo();
+  }
+  function sincronizar(){
+    if(!solicitado || !visivel || document.hidden || cinema.open) fundo.pause();
+    else if(fundo.paused) fundo.play().catch(atualizarBotao);
+  }
+  fundo.onplay=fundo.onpause=atualizarBotao;
+  botao.onclick=()=>{solicitado=fundo.paused;sincronizar()};
+  reduzir.addEventListener('change',()=>{
+    solicitado=!reduzir.matches && !navigator.connection?.saveData;
+    sincronizar();
+  });
+  new IntersectionObserver(([entrada])=>{
+    visivel=entrada.isIntersecting;
+    sincronizar();
+  }).observe(fundo);
+  document.addEventListener('visibilitychange',sincronizar);
   document.getElementById('assistir').onclick=()=>{
     cinema.showModal();
+    sincronizar();
+    filme.currentTime=0;
     filme.play().catch(()=>{}); // Os controles nativos continuam disponíveis.
   };
-  cinema.onclose=()=>filme.pause();
+  cinema.onclose=()=>{filme.pause();sincronizar()};
+
   /* compra: a cor troca a foto e o preço; o configurador abre com a cor escolhida */
   const CORES=[
     {id:'petroleo',nome:'Azul petróleo',tipo:'metálica',cor:'#1d4e5c'},

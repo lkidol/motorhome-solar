@@ -39,7 +39,7 @@ python3 calculos/estrut.py > calculos/estrut.txt
 
 **Ambientes e imagens** — O visor e o configurador oferecem Estrada, Campo e Estúdio. O módulo `site/ambientes.js` projeta os panoramas de 360° em `site/tex/{serra,campo}.webp` no chão e no horizonte e calcula os reflexos. Os panoramas e as imagens editoriais são ilustrações geradas com IA. As 12 prévias do Atelier usam a geometria do próprio modelo. Para regenerá-las com Python, Playwright e Chromium, sirva `site/` na porta 3000 e execute `python3 ferramentas/render_cores.py` na raiz do projeto.
 
-**Renderizações de estúdio e vídeo** — Com o site servido, `configurador.html?shot=<nome>` monta cada cena (lista em `SHOTS`, no fim do arquivo) e o título da página vira `PRONTO` quando a imagem pode ser capturada em 2400 × 1350. O vídeo do topo usa `configurador.html?filme`: o carro fica parado e a estrada corre por baixo, em três tomadas. Para refazê-lo:
+**Renderizações de estúdio e vídeo** — Com o site servido, `configurador.html?shot=<nome>` monta cada cena (lista em `SHOTS`, no fim do arquivo) e o título da página vira `PRONTO` quando a imagem pode ser capturada em 2400 × 1350. O material noturno usa `configurador.html?filme`: o carro fica parado e a estrada corre por baixo, em três tomadas. Para refazê-lo:
 ```bash
 node ferramentas/filme.js /tmp/quadros
 ```
@@ -47,6 +47,8 @@ node ferramentas/filme.js /tmp/quadros
 ferramentas/filme.sh /tmp/quadros
 ```
 O primeiro grava os quadros (1280 × 720, 30 fps, cerca de uma hora sem GPU); o segundo junta as tomadas com fusões e gera `site/video/heroi.mp4`, `heroi.webm` e o pôster.
+
+O filme de abertura tem seis planos em 12 segundos. Para gerar as versões de computador e celular, execute `bash ferramentas/montagem.sh` com g++ e FFmpeg instalados. A montagem combina o arquivo original `site/video/heroi.mp4` com as imagens de estrada, farol e traseira em `site/img`. A primeira tomada continua no fim do vídeo para fechar o ciclo.
 
 **Desenho técnico (ABNT):** `python3 ferramentas/desenho_abnt.py` gera `desenhos/NMD-001_conjunto_externo.pdf` e `NMD-002_gavetas_abertas.pdf` (carro estacionado, com as gavetas solares abertas; peças em `modelos_3d/stl_estacionado/`, exportadas com `ABERTO=1 SAIDA=<pasta temporária> node ferramentas/exporta_stl.js`, de onde só se copiam `solar/gav0`, `solar/gav1`, `solar/solar` e `detalhes/degrauExt`). O NMD-001 é folha A3 em 1:50 no 1º diedro com perspectiva isométrica, legenda, quadro de revisões, cotas gerais, dados e notas (NBR 10068, 10582, 8403, 10067, 8196, 10126 e 8402). As arestas saem dos STL externos com remoção de linhas ocultas; a fonte é a osifont (ISO 3098, LGPL com exceção para fontes), em `ferramentas/fontes/`.
 
