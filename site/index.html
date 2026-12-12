@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt-BR" data-type="product" data-motion="on">
 <head>
+<link rel="icon" href="img/nomade.svg" type="image/svg+xml">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nômade · Motorhome elétrico solar · Série 01</title>
@@ -126,7 +127,7 @@ section{position:relative}
 .palco-barra{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px;background:var(--surface);color:var(--muted)}
 .palco-barra strong{color:var(--ink);font-size:15px}
 .palco-barra .controles{display:flex;align-items:center;gap:18px;margin-left:auto;font-size:14px}
-.palco{position:relative;height:clamp(500px,72svh,790px);background:#06080a url(img/petroleo.jpg) center/cover no-repeat;border-top:1px solid var(--line)}
+.palco{position:relative;height:clamp(500px,72svh,790px);background:#06080a url(img/petroleo.webp) center/cover no-repeat;border-top:1px solid var(--line)}
 .palco::before{content:"";position:absolute;inset:0;background:rgba(6,8,10,.55)}
 .palco iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .visor-quadro:fullscreen{display:flex;flex-direction:column;border:0;border-radius:0}
@@ -177,6 +178,7 @@ section{position:relative}
 .compra .wrap{display:grid;grid-template-columns:1.45fr 1fr;gap:56px;align-items:center}
 .vitrine-img{position:relative;aspect-ratio:16/9;border-radius:var(--r);overflow:hidden;background:#080a0c;border:1px solid var(--line)}
 .vitrine-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .45s ease}
+.vitrine-img img[data-cor$="_noite"]{filter:brightness(1.38) saturate(1.08)}
 .vitrine-img img.on{opacity:1}
 .vitrine-selo{position:absolute;top:18px;left:18px;z-index:2;padding:7px 14px;background:rgba(7,7,8,.86);border-left:2px solid var(--accent);font-size:11px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--ink)}
 .atelier-box{padding:36px;background:linear-gradient(155deg,var(--surface2),var(--surface) 65%);border:1px solid var(--line);border-radius:calc(var(--r) * 1.5)}
@@ -202,6 +204,7 @@ section{position:relative}
 .inclui li::before{content:"";display:inline-block;width:8px;height:2px;background:var(--accent);margin-right:10px;vertical-align:4px}
 
 /* galeria de renders */
+.manif-quadro .galeria-mini{border:none}
 .galeria-mini{display:block;width:100%;padding:0;text-align:left;font:inherit;cursor:zoom-in}
 .galeria-abrir{position:absolute;top:12px;right:12px;padding:5px 10px;border:1px solid #ffffff55;border-radius:6px;background:#0b0d10dd;color:#fff;font-size:13px}
 .galeria{width:min(1100px,calc(100% - 24px));max-width:none;max-height:calc(100dvh - 24px);padding:0;border:1px solid var(--line-strong);border-radius:var(--r);background:var(--surface);color:var(--ink)}
@@ -378,7 +381,7 @@ h2.disp,.bloco h3.disp{font-stretch:100%;text-transform:none;font-weight:650;let
         <p class="lead">O painel solar veste o teto de ponta a ponta e gera energia enquanto roda. Ao estacionar, duas gavetas laterais deslizam e dobram a área de captação. Todo o banco de baterias fica selado no piso duplo, baixando o centro de gravidade.</p>
       </div>
       <div class="manif-quadro">
-        <img src="img/perfil.jpg" alt="Perfil lateral direito do Nômade em estúdio, com porta de entrada, janela basculante da sala e rodas aro 17,5" loading="lazy">
+        <button class="galeria-mini" type="button" aria-haspopup="dialog" aria-label="Ampliar perfil lateral"><img src="img/vista-0.webp" alt="Perfil lateral direito do Nômade à beira do lago, com porta de entrada, janela basculante da sala e rodas aro 17,5" loading="lazy"><span class="galeria-abrir" aria-hidden="true">Ampliar</span></button>
         <div class="manif-cota">
           <span><b>Comprimento</b> 7.000 mm</span>
           <span><b>Entre-eixos</b> 4.000 mm</span>
@@ -403,9 +406,9 @@ h2.disp,.bloco h3.disp{font-stretch:100%;text-transform:none;font-weight:650;let
     <div class="wrap exp-topo">
       <div>
         <p class="olho">Visor 3D Interativo</p>
-        <h2 class="disp" id="h-exp">Abra a porta.<br>Entre.</h2>
+        <h2 class="disp" id="h-exp">Explore o Nômade</h2>
       </div>
-      <p class="lead">Gire o motorhome em tempo real, abra portas, janela basculante e toldo, estenda as gavetas solares, acenda as luzes noturnas e caminhe pelo interior v11.3 em primeira pessoa.</p>
+      <p class="lead">Escolha entre estrada, campo e estúdio. Gire o motorhome, abra o toldo, estenda os painéis solares ou entre para conhecer o interior em primeira pessoa.</p>
     </div>
     <div class="wrap visor">
       <div class="visor-quadro" id="visor-quadro">
@@ -433,10 +436,9 @@ h2.disp,.bloco h3.disp{font-stretch:100%;text-transform:none;font-weight:650;let
         <p class="lead">Aerodinâmica limpa na estrada e expansão completa no acampamento: em segundos o teto abre suas asas solares e a lateral direita se transforma em varanda iluminada.</p>
       </div>
       <div class="bloco">
-        <div class="foto">
-          <img src="img/solar.jpg" alt="Vista superior 3/4 com as duas gavetas solares abertas para os lados do teto" loading="lazy">
-          <span class="foto-tag">Matriz Solar Expandida · 17,7 m²</span>
-        </div>
+        <button type="button" class="foto galeria-mini" aria-haspopup="dialog" aria-label="Ampliar imagem · Painéis solares">
+          <img src="img/vista-1.webp" alt="Vista superior 3/4 com as duas gavetas solares abertas para os lados do teto" loading="lazy">
+          <span class="foto-tag">Matriz Solar Expandida · 17,7 m²</span><span class="galeria-abrir" aria-hidden="true">Ampliar</span></button>
         <div>
           <p class="olho">Captação</p>
           <h3 class="disp">O teto vira usina</h3>
@@ -449,10 +451,9 @@ h2.disp,.bloco h3.disp{font-stretch:100%;text-transform:none;font-weight:650;let
         </div>
       </div>
       <div class="bloco inv">
-        <div class="foto">
+        <button type="button" class="foto galeria-mini" aria-haspopup="dialog" aria-label="Ampliar imagem · Acampamento">
           <img src="img/lago.webp" alt="Nômade com toldo iluminado à margem de um lago ao anoitecer" loading="lazy">
-          <span class="foto-tag">Acampamento · Imagem ilustrativa</span>
-        </div>
+          <span class="foto-tag">Acampamento · Imagem ilustrativa</span><span class="galeria-abrir" aria-hidden="true">Ampliar</span></button>
         <div>
           <p class="olho">Vivência Externa</p>
           <h3 class="disp">Uma varanda ao ar livre</h3>
@@ -473,7 +474,7 @@ h2.disp,.bloco h3.disp{font-stretch:100%;text-transform:none;font-weight:650;let
       <h2 class="disp" id="h-det" style="max-width:18ch">Detalhes do exterior</h2>
       <div class="grade">
         <article class="card-det">
-          <div class="foto"><img src="img/detalhe-0.webp" alt="Frente do motorhome ao entardecer com faróis LED e faixa contínua de luz diurna" loading="lazy"></div>
+          <button type="button" class="foto galeria-mini" aria-haspopup="dialog" aria-label="Ampliar imagem · Faróis"><img src="img/detalhe-0.webp" alt="Frente do motorhome ao entardecer com faróis LED e faixa contínua de luz diurna" loading="lazy"><span class="galeria-abrir" aria-hidden="true">Ampliar</span></button>
           <div class="card-txt">
             <small>Dianteira</small>
             <b>Assinatura LED Integral</b>
@@ -481,7 +482,7 @@ h2.disp,.bloco h3.disp{font-stretch:100%;text-transform:none;font-weight:650;let
           </div>
         </article>
         <article class="card-det">
-          <div class="foto"><img src="img/detalhe-1.webp" alt="Roda aro 17,5 com tampa aerodinâmica, disco ventilado e pinça pintada na cor do friso" loading="lazy"></div>
+          <button type="button" class="foto galeria-mini" aria-haspopup="dialog" aria-label="Ampliar imagem · Rodas"><img src="img/detalhe-1.webp" alt="Roda aro 17,5 com tampa aerodinâmica, disco ventilado e pinça pintada na cor do friso" loading="lazy"><span class="galeria-abrir" aria-hidden="true">Ampliar</span></button>
           <div class="card-txt">
             <small>Rodagem</small>
             <b>Rodas Aero 17,5″ &amp; Freios a Disco</b>
@@ -489,7 +490,7 @@ h2.disp,.bloco h3.disp{font-stretch:100%;text-transform:none;font-weight:650;let
           </div>
         </article>
         <article class="card-det">
-          <div class="foto"><img src="img/detalhe-2.webp" alt="Traseira ao entardecer com lanternas verticais e barra luminosa superior acesas" loading="lazy"></div>
+          <button type="button" class="foto galeria-mini" aria-haspopup="dialog" aria-label="Ampliar imagem · Lanternas"><img src="img/detalhe-2.webp" alt="Traseira ao entardecer com lanternas verticais e barra luminosa superior acesas" loading="lazy"><span class="galeria-abrir" aria-hidden="true">Ampliar</span></button>
           <div class="card-txt">
             <small>Traseira</small>
             <b>Traseira com Barra Luminosa</b>
@@ -517,12 +518,12 @@ h2.disp,.bloco h3.disp{font-stretch:100%;text-transform:none;font-weight:650;let
         </button>
         <div class="grade-sub">
           <button type="button" class="foto galeria-mini" aria-haspopup="dialog" aria-label="Ampliar render da planta">
-            <img src="img/interior.jpg" alt="Corte superior isométrico mostrando cabine com bancos girados, cozinha, banheiro reorganizado, sala e cama transversal" loading="lazy">
-            <span class="foto-tag">Planta Isométrica v11.3</span>
+            <img src="img/vista-2.webp" alt="Corte superior isométrico mostrando cabine com bancos girados, cozinha, banheiro reorganizado, sala e cama transversal" loading="lazy">
+            <span class="foto-tag">Planta ilustrativa</span>
             <span class="galeria-abrir" aria-hidden="true">Ampliar</span>
           </button>
           <button type="button" class="foto galeria-mini" aria-haspopup="dialog" aria-label="Ampliar render do cockpit">
-            <img src="img/cabine.jpg" alt="Cockpit do motorista com volante multifuncional em couro e carbono e central de telemetria solar" loading="lazy">
+            <img src="img/vista-3.webp" alt="Cockpit do motorista com volante multifuncional em couro e carbono e central de telemetria solar" loading="lazy">
             <span class="foto-tag">Cockpit &amp; Telemetria Solar</span>
             <span class="galeria-abrir" aria-hidden="true">Ampliar</span>
           </button>
@@ -541,18 +542,18 @@ h2.disp,.bloco h3.disp{font-stretch:100%;text-transform:none;font-weight:650;let
     <div class="wrap">
       <div class="vitrine-img" id="vit">
         <span class="vitrine-selo" id="vit-selo">Atelier · Azul Petróleo</span>
-        <img data-cor="petroleo" class="on" src="img/petroleo.jpg" alt="Nômade em azul petróleo">
-        <img data-cor="petroleo_noite" src="img/petroleo_noite.jpg" alt="Nômade em azul petróleo ao anoitecer, com os LEDs internos acesos" loading="lazy">
-        <img data-cor="salvia" src="img/salvia.jpg" alt="Nômade em verde sálvia" loading="lazy">
-        <img data-cor="salvia_noite" src="img/salvia_noite.jpg" alt="Nômade em verde sálvia ao anoitecer, com os LEDs internos acesos" loading="lazy">
-        <img data-cor="gelo" src="img/gelo.jpg" alt="Nômade em branco gelo" loading="lazy">
-        <img data-cor="gelo_noite" src="img/gelo_noite.jpg" alt="Nômade em branco gelo ao anoitecer, com os LEDs internos acesos" loading="lazy">
-        <img data-cor="areia" src="img/areia.jpg" alt="Nômade em areia" loading="lazy">
-        <img data-cor="areia_noite" src="img/areia_noite.jpg" alt="Nômade em areia ao anoitecer, com os LEDs internos acesos" loading="lazy">
-        <img data-cor="laranja" src="img/laranja.jpg" alt="Nômade em laranja solar" loading="lazy">
-        <img data-cor="laranja_noite" src="img/laranja_noite.jpg" alt="Nômade em laranja solar ao anoitecer, com os LEDs internos acesos" loading="lazy">
-        <img data-cor="grafite" src="img/grafite.jpg" alt="Nômade em cinza grafite" loading="lazy">
-        <img data-cor="grafite_noite" src="img/grafite_noite.jpg" alt="Nômade em cinza grafite ao anoitecer, com os LEDs internos acesos" loading="lazy">
+        <img data-cor="petroleo" class="on" src="img/petroleo.webp" alt="Nômade em azul petróleo">
+        <img data-cor="petroleo_noite" src="img/petroleo_noite.webp" alt="Nômade em azul petróleo ao anoitecer, com os LEDs internos acesos" loading="lazy">
+        <img data-cor="salvia" src="img/salvia.webp" alt="Nômade em verde sálvia" loading="lazy">
+        <img data-cor="salvia_noite" src="img/salvia_noite.webp" alt="Nômade em verde sálvia ao anoitecer, com os LEDs internos acesos" loading="lazy">
+        <img data-cor="gelo" src="img/gelo.webp" alt="Nômade em branco gelo" loading="lazy">
+        <img data-cor="gelo_noite" src="img/gelo_noite.webp" alt="Nômade em branco gelo ao anoitecer, com os LEDs internos acesos" loading="lazy">
+        <img data-cor="areia" src="img/areia.webp" alt="Nômade em areia" loading="lazy">
+        <img data-cor="areia_noite" src="img/areia_noite.webp" alt="Nômade em areia ao anoitecer, com os LEDs internos acesos" loading="lazy">
+        <img data-cor="laranja" src="img/laranja.webp" alt="Nômade em laranja solar" loading="lazy">
+        <img data-cor="laranja_noite" src="img/laranja_noite.webp" alt="Nômade em laranja solar ao anoitecer, com os LEDs internos acesos" loading="lazy">
+        <img data-cor="grafite" src="img/grafite.webp" alt="Nômade em cinza grafite" loading="lazy">
+        <img data-cor="grafite_noite" src="img/grafite_noite.webp" alt="Nômade em cinza grafite ao anoitecer, com os LEDs internos acesos" loading="lazy">
       </div>
       <div class="atelier-box">
         <p class="olho">Atelier de Configuração</p>
@@ -576,7 +577,7 @@ h2.disp,.bloco h3.disp{font-stretch:100%;text-transform:none;font-weight:650;let
   </section>
 </main>
 
-<dialog class="galeria" id="galeria" aria-label="Galeria do interior">
+<dialog class="galeria" id="galeria" aria-label="Galeria do Nômade">
   <figure>
     <img id="galeria-img" alt="">
     <figcaption id="galeria-legenda" aria-live="polite"></figcaption>
@@ -627,7 +628,7 @@ h2.disp,.bloco h3.disp{font-stretch:100%;text-transform:none;font-weight:650;let
       </ul>
     </div>
     <div class="cred">
-      <span>Abertura, acampamento, detalhes externos e sala são ilustrações geradas com IA a partir do modelo 3D v11.3.</span>
+      <span>As imagens de apresentação são ilustrativas e foram geradas com IA. Consulte o modelo 3D para conferir o projeto.</span>
       <span>Série 01 · Entrega 02/12/2026</span>
     </div>
   </div>
@@ -702,7 +703,7 @@ h2.disp,.bloco h3.disp{font-stretch:100%;text-transform:none;font-weight:650;let
     const mini=miniaturas[foto], img=mini.querySelector('img');
     imagem.src=img.src;
     imagem.alt=img.alt;
-    legenda.textContent=mini.querySelector('.foto-tag').textContent;
+    legenda.textContent=mini.querySelector('.foto-tag')?.textContent || img.alt;
   }
   miniaturas.forEach((mini,i)=>mini.addEventListener('click',()=>{ mostraFoto(i); galeria.showModal(); }));
   document.getElementById('galeria-ant').addEventListener('click',()=>mostraFoto(foto-1));

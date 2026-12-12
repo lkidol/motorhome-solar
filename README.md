@@ -26,7 +26,7 @@ Site: <https://motorhome-solar.nomadesolar.workers.dev/> · apresentação: <htt
 
 **Site (local e deploy):** a pasta `site/` é um site estático autocontido. Para rodar localmente, execute `python -m http.server` dentro de `site/` e acesse `http://localhost:8000/`. O deploy em produção publica `./site` no Cloudflare Workers Static Assets conforme `wrangler.jsonc` (os arquivos de `site/.assetsignore` ficam de fora).
 
-**Desempenho:** a página inicial abre com cerca de 2 MB (vídeo, pôster e fotos visíveis). O 3D embutido só começa a baixar quando a seção dele se aproxima da tela, os objetos do interior só quando alguém entra no carro, e o 3D só redesenha quando algo muda. Ao trocar texturas, mantenha as de `site/tex/` em até 1024 px e as dos objetos em 512 px.
+**Desempenho:** a página inicial abre com cerca de 2 MB (vídeo, pôster e fotos visíveis). O 3D embutido só começa a baixar quando a seção dele se aproxima da tela, os objetos do interior só quando alguém entra no carro, e o 3D só redesenha quando algo muda. Ao trocar texturas, mantenha as de `site/tex/` em até 1024 px (exceto os panoramas de 360°) e as dos objetos em 512 px.
 
 **Planilha:** as abas Resumo, Materiais, Custos elétricos e Pneus, suspensão e direção são ligadas por fórmulas. Ao mudar a aba Materiais, rode as massas de novo:
 ```bash
@@ -37,7 +37,9 @@ python3 calculos/estrut.py > calculos/estrut.txt
 ```
 `massa.py` lê a aba Materiais e refaz os cenários vazio, em ordem de marcha e carregado em `calculos/massa.json`; `estrut.py` usa esse arquivo para as longarinas. A planilha oficial é a do Google ("Inventário de Massas — Nômade"); se ela for alterada, baixe como .xlsx (Arquivo → Fazer download → Microsoft Excel) e substitua o arquivo de `planilhas/`.
 
-**Imagens e vídeo do site:** as fotos de `site/img/` saem do próprio configurador. Com o site servido, `configurador.html?shot=<nome>` monta cada cena (lista em `SHOTS`, no fim do arquivo) e o título da página vira `PRONTO` quando a imagem pode ser capturada em 2400 × 1350. O vídeo do topo usa `configurador.html?filme`: o carro fica parado e a estrada corre por baixo, em três tomadas. Para refazê-lo:
+**Ambientes e imagens** — O visor e o configurador oferecem Estrada, Campo e Estúdio. O módulo `site/ambientes.js` projeta os panoramas de 360° em `site/tex/{serra,campo}.webp` no chão e no horizonte e calcula os reflexos. Os panoramas e as imagens editoriais são ilustrações geradas com IA. As 12 prévias do Atelier usam a geometria do próprio modelo. Para regenerá-las com Python, Playwright e Chromium, sirva `site/` na porta 3000 e execute `python3 ferramentas/render_cores.py` na raiz do projeto.
+
+**Renderizações de estúdio e vídeo** — Com o site servido, `configurador.html?shot=<nome>` monta cada cena (lista em `SHOTS`, no fim do arquivo) e o título da página vira `PRONTO` quando a imagem pode ser capturada em 2400 × 1350. O vídeo do topo usa `configurador.html?filme`: o carro fica parado e a estrada corre por baixo, em três tomadas. Para refazê-lo:
 ```bash
 node ferramentas/filme.js /tmp/quadros
 ```

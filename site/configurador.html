@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt-BR" data-type="product" data-motion="on">
 <head>
+<link rel="icon" href="img/nomade.svg" type="image/svg+xml">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Configurador Nômade</title>
@@ -467,6 +468,29 @@ body.apres.com-graf #vp::after{background:linear-gradient(90deg,rgba(4,6,8,.82) 
 @media (prefers-reduced-motion: reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
 }
+
+@media(min-width:851px) and (max-width:1190px){
+ .doca button{padding:0 8px;font-size:13px}
+ .doca-g{gap:0}
+}
+.ambiente{display:flex;align-items:center;color:#ffbf70;position:absolute;top:16px;right:16px;z-index:2;background:#11161deb;border:1px solid #ffffff38;border-radius:12px;padding:0 12px}
+.ambiente select{cursor:pointer;background:transparent;color:white;border:none;font:600 14px system-ui;padding:12px 4px;color-scheme:dark}
+.ambiente option{background:#16191f}
+.ambiente[aria-busy=true] svg{animation:gira 1s linear infinite}
+body.dentro .ambiente,body.tecnico .ambiente,#vp .dica-vp{display:none}
+body:not(.tecnico) .ficha{color:white;text-shadow:0 1px 5px #000;right:165px}
+body:not(.tecnico) .ficha :is(.olho,dt){color:white}
+body:not(.tecnico,.vitrine,.apres,.shot) #vp::before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(#04090ec9,transparent 34%)}
+@media(max-width:850px){
+ .ambiente{top:10px;right:10px}
+ .vitrine .ambiente{top:68px}
+ .vitrine .cenas-vitrine{top:10px;left:10px;right:10px;flex-wrap:nowrap;max-width:none}
+ .vitrine .cenas-vitrine button{padding:0 2px;font-size:clamp(11px,3.3vw,14px);flex:1}
+}
+@media(max-width:1100px){
+ body:not(.tecnico) .ficha :is(h1,.stats){display:none}
+ body:not(.tecnico) .ficha .olho{max-width:18ch;font-size:11px}
+}
 </style>
 <script type="importmap">
 {"imports":{
@@ -759,6 +783,7 @@ body.apres.com-graf #vp::after{background:linear-gradient(90deg,rgba(4,6,8,.82) 
 
 <script type="module">
 import * as THREE from 'three';
+import { ambientes } from './ambientes.js';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { toCreasedNormals } from 'three/addons/utils/BufferGeometryUtils.js';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
@@ -961,7 +986,7 @@ const pinturaMats=[];
 const FORRO_U={ uForro:{value:new THREE.Color('#e6dac6')}, uForroJ:{value:new THREE.Color('#8d7457')}, uParede:{value:new THREE.Color('#cdc6bb')},
   uCabI:{value:new THREE.Color('#3a3e42')}, uChaoI:{value:new THREE.Color('#3b3732')} };
 function matPintura(modo=0){
-  const m=new THREE.MeshPhysicalMaterial({color:'#ffffff',roughness:0.26,metalness:0.45,clearcoat:1,clearcoatRoughness:0.06,
+  const m=new THREE.MeshPhysicalMaterial({color:'#ffffff',roughness:0.26,metalness:0.45,clearcoat:1,clearcoatRoughness:0.085,
     envMap:envTex,envMapIntensity:0.9,side:THREE.DoubleSide,transparent:true,clippingPlanes:[clip]});
   m.onBeforeCompile=sh=>{
     Object.assign(sh.uniforms,PINT_U,FORRO_U); sh.uniforms.uModo={value:modo};
@@ -995,7 +1020,7 @@ float h2(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}`)
   }
   diffuseColor.rgb = c; }`)
       .replace('#include <roughnessmap_fragment>',`#include <roughnessmap_fragment>
-roughnessFactor = zDentro>0.5 ? 0.92 : (zClad>0.5 ? 0.88 : (zPreto>0.5 ? 0.12 : 0.32));`)
+roughnessFactor = zDentro>0.5 ? 0.92 : (zClad>0.5 ? 0.88 : (zPreto>0.5 ? 0.09 : 0.235));`)
       .replace('#include <metalnessmap_fragment>',`#include <metalnessmap_fragment>
 metalnessFactor = zDentro>0.5 ? 0.0 : (zClad>0.5 ? 0.0 : (zPreto>0.5 ? 0.2 : (zFriso>0.5 ? 0.6 : uMetal)));`)
       .replace('#include <lights_physical_fragment>',`#include <lights_physical_fragment>
@@ -1012,7 +1037,7 @@ const pickables = [];
 /* ---------- solo ---------- */
 const grid = new THREE.GridHelper(24,48); grid.position.y=0.001; scene.add(grid);
 const shadowTex = (()=>{const c=document.createElement('canvas');c.width=c.height=128;const g=c.getContext('2d');
-  const r=g.createRadialGradient(64,64,10,64,64,64);r.addColorStop(0,'rgba(0,0,0,.35)');r.addColorStop(1,'rgba(0,0,0,0)');
+  const r=g.createRadialGradient(64,64,10,64,64,64);r.addColorStop(0,'rgba(0,0,0,.82)');r.addColorStop(.66,'rgba(0,0,0,.57)');r.addColorStop(1,'rgba(0,0,0,0)');
   g.fillStyle=r;g.fillRect(0,0,128,128);return new THREE.CanvasTexture(c);})();
 const sh = new THREE.Mesh(new THREE.PlaneGeometry(8.4,3.4),new THREE.MeshBasicMaterial({map:shadowTex,transparent:true,depthWrite:false}));
 sh.rotation.x=-Math.PI/2; sh.position.y=0.002; scene.add(sh);
@@ -1080,6 +1105,26 @@ const pincaMats=[]; let aroMat;
   perfil.push(new THREE.Vector2(R-0.06,L/2+0.006), new THREE.Vector2(rAro+0.04,L/2+0.004), new THREE.Vector2(rAro,L/2-0.012));
   const pneuG=new THREE.LatheGeometry(perfil,72); pneuG.rotateX(Math.PI/2);
   const pneu = new THREE.MeshStandardMaterial({color:'#1b1e20',roughness:0.92,side:THREE.DoubleSide});
+  // Sulcos longitudinais e cortes diagonais nos ombros da banda.
+  const banda=document.createElement('canvas');
+  banda.width=2048; banda.height=512;
+  const ctx=banda.getContext('2d');
+  ctx.fillStyle='#eee'; ctx.fillRect(0,0,2048,512);
+  ctx.fillStyle='#383838';
+  for(const y of [207,240,272,305]) ctx.fillRect(0,y-4,2048,8);
+  for(let x=0;x<2048;x+=32){
+    ctx.strokeStyle='#555';ctx.lineWidth=4;
+    for(const d of [-1,1]){
+      ctx.beginPath();ctx.moveTo(x,256+d*22);ctx.lineTo(x+9,256+d*50);
+      ctx.lineTo(x+5,256+d*75);ctx.stroke();
+    }
+  }
+  pneu.bumpMap=new THREE.CanvasTexture(banda);
+  pneu.bumpMap.wrapS=THREE.RepeatWrapping;
+  pneu.bumpMap.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy());
+  pneu.bumpScale=0.003;
+  const parafuso=new THREE.CylinderGeometry(0.011,0.012,0.016,6);
+  const flanco=new THREE.TorusGeometry(0.281,0.0025,6,80);
   // face da roda: disco com 5 aberturas
   const face=new THREE.Shape(); face.absarc(0,0,rAro+0.004,0,Math.PI*2);
   for(let k=0;k<5;k++){
@@ -1099,11 +1144,23 @@ const pincaMats=[]; let aroMat;
     const f=new THREE.Mesh(faceG,aro); f.position.z= sx>0 ? L/2-0.03 : -(L/2-0.03); if(sx<0){ f.rotation.y=Math.PI; } g.add(f);
     const lip=new THREE.Mesh(new THREE.TorusGeometry(rAro+0.004,0.007,8,64),anel); lip.position.z=sx*(L/2-0.008); g.add(lip);
     const cubo=new THREE.Mesh(new THREE.CylinderGeometry(0.05,0.055,0.03,32),anel); cubo.rotation.x=Math.PI/2; cubo.position.z=sx*(L/2-0.002); g.add(cubo);
+    const nervura=new THREE.Mesh(flanco,pneu);
+    nervura.position.z=sx*(L/2+0.005); g.add(nervura);
+    for(let i=0;i<6;i++){
+      const a=i*Math.PI/3, porca=new THREE.Mesh(parafuso,anel);
+      porca.rotation.x=Math.PI/2;
+      porca.position.set(0.07*Math.cos(a),0.07*Math.sin(a),sx*(L/2-0.002));
+      g.add(porca);
+    }
     // disco de freio e pinça visíveis pelas aberturas
     const dg=new THREE.Mesh(new THREE.CylinderGeometry(0.152,0.152,0.03,48),disco); dg.rotation.x=Math.PI/2; dg.position.z=sx*0.02; g.add(dg);
     const pc=new THREE.Mesh(new THREE.BoxGeometry(0.10,0.055,0.05),pinca); pc.position.set(s<3?-0.10:0.10,0.10,sx*0.04); pc.rotation.z= s<3?0.8:-0.8; g.add(pc);
     g.position.copy(W(s,sx*RODAS.x,RODAS.hc));
     layers.rodas.add(g);
+    const contato=new THREE.Mesh(new THREE.PlaneGeometry(0.9,0.54),sh.material);
+    contato.rotation.x=-Math.PI/2;
+    contato.position.set(g.position.x,0.004,g.position.z);
+    layers.rodas.add(contato);
   }
 }
 
@@ -1719,7 +1776,7 @@ async function carregaModelos(){
   }));
   setOpacity(+document.getElementById('op').value);
   if(selId&&compObj[selId]) select(selId,false);
-  sombraSuja=Math.max(sombraSuja,30);
+  sombraSuja=Math.max(sombraSuja,3);
 }
 /* ---------- painel solar ---------- */
 function roofH(s){
@@ -2062,11 +2119,22 @@ document.getElementById('copy').addEventListener('click',async()=>{
 });
 
 /* ---------- laço ---------- */
-function resize(){ const w=vp.clientWidth,h=vp.clientHeight; renderer.setSize(w,h,false); camera.aspect=w/h; camera.updateProjectionMatrix(); }
+function resize(){
+  const w=vp.clientWidth,h=vp.clientHeight;
+  if(!w||!h) return;
+  renderer.setSize(w,h,false);
+  camera.aspect=w/h;
+  if(vp.classList.contains('pronto') && !SHOT && !FP.on && !TEC() && !PARAMS.has('apresentacao')){
+    if(anim) anim.toF=fovAjuste(VISTAS['3d'].fov);
+    else camera.fov=fovAjuste(VISTAS['3d'].fov);
+  }
+  camera.updateProjectionMatrix();
+  acorda();
+}
 new ResizeObserver(resize).observe(vp); resize();
 setAbertura(0); setCut(250);
 let tAnt=null; let sombraSuja=0; let palcoVisivel=true;
-addEventListener('pointerdown',()=>{ sombraSuja=Math.max(sombraSuja,60); }); addEventListener('keydown',()=>{ sombraSuja=Math.max(sombraSuja,60); });
+addEventListener('pointerdown',()=>{ sombraSuja=Math.max(sombraSuja,3); }); addEventListener('keydown',()=>{ sombraSuja=Math.max(sombraSuja,3); });
 function loop(now){
   requestAnimationFrame(loop);
   if(!palcoVisivel){ tAnt=null; return; }
@@ -2172,7 +2240,7 @@ async function carregaProps(){
 /* Os objetos decorativos (frutas, panela, planta...) só aparecem por dentro. A vitrine embutida no site só os baixa
    quando alguém olha o interior; o configurador, logo depois que o carro aparece. */
 let _props=null;
-function garanteProps(){ return _props ??= carregaProps().then(()=>{ sombraSuja=Math.max(sombraSuja,30); acorda(); }); }
+function garanteProps(){ return _props ??= carregaProps().then(()=>{ sombraSuja=Math.max(sombraSuja,3); acorda(); }); }
 Object.defineProperty(window,'__PROPS_PRONTOS',{get:garanteProps,configurable:true});
 
 /* ---- o que abre: portas (dobradiça vertical), janela (basculante), toldo ---- */
@@ -2252,7 +2320,7 @@ function aplicaLuzes(now){
   luzTras.intensity=EST.noite?(EST.freio?1.6:(EST.posicao?0.5:0))+(EST.re?0.8:0):0;
   luzTras.color.set(EST.re&&!EST.freio?'#ffe8e8':'#ff2030');
   const kF=EST.dimmer/100; fitaMat.emissive.set(COR_FITA[EST.corFita]); fitaMat.emissiveIntensity=EST.interna?0.4+1.6*kF:0.04;
-  luzesInt.forEach((l,i)=>{ l.color.set(COR_FITA[EST.corFita]); l.intensity=EST.interna?(EST.noite?1.6:0.9)*kF*(i===6?0.8:1):0; });
+  luzesInt.forEach((l,i)=>{ l.color.set(COR_FITA[EST.corFita]); l.intensity=EST.interna?(EST.noite?2.15:0.9)*kF*(i===6?0.8:1):0; });
   const tl=EST.toldoLuz&&CFG.toldo==='sim'; ledMat.emissiveIntensity=tl?1.4:0.03; luzToldo.intensity=tl?(EST.noite?14:5):0;
 }
 
@@ -2570,7 +2638,8 @@ function enquadra(){
   const w=vp.clientWidth, h=vp.clientHeight; if(!w||!h) return;
   const a=w/h; /* abaixo de 1,2 o fovAjuste da v10 já abre o campo de visão */
   const z = (FP.on||a<1.2||SHOT) ? 1 : Math.min(1,a/1.3);
-  const dy = (FP.on||TEC()||SHOT||VITRINE) ? 0 : Math.round(-h*(w<700?0.04:0.06));
+  // Mantém espaço para a barra de controles e para o seletor de ambiente.
+  const dy = (FP.on||TEC()||SHOT) ? 0 : VITRINE ? (w>700&&w<=850?20:0) : Math.round(-h*(w<700?0.01:0.06));
   const k=w+'x'+h+':'+z.toFixed(3)+':'+dy; if(k===enqAnt) return; enqAnt=k;
   camera.zoom=z; if(dy) camera.setViewOffset(w,h,0,dy,w,h); else camera.clearViewOffset();
   camera.updateProjectionMatrix();
@@ -2664,11 +2733,11 @@ function luxo(sombra=true, mapa=2048){
   themeColors();
   if(!sombra) return;
   renderer.shadowMap.enabled=true; renderer.shadowMap.type=THREE.PCFSoftShadowMap;
-  renderer.shadowMap.autoUpdate=false; sombraSuja=90;   /* a sombra só é refeita quando algo se mexe (girar a câmera não muda a sombra) */
+  renderer.shadowMap.autoUpdate=false; sombraSuja=3;   /* a sombra só é refeita quando algo se mexe (girar a câmera não muda a sombra) */
   sun.castShadow=true; sun.shadow.mapSize.set(mapa,mapa);
   const c=sun.shadow.camera; c.left=-7; c.right=7; c.top=7; c.bottom=-7; c.near=2; c.far=40; c.updateProjectionMatrix();
   sun.shadow.bias=-0.0004; sun.shadow.normalBias=0.03; sun.shadow.radius=4;
-  scene.traverse(o=>{ if(o.isMesh && o!==sh && o!==chao){ o.castShadow=o!==pisoEst; o.receiveShadow=true; } });
+  scene.traverse(o=>{ if(o.isMesh && o.material!==sh.material && o!==chao){ o.castShadow=o!==pisoEst; o.receiveShadow=true; } });
 }
 /* cenas de render: câmera em coordenadas do mundo (x = s-3,5; y = h+0,19; z = x do projeto) */
 const SHOTS={
@@ -2770,13 +2839,13 @@ async function montaFilme(){
   for(let i=0;i<16;i++){ const m=new THREE.Mesh(new THREE.BoxGeometry(0.1,0.02,0.1),tachaM); m.position.set(0,0.01,1.62); scene.add(m); tachas.push(m); }
   /* rodas: tudo menos a pinça gira; a face ganha cópias translúcidas atrás dela, como o rastro de um obturador aberto */
   const giros=[];
-  for(const roda of layers.rodas.children){ const gir=new THREE.Group();
+  for(const roda of layers.rodas.children){ if(!roda.isGroup) continue; const gir=new THREE.Group();
     for(const c of [...roda.children]) if(!pincaMats.includes(c.material)) gir.add(c);
     roda.add(gir); giros.push(gir);
     const face=gir.children.find(c=>c.material===aroMat);
     if(face) for(let k=1;k<=4;k++){ const f=face.clone(); f.material=aroMat.clone(); f.material.transparent=true; f.material.opacity=0.32; f.material.depthWrite=false;
       const piv=new THREE.Group(); piv.add(f); piv.rotation.z=-k*0.085; piv.userData.rastro=true; gir.add(piv); } }
-  scene.traverse(o=>{ if(o.isMesh && o!==sh && o!==chao){ o.castShadow=o!==pisoEst&&o!==estrada&&o!==terra&&o!==terra2; o.receiveShadow=true; } });
+  scene.traverse(o=>{ if(o.isMesh && o.material!==sh.material && o!==chao){ o.castShadow=o!==pisoEst&&o!==estrada&&o!==terra&&o!==terra2; o.receiveShadow=true; } });
   renderer.shadowMap.needsUpdate=true;
   /* tomadas: posição e alvo da câmera no começo e no fim, com aceleração suave e um leve balanço de câmera na mão */
   const TOM=[
@@ -2805,8 +2874,33 @@ async function montaFilme(){
   setTimeout(()=>{ document.title='PRONTO'; },1200);
 }
 /* vitrine: só o carro e os botões de abrir */
+function preparaAmbientes(){
+  luxo(true,matchMedia('(max-width:820px)').matches?1024:2048);
+  const estudio=themeColors;
+  const paisagem=ambientes({
+    vp,scene,pmrem,envTex,controls,sun,hemi,rim,fill,pisoEst,
+    atualizar:()=>themeColors()
+  });
+  themeColors=()=>{
+    estudio();
+    paisagem.aplicar(EST.noite,TEC());
+    renderer.toneMappingExposure=EST.noite?1.68:1.15;
+    if(TEC()){
+      grid.visible=true; pisoEst.visible=false;
+      scene.background=new THREE.Color(css('--viewport'));
+      scene.fog.near=70; scene.fog.far=140;
+    }else{
+      scene.fog.near=20; scene.fog.far=58;
+    }
+    renderer.shadowMap.needsUpdate=true;
+    acorda();
+  };
+  realismo('vitrine').then(()=>themeColors());
+  window.__MODELOS_PRONTOS.then(()=>themeColors());
+  paisagem.carregar();
+}
 function montaVitrine(){
-  luxo(true,2048); realismo('vitrine');
+  preparaAmbientes();
   /* embutida no site: rolar a página por cima do 3D continua rolando a página (aproxima só com Ctrl/⌘ ou pinça),
      e no celular o arrasto vertical rola a página enquanto o horizontal gira o carro */
   controls.enableZoom=false;
@@ -3206,7 +3300,7 @@ window.__MODELOS_PRONTOS = carregaModelos();
 window.__MODELOS_PRONTOS.then(()=>acorda());
 carregaMalha().then(()=>{ vp.classList.add('pronto'); aplicaCfg(false); acorda(2000);
   if(!VITRINE && !SHOT) setTimeout(garanteProps,1500);
-  if(SHOT) fazShot(SHOT); else if(PARAMS.has('filme')) montaFilme(); else if(VITRINE) montaVitrine(); else if(PARAMS.has('apresentacao')) montaApresentacao(); else if(PARAMS.has('tecnico')) setTec(true); else preset('p-ext'); });
+  if(SHOT) fazShot(SHOT); else if(PARAMS.has('filme')) montaFilme(); else if(VITRINE) montaVitrine(); else if(PARAMS.has('apresentacao')) montaApresentacao(); else { preparaAmbientes(); if(PARAMS.has('tecnico')) setTec(true); else preset('p-ext'); } });
 </script>
 </body>
 </html>
