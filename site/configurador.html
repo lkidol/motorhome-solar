@@ -8,9 +8,6 @@
 <meta name="page-type" content="product">
 <meta name="site-kind" content="tech">
 <meta name="theme-color" content="#f3f3f1">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 /* Configurador: palco 3D à esquerda, painel de etapas à direita, barra de preço fixa no pé do painel.
    O "Modo técnico" troca o painel pelas ferramentas de engenharia (camadas, componentes, cortes). */
@@ -473,8 +470,8 @@ body.apres.com-graf #vp::after{background:linear-gradient(90deg,rgba(4,6,8,.82) 
 </style>
 <script type="importmap">
 {"imports":{
-  "three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
-  "three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+  "three":"./vendor/three/build/three.module.min.js",
+  "three/addons/":"./vendor/three/examples/jsm/"
 }}
 </script>
 </head>
@@ -946,14 +943,14 @@ const envTex = (()=>{
   const ceu=new THREE.Mesh(new THREE.SphereGeometry(50,48,24),new THREE.ShaderMaterial({side:THREE.BackSide,depthWrite:false,
     vertexShader:'varying vec3 p; void main(){ p=normalize(position); gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0); }',
     fragmentShader:`varying vec3 p; void main(){ float y=p.y;
-      vec3 top=vec3(0.80,0.85,0.90), hor=vec3(0.52,0.56,0.60), chao=vec3(0.07,0.08,0.09);
+      vec3 top=vec3(0.40,0.54,0.72), hor=vec3(0.82,0.78,0.71), chao=vec3(0.07,0.08,0.09);
       vec3 c = y>0.0 ? mix(hor,top,pow(y,0.6)) : mix(hor*0.55,chao,pow(-y,0.4));
       gl_FragColor=vec4(c,1.0); }`}));
   es.add(ceu);
-  const sb=new THREE.MeshBasicMaterial({color:new THREE.Color(2.2,2.2,2.2),side:THREE.DoubleSide});
+  const sb=new THREE.MeshBasicMaterial({color:new THREE.Color(3.6,3.5,3.3),side:THREE.DoubleSide});
   const a=new THREE.Mesh(new THREE.PlaneGeometry(30,6),sb); a.position.set(0,22,-8); a.lookAt(0,0,0); es.add(a);
   const b=new THREE.Mesh(new THREE.PlaneGeometry(6,24),sb); b.position.set(-20,14,10); b.lookAt(0,0,0); es.add(b);
-  return pmrem.fromScene(es,0.02).texture;
+  return pmrem.fromScene(es,0.012).texture;
 })();
 const PINT_U = {
   uBody:{value:new THREE.Color(PINTURAS[0].cor)}, uFriso:{value:new THREE.Color(PINTURAS[0].friso)},
@@ -964,7 +961,7 @@ const pinturaMats=[];
 const FORRO_U={ uForro:{value:new THREE.Color('#e6dac6')}, uForroJ:{value:new THREE.Color('#8d7457')}, uParede:{value:new THREE.Color('#cdc6bb')},
   uCabI:{value:new THREE.Color('#3a3e42')}, uChaoI:{value:new THREE.Color('#3b3732')} };
 function matPintura(modo=0){
-  const m=new THREE.MeshPhysicalMaterial({color:'#ffffff',roughness:0.32,metalness:0.45,clearcoat:1,clearcoatRoughness:0.06,
+  const m=new THREE.MeshPhysicalMaterial({color:'#ffffff',roughness:0.26,metalness:0.45,clearcoat:1,clearcoatRoughness:0.06,
     envMap:envTex,envMapIntensity:0.9,side:THREE.DoubleSide,transparent:true,clippingPlanes:[clip]});
   m.onBeforeCompile=sh=>{
     Object.assign(sh.uniforms,PINT_U,FORRO_U); sh.uniforms.uModo={value:modo};
