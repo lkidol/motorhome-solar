@@ -1,0 +1,15 @@
+@font-face {
+  font-family: Manrope;
+  src: url("fonts/Manrope.ttf") format("truetype");
+  font-weight: 200 800;
+  font-display: swap;
+}
+:root {
+  --font: Manrope, "Segoe UI", sans-serif;
+  --solar: #ffbd6d;
+  --asfalto: #0a1318;
+  --linho: #f4f0e7;
+}
+::selection {background:var(--solar);color:var(--asfalto)}
+:focus-visible {outline:3px solid var(--solar);outline-offset:4px;box-shadow:0 0 0 4px var(--asfalto)}
+button, a, select {touch-action:manipulation}

@@ -9,6 +9,8 @@
 <meta name="page-type" content="product">
 <meta name="site-kind" content="tech">
 <meta name="theme-color" content="#f3f3f1">
+<link rel="preload" href="fonts/Manrope.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="identidade.css">
 <style>
 /* Configurador: palco 3D à esquerda, painel de etapas à direita, barra de preço fixa no pé do painel.
    O "Modo técnico" troca o painel pelas ferramentas de engenharia (camadas, componentes, cortes). */
@@ -17,7 +19,7 @@
   --accent:#a85a0a; --accent-soft:#fbefe0; --accent-ink:#ffffff; --ok:#1f7a4d;
   --stage-a:#fafaf8; --stage-b:#dadfe1; --viewport:#e4e9ec; --grid:#c5cfd5; --warn:#a15c00; --chip:#eef0ef;
   --panel:var(--surface);
-  --font:"Archivo", "Segoe UI", system-ui, sans-serif;
+
   --mono:"IBM Plex Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
   --r-s:8px; --r-m:14px; --r-l:20px;
   --sh:0 1px 2px rgba(18,21,23,.06), 0 6px 20px rgba(18,21,23,.06);
@@ -84,7 +86,6 @@ a.btn-2{text-decoration:none}
 /* ficha sobre o palco */
 .ficha{position:absolute;top:28px;left:32px;right:32px;pointer-events:none;display:flex;flex-direction:column;gap:6px}
 body.tecnico .ficha{display:none}
-.ficha .olho{margin:0;font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
 .ficha h1{margin:0;font-size:clamp(26px,2.6vw,38px);line-height:1.08;font-weight:700;font-stretch:110%;letter-spacing:-.02em;max-width:16ch;text-wrap:balance}
 .stats{display:flex;gap:28px;margin:14px 0 0;padding:0;flex-wrap:wrap}
 .stats div{display:flex;flex-direction:column;gap:0}
@@ -120,7 +121,7 @@ body:not(.tecnico) #labels div{display:none!important}
 #tip{position:absolute;display:none;pointer-events:none;background:var(--ink);color:var(--surface);font-size:12px;padding:5px 9px;border-radius:6px;white-space:nowrap;z-index:5}
 #tip b{font-family:var(--mono)}
 body:not(.tecnico) #tip b{display:none}
-#err{position:absolute;inset:auto 12px 50% 12px;text-align:center;color:var(--warn);display:none}
+#err{padding:16px;border-radius:12px;background:#131e25;position:absolute;inset:auto 12px 50% 12px;text-align:center;color:#ffcf96;display:none}
 
 /* primeira pessoa */
 #fp{display:none;position:absolute;inset:0;pointer-events:none}
@@ -144,7 +145,9 @@ body.dentro #labels, body.dentro .ficha, body.dentro #info, body.dentro .dica-vp
 .passo{display:none}
 .passo.ativo{display:block;animation:entra .35s ease both}
 @keyframes entra{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-.passo-n{margin:0 0 8px;color:var(--accent);font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase}
+.etapa-titulo{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.passo .etapa-titulo h2{margin:0}
+.etapa-titulo span{color:var(--muted);font-size:14px;font-weight:600}
 .passo h2{margin:0 0 8px;font-size:clamp(27px,3vw,36px);line-height:1.1;font-weight:700;font-stretch:108%;letter-spacing:-.02em}
 .passo .lead{margin:0 0 24px;color:var(--muted)}
 .grupo{border:0;margin:0 0 28px;padding:0}
@@ -204,7 +207,7 @@ body.dentro #labels, body.dentro .ficha, body.dentro #info, body.dentro .dica-vp
 .seg button[aria-pressed="true"]{background:var(--surface);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
 .leds{display:flex;gap:10px;margin-bottom:12px}
 .leds button{width:44px;height:44px;border-radius:50%;border:2px solid transparent;padding:4px;background:transparent;transition:transform .2s}
-.leds button i{display:block;width:100%;height:100%;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.15), 0 0 12px var(--c)}
+.leds button i{display:block;width:100%;height:100%;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.15)}
 .leds button:hover{transform:translateY(-2px)}
 .leds button[aria-pressed="true"]{border-color:var(--ink)}
 .faixa{display:grid;gap:6px;margin-top:4px}
@@ -274,7 +277,8 @@ body.shot .app, body.vitrine .app{display:block}
 body.shot #vp::after, body.vitrine #vp::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(120% 95% at 50% 52%,transparent 55%,rgba(0,0,0,.55) 100%)}
 body.shot #vp, body.vitrine #vp{position:fixed;inset:0;height:auto;min-height:0}
 body.vitrine .dica-vp{display:block;top:20px;right:24px;color:rgba(255,255,255,.6)}
-body.vitrine .carregando{color:rgba(255,255,255,.6)}
+body.vitrine #vp{background:var(--asfalto)}
+body.vitrine .carregando{color:var(--linho)}
 .cenas-vitrine{position:absolute;top:16px;left:16px;z-index:1;display:flex;align-items:center;flex-wrap:wrap;gap:4px;padding:4px;max-width:calc(100% - 32px);border:1px solid #ffffff30;border-radius:12px;background:#11161de6}
 .cenas-vitrine button{min-height:42px;padding:0 12px;border:0;border-radius:8px;background:transparent;color:#e5e9ee;font-size:14px}
 .cenas-vitrine button:hover{background:#ffffff22;color:#fff}
@@ -479,8 +483,8 @@ body.apres.com-graf #vp::after{background:linear-gradient(90deg,rgba(4,6,8,.82) 
 .ambiente[aria-busy=true] svg{animation:gira 1s linear infinite}
 body.dentro .ambiente,body.tecnico .ambiente,#vp .dica-vp{display:none}
 body:not(.tecnico) .ficha{color:white;text-shadow:0 1px 5px #000;right:165px}
-body:not(.tecnico) .ficha :is(.olho,dt){color:white}
-body:not(.tecnico,.vitrine,.apres,.shot) #vp::before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(#04090ec9,transparent 34%)}
+body:not(.tecnico) .ficha dt{color:white}
+body:not(.tecnico,.vitrine,.apres,.shot) #vp::before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(#04090eda,rgba(4,9,14,.65) 165px,transparent 290px)}
 @media(max-width:850px){
  .ambiente{top:10px;right:10px}
  .vitrine .ambiente{top:68px}
@@ -489,8 +493,16 @@ body:not(.tecnico,.vitrine,.apres,.shot) #vp::before{content:"";position:absolut
 }
 @media(max-width:1100px){
  body:not(.tecnico) .ficha :is(h1,.stats){display:none}
- body:not(.tecnico) .ficha .olho{max-width:18ch;font-size:11px}
 }
+
+body.vitrine .cenas-vitrine button[aria-pressed=true],.doca button[aria-pressed=true]{background:var(--solar);color:var(--asfalto)}
+body.vitrine .cenas-vitrine,.doca-g,.ambiente{background:#0a1318f5;border-color:#ffffff40}
+.ambiente select{font-family:var(--font);min-height:44px}
+body:not(.tecnico) .ficha h1{font-weight:650;letter-spacing:-.035em}
+body:not(.tecnico) .ficha .stats dt{font-size:13px;font-weight:600}
+@media(max-width:1100px){body:not(.tecnico,.apres,.vitrine,.shot) .ficha{display:none}}
+@media(min-width:701px) and (max-width:960px){.doca button{padding:0 7px;font-size:12px}}
+@media(max-width:370px){.vitrine .cenas-vitrine button{flex:auto;font-size:11px}.doca button{font-size:11px}}
 </style>
 <script type="importmap">
 {"imports":{
@@ -520,7 +532,6 @@ body:not(.tecnico,.vitrine,.apres,.shot) #vp::before{content:"";position:absolut
     <div class="carregando" aria-hidden="true"><b></b>Carregando o modelo 3D</div>
     <div id="labels"></div>
     <div class="ficha" data-enter="2">
-      <p class="olho">Configurador · elétrico e solar</p>
       <h1>Motorhome elétrico para duas pessoas</h1>
       <dl class="stats">
         <div><dt>de comprimento</dt><dd>7,00 m</dd></div>
@@ -555,7 +566,7 @@ body:not(.tecnico,.vitrine,.apres,.shot) #vp::before{content:"";position:absolut
       </div>
       <div class="fp-dica">Arraste para olhar · W A S D para andar · toque numa porta para abrir</div>
     </div>
-    <div id="err">Não consegui carregar a malha da carcaça. Recarregue a página.</div>
+    <div id="err" role="alert">Não consegui carregar a malha da carcaça. Recarregue a página.</div>
   </div>
 
   <aside class="painel" id="painel" data-enter="3">
@@ -563,8 +574,7 @@ body:not(.tecnico,.vitrine,.apres,.shot) #vp::before{content:"";position:absolut
     <div class="corpo" id="ui">
 
       <section class="passo" data-p="0" aria-labelledby="h-p0">
-        <p class="passo-n">Etapa 1 de 6</p>
-        <h2 id="h-p0" tabindex="-1">Exterior</h2>
+        <div class="etapa-titulo"><h2 id="h-p0" tabindex="-1">Exterior</h2><span>Etapa 1 de 6</span></div>
         <p class="lead">Pintura com verniz, saia em preto texturizado e rodas aro 17,5″ com disco ventilado.</p>
         <fieldset class="grupo">
           <legend>Pintura <small id="pint-preco"></small></legend>
@@ -589,8 +599,7 @@ body:not(.tecnico,.vitrine,.apres,.shot) #vp::before{content:"";position:absolut
       </section>
 
       <section class="passo" data-p="1" aria-labelledby="h-p1">
-        <p class="passo-n">Etapa 2 de 6</p>
-        <h2 id="h-p1" tabindex="-1">Energia</h2>
+        <div class="etapa-titulo"><h2 id="h-p1" tabindex="-1">Energia</h2><span>Etapa 2 de 6</span></div>
         <p class="lead">A bateria fica no piso duplo e o teto inteiro gera energia, inclusive em movimento.</p>
         <dl class="ficha-t">
           <div><dt>Bateria de tração</dt><dd>203,6 kWh NCMA · 764 × LG E72B · 700 V</dd></div>
@@ -613,8 +622,7 @@ body:not(.tecnico,.vitrine,.apres,.shot) #vp::before{content:"";position:absolut
       </section>
 
       <section class="passo" data-p="2" aria-labelledby="h-p2">
-        <p class="passo-n">Etapa 3 de 6</p>
-        <h2 id="h-p2" tabindex="-1">Interior</h2>
+        <div class="etapa-titulo"><h2 id="h-p2" tabindex="-1">Interior</h2><span>Etapa 3 de 6</span></div>
         <p class="lead">Forro de ripas de madeira, paredes em feltro e piso vinílico. Escolha o ambiente.</p>
         <fieldset class="grupo">
           <legend>Ambiente</legend>
@@ -646,8 +654,7 @@ body:not(.tecnico,.vitrine,.apres,.shot) #vp::before{content:"";position:absolut
       </section>
 
       <section class="passo" data-p="3" aria-labelledby="h-p3">
-        <p class="passo-n">Etapa 4 de 6</p>
-        <h2 id="h-p3" tabindex="-1">Acessórios</h2>
+        <div class="etapa-titulo"><h2 id="h-p3" tabindex="-1">Acessórios</h2><span>Etapa 4 de 6</span></div>
         <p class="lead">Retrovisores câmera, degrau elétrico e lanternas laterais já vêm de série.</p>
         <fieldset class="grupo">
           <legend>Toldo</legend>
@@ -666,8 +673,7 @@ body:not(.tecnico,.vitrine,.apres,.shot) #vp::before{content:"";position:absolut
       </section>
 
       <section class="passo" data-p="4" aria-labelledby="h-p4">
-        <p class="passo-n">Etapa 5 de 6</p>
-        <h2 id="h-p4" tabindex="-1">Experimente</h2>
+        <div class="etapa-titulo"><h2 id="h-p4" tabindex="-1">Experimente</h2><span>Etapa 5 de 6</span></div>
         <p class="lead">Abra as portas, acenda as luzes e entre para andar pela cabine.</p>
         <button id="entrar" class="btn btn-full" style="margin-bottom:28px">Entrar no motorhome</button>
         <div class="grupo">
@@ -706,8 +712,7 @@ body:not(.tecnico,.vitrine,.apres,.shot) #vp::before{content:"";position:absolut
       </section>
 
       <section class="passo" data-p="5" aria-labelledby="h-p5">
-        <p class="passo-n">Etapa 6 de 6</p>
-        <h2 id="h-p5" tabindex="-1">Seu Nômade</h2>
+        <div class="etapa-titulo"><h2 id="h-p5" tabindex="-1">Seu Nômade</h2><span>Etapa 6 de 6</span></div>
         <p class="lead">Confira as escolhas. Clique numa etapa no topo para trocar qualquer item.</p>
         <ul class="res" id="res"></ul>
         <p class="nota">Preço = custo estimado de materiais e componentes, sem mão de obra: a parte elétrica pela cotação de 27/11/2026, revisada em 30/11 (R$ 537.297) e as outras subáreas pelo levantamento de materiais. Pintura, rodas e acabamentos internos são ilustrativos.</p>
