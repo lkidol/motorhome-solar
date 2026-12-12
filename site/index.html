@@ -194,7 +194,7 @@ section{position:relative}
 .galeria{width:min(1100px,calc(100% - 24px));max-width:none;max-height:calc(100dvh - 24px);padding:0;border:1px solid var(--line-strong);border-radius:var(--r);background:var(--surface);color:var(--ink)}
 body:has(.galeria[open]){overflow:hidden}
 .galeria::backdrop{background:#05070aeb}
-.galeria figure{margin:0}
+.galeria figure{margin:0;overflow:hidden}
 .galeria figure img{width:100%;max-height:70dvh;object-fit:contain;background:#08090b}
 .galeria figcaption,.galeria nav{padding:12px 16px}
 .galeria nav{display:flex;gap:8px;flex-wrap:wrap;border-top:1px solid var(--line)}
@@ -303,7 +303,7 @@ body:has(.nav.aberto){overflow:hidden}
 .nav .btn,.menu,.visor-acao,.galeria-acao{min-height:44px}
 .nav ul a{font-weight:650}
 .heroi{isolation:isolate}
-.heroi .capa{opacity:0;transition:opacity .56s cubic-bezier(.22,1,.36,1)}
+.heroi .capa{opacity:0;transition:opacity .64s cubic-bezier(.36,0,.24,1)}
 .heroi .ativa{opacity:1}
 .heroi h1{font-weight:700;line-height:1.1}
 .heroi p.sub{text-wrap:balance;font-weight:500;color:#f3f5f5}
@@ -425,6 +425,18 @@ body:has(.nav.aberto){overflow:hidden}
 }
 @media(hover:none){.galeria-abrir{opacity:1}}
 
+
+@media(prefers-reduced-motion:no-preference){
+ .heroi .capa{scale:1.035;transition:opacity .64s cubic-bezier(.36,0,.24,1),scale 1.35s cubic-bezier(.18,.74,.18,1)}
+ .heroi .ativa{scale:1}
+ .rota button{transition:background-color .22s,color .22s,transform .25s ease-out}
+ .rota button:active{transform:scale(.92)}
+ .rota button svg{transition:transform .32s cubic-bezier(.2,.8,.2,1)}
+ .rota button:hover svg{transform:translateX(2px)}
+ .rota button:first-of-type:hover svg{transform:translateX(-2px)}
+ .galeria[open],#cinema[open],.nav.aberto ul{animation:aparecer .35s cubic-bezier(.18,.74,.18,1)}
+ @keyframes aparecer{from{opacity:0;translate:0 10px}to{opacity:1;translate:0}}
+}
 </style>
 </head>
 <body>
@@ -824,10 +836,15 @@ body:has(.nav.aberto){overflow:hidden}
   const galeria=document.getElementById('galeria');
   const imagem=document.getElementById('galeria-img');
   const legenda=document.getElementById('galeria-legenda');
-  let foto=0;
+  let foto=0, trocaFoto;
   function mostraFoto(i){
     foto=(i+miniaturas.length)%miniaturas.length;
     const mini=miniaturas[foto], img=mini.querySelector('img');
+    if(galeria.open && !matchMedia('(prefers-reduced-motion:reduce)').matches){
+      trocaFoto?.cancel();
+      trocaFoto=imagem.animate([{opacity:.35,scale:1.015},{opacity:1,scale:1}],
+        {duration:380,easing:'cubic-bezier(.18,.74,.18,1)'});
+    }
     imagem.src=img.src;
     imagem.alt=img.alt;
     legenda.textContent=mini.querySelector('.foto-tag')?.textContent || img.alt;

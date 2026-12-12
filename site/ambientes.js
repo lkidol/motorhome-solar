@@ -41,12 +41,63 @@ function panorama() {
   return sky;
 }
 
-export function ambientes({vp,scene,pmrem,envTex,controls,sun,hemi,rim,fill,pisoEst,atualizar}){
-  const seletor=document.createElement('label');
+export function ambientes({vp,scene,pmrem,envTex,controls,sun,hemi,rim,fill,pisoEst,transicao,atualizar}){
+  const locais={serra:'Estrada',campo:'Campo',estudio:'Estúdio'};
+  const seletor=document.createElement('div');
   seletor.className='ambiente';
-  seletor.innerHTML='<svg viewBox="0 0 24 24" width="21" height="21" stroke="currentColor" stroke-width="1.7" fill="none" aria-hidden="true"><circle cx="17" cy="6" r="3"/><path d="M2 20 9 7l5 9 3-5 5 9Z"/></svg><select aria-label="Ambiente"><option value="serra">Estrada</option><option value="campo">Campo</option><option value="estudio">Estúdio</option></select>';
+  const thumb=key=>`<img src="img/amb-${key}.webp" alt="" width="64" height="40">`;
+  seletor.innerHTML=`
+    <button class="local-atual" type="button" aria-expanded="false" aria-controls="locais">
+      ${thumb('serra')}<span>Estrada</span>
+      <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 8 5 5 5-5"/></svg>
+    </button>
+    <div id="locais" role="group" aria-label="Escolher ambiente" inert>
+      ${Object.entries(locais).map(([key,nome])=>`
+        <button type="button" data-local="${key}" aria-pressed="false">
+          ${thumb(key)}${nome}
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m4 10 4 4 8-9"/></svg>
+        </button>`).join('')}
+    </div>
+    <span role="status"></span>`;
   vp.append(seletor);
-  const select=seletor.querySelector('select');
+  const botao=seletor.querySelector('.local-atual');
+  const lista=seletor.querySelector('#locais');
+  const aviso=seletor.querySelector('[role=status]');
+  const opcoes=[...lista.children];
+  function indicar(key){
+    seletor.dataset.atual=key;
+    botao.setAttribute('aria-label','Ambiente atual, '+locais[key]+'. Escolher ambiente');
+    botao.querySelector('img').src='img/amb-'+key+'.webp';
+    botao.querySelector('span').textContent=locais[key];
+    opcoes.forEach(b=>b.setAttribute('aria-pressed',b.dataset.local===key));
+  }
+  function abrir(sim){
+    botao.setAttribute('aria-expanded',sim);
+    lista.inert=!sim;
+    if(sim) lista.querySelector('[aria-pressed=true]').focus({preventScroll:true});
+  }
+  botao.onclick=()=>abrir(lista.inert);
+  seletor.addEventListener('keydown',e=>{
+    const i=opcoes.indexOf(document.activeElement);
+    if(e.key==='Escape'&&!lista.inert){
+      e.preventDefault(); e.stopPropagation(); abrir(false); botao.focus();
+    }else if(['ArrowDown','ArrowUp','Home','End'].includes(e.key)){
+      e.preventDefault();
+      if(lista.inert) abrir(true);
+      const j=e.key==='Home'?0:e.key==='End'?opcoes.length-1:
+        (i+(e.key==='ArrowDown'?1:-1)+opcoes.length)%opcoes.length;
+      opcoes[j].focus();
+    }
+  });
+  document.addEventListener('pointerdown',e=>{if(!seletor.contains(e.target)) abrir(false)});
+  seletor.addEventListener('focusout',e=>{if(!seletor.contains(e.relatedTarget)) abrir(false)});
+  window.addEventListener('blur',()=>abrir(false));
+  opcoes.forEach(b=>b.onclick=()=>{
+    abrir(false);
+    botao.focus({preventScroll:true});
+    carregar(b.dataset.local);
+  });
+  indicar('serra');
   const sky=panorama();
   const ground=new THREE.Mesh(new THREE.CircleGeometry(36,64),new THREE.ShadowMaterial({opacity:0.56,depthWrite:false}));
   ground.rotation.x=-Math.PI/2;
@@ -57,36 +108,42 @@ export function ambientes({vp,scene,pmrem,envTex,controls,sun,hemi,rim,fill,piso
   const studioFog=scene.fog;
   const loader=new THREE.TextureLoader();
   const cache=new Map();
-  let current=null;
-  async function carregar(){
-    const key=select.value;
+  let current=null, pedido=0, timer;
+  async function carregar(key='serra'){
+    const vez=++pedido;
     seletor.setAttribute('aria-busy','true');
-    try {
+    aviso.textContent='';
+    clearTimeout(timer);
+    try{
       if(key!=='estudio'&&!cache.has(key)){
         const tex=await loader.loadAsync('tex/'+key+'.webp');
+        if(vez!==pedido){ tex.dispose(); return; }
         tex.colorSpace=THREE.SRGBColorSpace;
         tex.wrapS=THREE.RepeatWrapping;
-        // Evita que o salto de U na emenda selecione o nível de mip mais distante.
         tex.minFilter=THREE.LinearFilter;
         tex.generateMipmaps=false;
-        if(select.value!==key||cache.has(key)){ tex.dispose(); return; }
         cache.set(key,{key,tex,env:pmrem.fromEquirectangular(tex).texture});
       }
-      if(select.value!==key) return;
-      current=cache.get(key);
-    } catch(err){
-      if(select.value!==key) return;
-      console.warn('Panorama indisponível',err);
-      select.value='estudio';
-      current=null;
-    } finally {
-      if(select.value===key||select.value==='estudio'){
-        seletor.setAttribute('aria-busy','false');
+      if(vez!==pedido) return;
+      const proximo=cache.get(key);
+      const aplicarLocal=()=>{
+        if(vez!==pedido) return;
+        current=proximo;
+        indicar(key);
         atualizar();
-      }
+        seletor.setAttribute('aria-busy','false');
+      };
+      if(vez===1||current===proximo) aplicarLocal();
+      else transicao(aplicarLocal);
+    }catch(err){
+      if(vez!==pedido) return;
+      console.warn('Panorama indisponível',err);
+      indicar(current?.key||'estudio');
+      seletor.setAttribute('aria-busy','false');
+      aviso.textContent='Não foi possível carregar o ambiente. Tente novamente.';
+      timer=setTimeout(()=>aviso.textContent='',4800);
     }
   }
-  select.onchange=carregar;
   function aplicar(noite,tecnico){
     const active=tecnico?null:current;
     scene.fog=studioFog;

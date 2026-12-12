@@ -42,7 +42,7 @@ def render():
                    lambda route: route.fulfill(body=html, content_type="text/html"))
         page.goto("http://localhost:3000/configurador.html?vitrine")
         page.wait_for_selector(".ambiente[aria-busy=false]")
-        if page.input_value(".ambiente select") != "serra":
+        if page.get_attribute(".ambiente", "data-atual") != "serra":
             raise RuntimeError("O panorama de estrada não carregou.")
         page.evaluate("()=>window.__MODELOS_PRONTOS.then(()=>true)")
         for noite in (False, True):
